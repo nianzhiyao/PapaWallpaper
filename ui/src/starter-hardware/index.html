@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; connect-src 'none'; media-src 'none'; base-uri 'none'">
+<title>本机性能观察台</title>
+<style>
+:root{color-scheme:dark;--ink:#eef7f4;--sub:#b0cbc7;--edge:#ffffff18}
+*{box-sizing:border-box}html,body{width:100%;height:100%;margin:0;overflow:hidden;background:#0b1f27;color:var(--ink);font:14px "Segoe UI","Microsoft YaHei UI",sans-serif}
+canvas{position:absolute;inset:0;width:100%;height:100%}
+.dashboard{position:relative;max-width:900px;height:100%;margin:auto;display:flex;flex-direction:column;justify-content:center;padding:clamp(12px,4vw,42px);gap:clamp(7px,2vw,16px);overflow:auto}
+header{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}.eyebrow{font-size:10px;letter-spacing:.25em;color:#91d7d1}h1{margin:4px 0 0;font-size:clamp(18px,3.6vw,36px);letter-spacing:.06em;font-weight:550}.chip{font-size:11px;border:1px solid var(--edge);background:#12262bc9;border-radius:99px;padding:5px 10px;color:#b1d2cb}.chip[data-live="true"]{color:#99eed8;border-color:#59bb98}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}.card{padding:clamp(9px,1.8vw,18px);border:1px solid var(--edge);border-radius:12px;background:#10292dbd;min-width:0}.card label{display:block;color:var(--sub);font-size:11px}.card b{display:block;font-variant-numeric:tabular-nums;font-size:clamp(16px,3vw,27px);font-weight:550;margin:5px 0;overflow-wrap:anywhere}.card small{color:#9bbab8;display:block;font-size:10px;min-height:13px}.bar{height:3px;background:#bedcd518;border-radius:6px;margin-top:7px;overflow:hidden}.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#7bc6ba,#a5ead1);transition:width .26s ease}
+.foot{font-size:10px;color:#a2c0bf;line-height:1.5}.credit{font-size:10px;color:#8dafae;display:flex;justify-content:space-between;gap:8px}
+@media(max-width:500px){.dashboard{justify-content:center;padding:12px;gap:7px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.card{padding:8px}.card label{font-size:10px}.card b{font-size:16px;margin:3px 0}.card small{font-size:9px;min-height:9px}.bar{margin-top:4px}.credit{display:none}}@media(max-height:330px){.dashboard{justify-content:flex-start}.card{padding:5px}.card small,.credit,.foot{display:none}}
+</style>
+</head>
+<body><canvas id="ambient" aria-hidden="true"></canvas>
+<main class="dashboard">
+<header><div><div class="eyebrow">LOCAL HARDWARE · OPT-IN</div><h1>本机性能观察台</h1></div><span id="status" class="chip">未授权</span></header>
+<section class="grid" aria-label="本机实时指标">
+<div class="card"><label>CPU 占用</label><b id="cpu">—</b><small>系统总负载</small><div class="bar"><i id="cpuBar"></i></div></div>
+<div class="card"><label>GPU 占用</label><b id="gpu">—</b><small id="gpuNote">不可读显示 —</small><div class="bar"><i id="gpuBar"></i></div></div>
+<div class="card"><label>系统内存</label><b id="memory">—</b><small id="memoryNote">使用 / 总量</small><div class="bar"><i id="memoryBar"></i></div></div>
+<div class="card"><label>CPU / GPU 温度</label><b id="temp">— / —</b><small id="thermal">热区 —</small></div>
+<div class="card"><label>进程树占用</label><b id="tree">—</b><small id="treeNote">专用 / 工作集 MiB</small></div>
+<div class="card"><label>实际绘制 FPS</label><b id="draw">—</b><small id="target">目标 / 上限 —</small></div>
+</section><p class="foot">硬件授权只能从工坊发起。拒绝、撤回、暂停后所有实时数据清空；传感器不支持则显示不可用，不编造温度或帧率。此示例完全离线。</p>
+<div class="credit"><span>ccwall-scene/v1 · 独立纯代码示例</span><span id="age">等待本机授权</span></div>
+</main>
+<script>
+(()=>{
+'use strict';
+const el=id=>document.getElementById(id),canvas=el('ambient'),c=canvas.getContext('2d',{alpha:false});
+let w=0,h=0,dpr=1,paused=false,fps=30,raf=0,last=0,acc=0,phase=0,hardwareActive=false;
+const good=x=>typeof x==='number'&&Number.isFinite(x),f=(x,s='',n=0)=>good(x)?x.toFixed(n)+s:'—',val=(id,v)=>el(id).textContent=v;
+const bar=(id,v)=>el(id).style.width=(good(v)?Math.max(0,Math.min(100,v)):0)+'%';
+function hardware(m){
+ const active=m?.status==='active',v=active&&m.metrics&&typeof m.metrics==='object'?m.metrics:{};
+ hardwareActive=active;
+ val('status',active?'已授权 · 本机':m?.status==='paused'?'已暂停':m?.status==='unavailable'?'不可用':'未授权');el('status').dataset.live=String(active);
+ val('cpu',f(v.cpuPercent,'%',1));bar('cpuBar',v.cpuPercent);val('gpu',f(v.gpuPercent,'%',1));bar('gpuBar',v.gpuPercent);
+ val('gpuNote',v.gpuPartial===true?'部分可读':'不可读显示 —');
+ val('memory',good(v.memoryUsedMiB)&&good(v.memoryTotalMiB)?v.memoryUsedMiB.toFixed(0)+' MiB':'—');
+ val('memoryNote',good(v.memoryTotalMiB)?'总量 '+v.memoryTotalMiB.toFixed(0)+' MiB':'使用 / 总量');
+ bar('memoryBar',good(v.memoryUsedMiB)&&good(v.memoryTotalMiB)&&v.memoryTotalMiB>0?v.memoryUsedMiB*100/v.memoryTotalMiB:null);
+ val('temp',f(v.cpuTemperatureC,'°',1)+' / '+f(v.gpuTemperatureC,'°',1));
+ val('thermal',good(v.thermalZoneC)?'热区 '+f(v.thermalZoneC,'°C',1):'热区不可用');
+ val('tree',f(v.processTreePrivateMiB,' MiB'));val('treeNote','工作集 '+f(v.processTreeWorkingSetMiB,' MiB')+(v.processTreePartial?' · 部分统计':''));
+ val('draw',active?f(m.drawFps,'',1):'—');val('target','目标 / 上限 '+(active?f(m.targetFps,' FPS'):'—'));
+ val('age',good(v.sampleAgeMs)?'采样距今 '+(v.sampleAgeMs/1000).toFixed(1)+' 秒':active?'等待本机采样':'等待本机授权');
+}
+function resize(){w=Math.max(1,innerWidth);h=Math.max(1,innerHeight);dpr=Math.min(devicePixelRatio||1,2,3840/w,2160/h);canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);c.setTransform(dpr,0,0,dpr,0,0)}
+function report(){
+ if(!hardwareActive||paused||document.hidden)return;
+ if(typeof window.ccwall?.__reportFrame==='function'){window.ccwall.__reportFrame();return}
+ if(typeof window.__ccwallPreviewReportFrame==='function'){window.__ccwallPreviewReportFrame();return}
+
+}
+function draw(){
+ const g=c.createLinearGradient(0,0,w,h);g.addColorStop(0,'#0a202a');g.addColorStop(.47,'#12343b');g.addColorStop(1,'#183a3b');c.fillStyle=g;c.fillRect(0,0,w,h);
+ const r=Math.hypot(w,h)*.64;const halo=c.createRadialGradient(w*.78,h*.2,4,w*.78,h*.2,r);halo.addColorStop(0,'#6daec43b');halo.addColorStop(1,'#6daec400');c.fillStyle=halo;c.fillRect(0,0,w,h);
+ c.strokeStyle='#96ddd21a';c.lineWidth=1.1;for(let k=0;k<6;k++){c.beginPath();const y=h*.58+k*14;for(let x=0;x<=w+12;x+=12){let v=y+Math.sin(x*.014+phase*.34+k*.48)*9+Math.sin(x*.003-phase*.6)*12;x===0?c.moveTo(x,v):c.lineTo(x,v)}c.stroke()}
+ report()
+}
+function stop(){if(raf)cancelAnimationFrame(raf);raf=0;last=0;acc=0}
+function start(){if(!raf&&!paused&&!document.hidden){last=0;acc=0;raf=requestAnimationFrame(loop)}}
+function loop(ts){raf=0;if(paused||document.hidden)return;const dt=last?Math.min(100,ts-last):0;last=ts;acc+=dt;if(acc>=1000/fps-1){phase+=acc*.001;acc=0;draw()}raf=requestAnimationFrame(loop)}
+function state(m){if(good(m?.targetFps))fps=Math.max(15,Math.min(60,m.targetFps));if(typeof m?.paused==='boolean'){paused=m.paused;paused?stop():start()}}
+if(typeof window.ccwall?.onHardware==='function')window.ccwall.onHardware(hardware);
+if(typeof window.ccwall?.onState==='function')window.ccwall.onState(state);
+window.addEventListener('message',e=>{if(e.source!==parent||!e.data?.__ccwallScene)return;if(e.data.type==='hardware'&&typeof window.ccwall?.onHardware!=='function')hardware(e.data);if(e.data.type==='state'&&typeof window.ccwall?.onState!=='function')state(e.data)});
+window.addEventListener('resize',()=>{resize();if(paused)draw()});document.addEventListener('visibilitychange',()=>document.hidden?stop():start());window.addEventListener('pagehide',stop);
+resize();hardware({status:'revoked'});draw();start();
+})();
+</script></body></html>

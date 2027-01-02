@@ -1,0 +1,95 @@
+/* V2 main shell. Scoped strictly to validated V2 so all V1/classic geometry remains. */
+.gl-version-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-top:5px}
+.gl-version-heading strong{font-size:13px;color:var(--text)}
+.gl-version-heading span{font-size:10.5px;color:var(--sub);border:1px solid var(--line);padding:3px 7px;border-radius:999px;white-space:nowrap}
+.gl-presets-v1{grid-template-columns:repeat(3,minmax(0,1fr))}
+.gl-presets-v1 .gl-mini{height:57px}
+@media(max-width:650px){.gl-presets-v1{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* V2 colors span all main views, while creator workbench keeps the original safe full-width shell. */
+html .shell[data-gl-v2][data-gl-palette]:not([data-gl-active]){
+ background:linear-gradient(155deg,var(--bg-2),var(--bg))!important;color:var(--text)!important
+}
+html .shell[data-gl-v2][data-gl-palette]:not([data-gl-active])>.titlebar{
+ background:var(--glass,var(--panel))!important;border-color:var(--line)!important;color:var(--text)!important
+}
+html .shell[data-gl-v2][data-gl-palette]>.ambient,
+html .shell[data-gl-v2][data-gl-palette]>.grain,
+html .shell[data-gl-v2][data-gl-palette]>.sk-decor,
+html .shell[data-gl-v2][data-gl-palette]>.titlebar .sk-decor,
+html .shell[data-gl-v2][data-gl-palette]>.titlebar [class^="sk-tb-"]{display:none!important}
+html .shell[data-gl-v2][data-gl-active][data-gl-density="compact"] .main-head{gap:5px;padding:3px 4px 8px!important}
+html .shell[data-gl-v2][data-gl-active][data-gl-density="compact"] .gl-nav{gap:3px;padding:6px}
+html .shell[data-gl-v2][data-gl-active][data-gl-density="compact"] .gl-nav-button,
+html .shell[data-gl-v2][data-gl-active][data-gl-density="compact"] .gl-tool-item{min-height:30px;padding-block:5px}
+html .shell[data-gl-v2][data-gl-active][data-gl-density="compact"] .gl-side-section{padding-bottom:4px;margin-bottom:3px}
+html .shell[data-gl-v2][data-gl-active][data-gl-density="compact"] .gl-card-caption{gap:2px;padding-block:3px}
+html .shell[data-gl-v2][data-gl-active][data-gl-density="spacious"] .main-head{gap:12px;padding:7px 5px 17px!important}
+html .shell[data-gl-v2][data-gl-active][data-gl-density="spacious"] .gl-nav{gap:8px;padding:10px}
+html .shell[data-gl-v2][data-gl-active][data-gl-density="spacious"] .gl-tool-item{min-height:40px;padding-block:9px}
+html .shell[data-gl-v2][data-gl-active][data-gl-density="spacious"] .gl-side-section{padding-bottom:10px}
+html .shell[data-gl-v2][data-gl-active][data-gl-density="spacious"] .gl-card-caption{gap:5px;padding-block:10px}
+html .shell[data-gl-v2][data-gl-active][data-gl-view="creator"]>.main{min-height:0;min-width:0;overflow:hidden}
+html .shell[data-gl-v2][data-gl-active][data-gl-view="creator"] .creator-root{min-width:0;min-height:0;width:100%}
+html .shell[data-gl-v2][data-gl-view="creator"] .creator-head{max-width:100%;min-width:0}
+@media(max-width:650px){
+ html .shell[data-gl-v2][data-gl-active][data-gl-density="spacious"] .main-head,
+ html .shell[data-gl-v2][data-gl-active][data-gl-density="compact"] .main-head{padding:2px 4px 7px!important}
+ html .shell[data-gl-v2][data-gl-active][data-gl-density] .gl-nav{padding:5px!important;gap:1px!important}
+ html .shell[data-gl-v2][data-gl-active][data-gl-density] .gl-tool-item{min-height:43px;padding:4px 2px}
+}
+
+.gl-editor{display:grid;gap:12px;min-width:0;border:1px solid var(--line);padding:12px;border-radius:12px;background:var(--panel,var(--bg));color:var(--text)}
+.gl-editor-title{display:flex;align-items:center;justify-content:space-between;gap:10px}.gl-editor-title strong{display:block;font-size:15px}.gl-editor-title small,.gl-editor-group>small{display:block;color:var(--sub);font-size:11px;margin-top:3px;line-height:1.5}
+.gl-editor-group{display:grid;gap:8px;border-top:1px solid var(--line);padding-top:9px}.gl-editor-sub{font-size:12px;font-weight:650;color:var(--accent)}
+.gl-editor-fields{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;align-items:end}
+.gl-editor-fields label{min-width:0;display:grid;gap:4px;font-size:11px;color:var(--sub)}
+.gl-editor-fields .text-input{width:100%;min-width:0;height:32px;padding:4px 8px;font-size:12px}
+.gl-editor-fields .gl-editor-check{display:flex;align-items:center;grid-column:span 3;font-size:12px;line-height:1.5}
+.gl-editor-check input{flex:none;width:15px;height:15px;accent-color:var(--accent)}
+@media(max-width:850px){.gl-editor-fields{grid-template-columns:repeat(2,minmax(0,1fr))}.gl-editor-fields .gl-editor-check{grid-column:1/-1}}
+
+/* The selected V2 palette is inherited only by the trusted shell. Legacy skin may
+ * contain hard-coded light/dark colors; normalize the always-visible chrome. */
+html .shell[data-gl-v2][data-gl-palette]>.titlebar .brand-name,
+html .shell[data-gl-v2][data-gl-palette]>.titlebar .tb-chip,
+html .shell[data-gl-v2][data-gl-palette]>.titlebar .win-btn{color:var(--text)!important}
+html .shell[data-gl-v2][data-gl-palette]>.titlebar .brand-logo{background:var(--accent)!important;border-color:var(--line)!important}
+html .shell[data-gl-v2][data-gl-palette] .capsule{
+ background:var(--glass,var(--panel))!important;color:var(--text)!important;border-color:var(--line)!important;
+ box-shadow:var(--gl-shadow,0 8px 22px #0002)!important
+}
+html .shell[data-gl-v2][data-gl-palette] .capsule :is(.cap-title,.cap-apply-meta b,.cap-apply-pct){color:var(--text)!important}
+html .shell[data-gl-v2][data-gl-palette] .capsule :is(.cap-sub,.cap-empty,.cap-apply-meta span){color:var(--sub)!important}
+html .shell[data-gl-v2][data-gl-palette] .capsule .cap-btn{color:var(--text)!important;background:var(--panel-2)!important;border-color:var(--line)!important}
+html .shell[data-gl-v2][data-gl-palette] .capsule .cap-btn.main{background:var(--accent)!important;color:var(--accent-fg)!important}
+html .shell[data-gl-v2][data-gl-palette] .capsule .cap-btn.cap-stop{color:var(--danger)!important}
+html .shell[data-gl-v2][data-gl-palette] .capsule .sk-decor{display:none!important}
+
+/* V2 workspaces use the original full-width editor shell, but 1fr's default
+ * min-content sizing can exceed a narrow physical window. Explicitly zero the
+ * track minimum and allow trusted chrome to reflow; never crop a revoke button. */
+html .shell[data-gl-v2].is-creator{
+ grid-template-columns:minmax(0,1fr)!important;grid-template-rows:auto minmax(0,1fr)!important;min-width:0;max-width:100%
+}
+html .shell[data-gl-v2].is-creator>.titlebar{
+ min-width:0;width:100%;height:auto!important;min-height:44px;flex-wrap:wrap;gap:5px
+}
+html .shell[data-gl-v2].is-creator>.main{min-width:0;min-height:0;max-width:100%;overflow:hidden}
+html .shell[data-gl-v2].is-creator>.titlebar .brand{min-width:0;max-width:48%;flex:0 1 auto!important}
+html .shell[data-gl-v2].is-creator>.titlebar .tb-right{min-width:0;max-width:100%;height:auto;flex:1 1 auto;overflow-x:auto;scrollbar-width:thin}
+@media(max-width:560px){
+ html .shell[data-gl-v2].is-creator>.titlebar .brand{max-width:35%}
+ html .shell[data-gl-v2].is-creator>.titlebar .tb-right{justify-content:flex-start;gap:2px}
+ html .shell[data-gl-v2].is-creator>.titlebar .tb-chip{flex:none;padding:0 6px;min-width:29px}
+ html .shell[data-gl-v2].is-creator>.titlebar .win-btn{width:28px!important}
+ html .shell[data-gl-v2].is-creator>.titlebar .win-btns{flex:none}
+}
+
+/* A running wallpaper's original fixed control capsule must not intercept V2
+ * bottom navigation in a narrow window. Keep both independent click targets. */
+html .shell[data-gl-v2][data-gl-active][data-gl-nav="bottom"]>.capsule{
+ bottom:calc(66px + var(--gl-pad,12px) + var(--gl-gap,16px))!important;left:50%!important;max-width:calc(100vw - 24px)!important
+}
+html .shell[data-gl-v2][data-gl-active][data-gl-nav="bottom"]:has(>.capsule) .main .scroll{
+ padding-bottom:148px!important
+}

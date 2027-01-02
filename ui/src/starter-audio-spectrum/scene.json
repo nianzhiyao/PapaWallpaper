@@ -1,0 +1,12 @@
+{
+  "schema":"ccwall-scene/v1",
+  "id":"sound-tide-demo",
+  "name":"声波潮汐",
+  "version":"1.0.0",
+  "author":"开放协议示例",
+  "description":"无声离线频谱观察示例；仅明确本机系统播放频谱授权后绘制，默认静止。",
+  "entry":"index.html",
+  "features":["audioSpectrum"],
+  "tags":["代码示例","音频律动"],
+  "properties":[]
+}

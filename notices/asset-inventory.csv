@@ -1,0 +1,48 @@
+﻿类别,名称,工程内位置,字节,SHA-256,说明
+角色,墨幕,ui/src/assets/huaya/01.png,960299,f55aa05c3fb06ade2fc30256ab5f100f50fffb771e214914cae3dc40af32eb28,花芽系列 · 午夜影院
+角色缩略图,墨幕,ui/src/assets/huaya-cards/pet-01.png,30371,af6213db5d0b645b7834d97e7eb6bbb1457ae1d1925938d5c858ca99e7853e54,花芽系列 · 午夜影院
+角色,跳糖,ui/src/assets/huaya/02.png,950766,612558432ccf95d2530228bd899df4e1c63109a14d7de0720296e24a07ee634d,花芽系列 · 蜜桃汽水
+角色缩略图,跳糖,ui/src/assets/huaya-cards/pet-02.png,26743,1187cc79e7c739701278b73f781ac7bbfe832ac56c89679929204d0b721a869e,花芽系列 · 蜜桃汽水
+角色,小巡,ui/src/assets/huaya/03.png,1094937,9fcf5350201ea2ca1a2d5e0b5ca219c6da66cb664fddff5daa438cdba803f2b1,花芽系列 · 霓虹夜巡
+角色缩略图,小巡,ui/src/assets/huaya-cards/pet-03.png,31639,8ff051b72c472b605db6d36c7a1f71fb9e7b452f88f6a4d92ac24b6a10566aee,花芽系列 · 霓虹夜巡
+角色,赤铆,ui/src/assets/huaya/04.png,1022283,6c01bfdd2dece861234e8260dafd39695e490ac9519d524a115e3201ccc522cc,花芽系列 · 赤焰骑士
+角色缩略图,赤铆,ui/src/assets/huaya-cards/pet-04.png,32160,37512b2a9007c2fe5cdf114324df10a84da5feac9ded881876b90f509fc14b1f,花芽系列 · 赤焰骑士
+角色,柑仔,ui/src/assets/huaya/05.png,941716,0d57bc6487dbebcf71e75d9cdeda1ca82fa6ad4c459a2762ce67049ce2f80a98,花芽系列 · 橘园晴日
+角色缩略图,柑仔,ui/src/assets/huaya-cards/pet-05.png,28801,2a091be648f75c840635a6af795713709d5b25459b442347f7693938b6372629,花芽系列 · 橘园晴日
+角色,流萤,ui/src/assets/huaya/06.png,1119485,387181fb3c9eae8bb64908eaf66e00f4ed72a621809e989786853089a1d1f5ec,花芽系列 · 极光琉璃
+角色缩略图,流萤,ui/src/assets/huaya-cards/pet-06.png,33675,79441127e0665c58212876cfb87a20488195ae1fb89651bac3098a8861d06309,花芽系列 · 极光琉璃
+角色,星绒,ui/src/assets/huaya/07.png,1093247,9afcae55540d37d219e69984d896dc57585de00b3f8711af35efcfae1c953854,花芽系列 · 星河绒毯
+角色缩略图,星绒,ui/src/assets/huaya-cards/pet-07.png,34019,9cd588d8e5c8abf21d34cf3b90d7e4338114c0e0ebf957e3e253b19fff9b2c95,花芽系列 · 星河绒毯
+角色,兜兜,ui/src/assets/huaya/08.png,959726,d13a73f1d777c586a96728002edad5b3fb1d8e2b5c517de2e1b95a19bd90d4ca,花芽系列 · 晴空邮局
+角色缩略图,兜兜,ui/src/assets/huaya-cards/pet-08.png,28582,bf42ab75daa5ff4ca0d0296a2183eade9e7fdac06393daf2243642dae7b922e0,花芽系列 · 晴空邮局
+角色,铃雪,ui/src/assets/huaya/09.png,1090675,d922d753fce157795ac291236a6f86fc1e1c6d0f73857610e38a9c705a278d85,花芽系列 · 初雪风铃
+角色缩略图,铃雪,ui/src/assets/huaya-cards/pet-09.png,32757,da43ccda955ec98f0a355baed1bb50162e04d5adcb220f0d62a6fdf6d3305294,花芽系列 · 初雪风铃
+角色,酪酪,ui/src/assets/huaya/10.png,902456,e1863435f4536eb1e34a78e7a3d07fb70dbc442d6e3fe6a2779df26c3ea421f7,花芽系列 · 奶油午后
+角色缩略图,酪酪,ui/src/assets/huaya-cards/pet-10.png,28164,e92eeafd21c58f82cdada4f989091b83ca6acd09f4eb2c96a3012d7bfffd1271,花芽系列 · 奶油午后
+角色,铆豆,ui/src/assets/huaya/11.png,1169008,03d89af8bfac2ac7b9cc7161809881390e7a22113e9902921635701d903e51be,花芽系列 · 云端飞行
+角色缩略图,铆豆,ui/src/assets/huaya-cards/pet-11.png,33303,ef5126aafd1cc14ae523087d513d71b9028a5bdc5dce4679a4b3b5171e52323c,花芽系列 · 云端飞行
+品牌,app.ico,ccwall/assets/app.ico,128432,e0d286c080ed3f859597bb7251fbc426ac8368e5795748e810a99a007ccaab8d,官方
+品牌,community.ico,ccwall/assets/community.ico,14588,4f590f36311720a32ad73296055d10109bdd90b2bd6b0a5e389d79d0c2791fc0,独立构建
+品牌,app_icon.png,ui/src/assets/app_icon.png,24334,f47d71c2748225a03c019dc7538d297af137eca8f9f2794eb0d0d09e543b72a1,官方
+品牌,community.png,ui/src/assets/community.png,6107,90cee54656fe21dc86784ca41b6f532e8ab1f3daabfe7260f194406905d56566,独立构建
+安装器,安装器原图.jpg,ccwall/installer/installer_assets.hpp#BgJpegBase64,57628,2a66e826377bb9d04edaa4b11962dc076e2c026f4fd57231b1ee3ed60d471107,社区安装器原有白猫插画
+安装器,安装器图标.png,ccwall/installer/installer_assets.hpp#IconPngBase64,18353,630cb91effb9d3cee4e381a2e65a2b880041a3a07f35efdee84f9e7eaf6aae4c,项目原稿
+封面,极光天气时钟,ccwall/scenes/aurora-clock/thumb.svg,2041,12dedaceff9da79e009b6104b0189a19ed49075dc775cc0e3f6f47587311b1f4,场景封面
+互动场景,极光天气时钟,ccwall/scenes/aurora-clock/index.html,7948,a7de149dccea92b9806a76b0ec10de59e8bfce5b565c52abe0e1f2a42fd4270c,文件含代码及内嵌资源，代码与美术分别适用各自声明
+封面,底图互动特效画布,ccwall/scenes/canvas-fx/thumb.svg,1534,76dccae48d4964c3c00ec23a76cabbeedb2b21d9b4a06c3cf77ed6ca059e6324,场景封面
+互动场景,底图互动特效画布,ccwall/scenes/canvas-fx/index.html,10882,dfab74713934aefbc6eb80164e3a44b358db1c2a441b57394c7ec378eb27637f,文件含代码及内嵌资源，代码与美术分别适用各自声明
+安装器,沙发 · 雨窗贴贴,ccwall/installer/shafa-rain.png,2773400,5c0cd5dfc8acce196b6e30901b3a63fd15fb75d8fc7e9903f2759ce50cf8ea98,项目方提供的原图，官方安装界面圆形取景，未改动原画。
+主题,沙发在家 · 给你留了座,ui/src/assets/shafa/chair.jpg,368085,a13fe18471a63935067d8d996db0fd9f14234dea585e06ba2afda5078e640efc,《沙发在家》主题横幅、工坊封面与故事插图，沿用项目方主题素材。
+主题,沙发在家 · 蓝边小毯子,ui/src/assets/shafa/kitten.jpg,49918,d41baf305871aa67d9031eb27969a727910caaf905783d3ac4dd5b97bb9f15f2,《沙发在家》主题头像，沿用项目方主题素材。
+内置原创壁纸,沙发 · 夏日木廊,ui/public/wallpapers/shafa-summer.png,2528001,b2b85470e1f0b5912821e839917adda3fccf62958c66c6c9e600ac84ab260323,项目方提供原画，AI 辅助局部修正猫咪表情
+内置原创壁纸,沙发 · 给你留了座,ui/public/wallpapers/shafa-chair.png,2843507,f43c2db8de0e583004b605a1d7521d8161cd37a5c2b39a2ed73ea9578a67f00e,项目方提供的原图
+内置原创壁纸,海风拂过草帽,ui/public/wallpapers/sea-breeze-summer.png,2366717,f8dcb1a4449be3ae6a166a740bce4eb0399f85d9ad6b1cf84ca07fd78dd55f18,项目方提供的原图
+内置原创壁纸,湖畔小火车,ui/public/wallpapers/mountain-train.png,2332649,6b9a1adf5918cf29ca5040bd0d823847e4755f761b0945786f1ae7fbed900fb6,项目方提供的原图
+内置原创壁纸,银杏巷的小狗,ui/public/wallpapers/autumn-puppy.png,2595065,97d11d6fba4f07a9fe098421ff18df1c6703b22881b547722d2d165ece5da8b3,项目方提供的原图
+内置原创壁纸,沙发 · 午后光斑,ui/public/wallpapers/shafa-sunlight.png,2040527,b191b2f08f45982bdd4c217497aff101e3874b088e8e297794d71d291be79fc0,项目方提供的原图
+内置原创壁纸,沙发 · 雨窗贴贴,ui/public/wallpapers/shafa-rain.png,2456894,2650516209bfa6d3d7d6a040ded29be44b53fb4d376c7223865c2db1ff811471,项目方提供的原图
+内置原创壁纸,落日与蝴蝶,ui/public/wallpapers/sunset-butterfly.png,2258160,c14f946ac1578bae7ff6fc9dcb2ba5c515045b6561cd64fd2e17f9d375ed3378,项目方提供的原图
+内置原创壁纸,书页上的午睡,ui/public/wallpapers/book-nap.png,2076783,c9a317b055b498b8f3aaf68e1a8462eeeb99c6cb81de8cf3a6829c5c3006cf49,项目方提供的原图
+内置原创壁纸,踏浪小柯基,ui/public/wallpapers/corgi-surf.png,2168996,f401c709ac8094e5a827381c025a4662159465727b7796f3417709b51a3504a2,项目方提供的原图
+内置原创壁纸,樱花雨巷,ui/public/wallpapers/cherry-rain.png,2511892,3985fae0e48c9ec11370e87571933c63fd3eeb19aa6213549401e9d3e1b94163,项目方提供的原图
+内置原创壁纸,海风与白猫,ui/public/wallpapers/sea-breeze-white-cat.png,2294534,e48a35804799b22d1c0829c84a849caf0a6e2b61f34a292d5560dbe6ab058a81,项目方提供的原图

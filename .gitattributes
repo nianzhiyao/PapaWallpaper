@@ -1,0 +1,12 @@
+* text=auto eol=lf
+*.png -text
+*.jpg -text
+*.ico -text
+*.glb -text
+notices/player/* -text
+notices/player-1204/* -text
+notices/asset-inventory.csv -text
+ccwall/scenes/*/index.html -text
+ccwall/scenes/*/thumb.svg -text
+*.mp3 -text
+*.mp4 -text

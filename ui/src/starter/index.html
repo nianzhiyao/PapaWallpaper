@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>星光随行</title>
+<style>
+body{margin:0;overflow:hidden;background:radial-gradient(ellipse at 65% 85%,#284462,#101934 63%,#080e21)}
+canvas{display:block;width:100vw;height:100vh;touch-action:none}
+</style>
+</head>
+<body>
+<canvas aria-label="点击移动星光"></canvas>
+<script>
+const canvas=document.querySelector('canvas'), g=canvas.getContext('2d')
+const api=window.ccwall
+const opts={tint:'#ffde99',radius:40,pulse:true}
+let x=.5,y=.5,frame=0,last=-1000,paused=false,fps=30
+function draw(t){
+  const w=innerWidth,h=innerHeight
+  g.clearRect(0,0,w,h)
+  for(let i=1;i<=85;i++){
+    g.fillStyle='rgba(223,237,255,'+(.16+(i%6)*.09)+')'
+    g.fillRect(w*(i*.61803%1),h*(i*i*.331%1),1+i%2,1+i%2)
+  }
+  const r=Math.max(10,Math.min(96,Number(opts.radius)||40))*(opts.pulse?1+.09*Math.sin(t*.002):1)
+  const c=/^#[0-9a-f]{6}$/i.test(opts.tint)?opts.tint:'#ffde99'
+  const glow=g.createRadialGradient(x*w,y*h,0,x*w,y*h,r*3)
+  glow.addColorStop(0,'#fffceb');glow.addColorStop(.08,c);glow.addColorStop(.34,c+'50');glow.addColorStop(1,c+'00')
+  g.fillStyle=glow;g.fillRect(x*w-r*3,y*h-r*3,6*r,6*r)
+  api?.__reportFrame?.()
+}
+function loop(t){
+  frame=0
+  if(paused||document.hidden)return
+  if(t-last>=1000/fps-.8){draw(t);last=t}
+  if(opts.pulse)frame=requestAnimationFrame(loop)
+}
+function refresh(){
+  cancelAnimationFrame(frame);last=-1000
+  if(!paused&&!document.hidden)frame=requestAnimationFrame(loop)
+}
+function resize(){
+  const d=Math.min(devicePixelRatio,2)
+  canvas.width=innerWidth*d;canvas.height=innerHeight*d;g.setTransform(d,0,0,d,0,0)
+  refresh()
+}
+function move(a,b){if(!paused&&Number.isFinite(a)&&Number.isFinite(b)){x=a;y=b;refresh()}}
+function settings(p){Object.assign(opts,p);refresh()}
+function state(s){paused=!!s.paused;fps=Math.min(60,Math.max(1,Number(s.targetFps)||30));refresh()}
+if(api?.__v1){
+  api.onPointer(e=>{if(e.event==='down')move(e.nx,e.ny)})
+  api.onProps(settings);api.onState(state)
+}else{
+  canvas.onpointerdown=e=>move(e.clientX/innerWidth,e.clientY/innerHeight)
+  addEventListener('message',e=>{
+    const m=e.data
+    if(e.source!==parent||!m?.__ccwallScene)return
+    if(m.type==='props')settings(m.props)
+    if(m.type==='state')state(m)
+  })
+}
+addEventListener('resize',resize)
+document.addEventListener('visibilitychange',refresh)
+resize()
+</script>
+</body>
+</html>

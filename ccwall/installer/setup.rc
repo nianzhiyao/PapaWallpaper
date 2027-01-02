@@ -1,0 +1,67 @@
+#pragma code_page(65001)
+#include <winver.h>
+
+#ifndef CCWALL_VER_MAJOR
+#define CCWALL_VER_MAJOR 0
+#define CCWALL_VER_MINOR 1
+#define CCWALL_VER_PATCH 0
+#endif
+#ifndef CCWALL_VER_FULL
+#define CCWALL_VER_FULL "0.1.0"
+#endif
+
+#ifdef PAPA_OFFICIAL_BUILD
+101 ICON "../assets/app.ico"
+211 RCDATA "../installer/shafa-rain.png"
+#else
+101 ICON "../assets/community.ico"
+#endif
+
+1 VERSIONINFO
+ FILEVERSION CCWALL_VER_MAJOR,CCWALL_VER_MINOR,CCWALL_VER_PATCH,0
+ PRODUCTVERSION CCWALL_VER_MAJOR,CCWALL_VER_MINOR,CCWALL_VER_PATCH,0
+ FILEFLAGSMASK 0x3fL
+ FILEFLAGS 0x0L
+ FILEOS 0x40004L
+ FILETYPE 0x1L
+ FILESUBTYPE 0x0L
+BEGIN
+    BLOCK "StringFileInfo"
+    BEGIN
+        BLOCK "080404b0"
+        BEGIN
+#ifdef PAPA_OFFICIAL_BUILD
+            VALUE "CompanyName", "爬爬壁纸"
+#else
+            VALUE "CompanyName", "云窗桌面"
+#endif
+#ifdef PAPA_OFFICIAL_BUILD
+            VALUE "FileDescription", "爬爬壁纸 v" CCWALL_VER_FULL " 安装程序"
+#else
+            VALUE "FileDescription", "云窗桌面 v" CCWALL_VER_FULL " 安装程序"
+#endif
+            VALUE "FileVersion", CCWALL_VER_FULL
+#ifdef PAPA_OFFICIAL_BUILD
+            VALUE "InternalName", "PapaWallpaper-Setup"
+#else
+            VALUE "InternalName", "LocalCanvas-Setup"
+#endif
+            VALUE "LegalCopyright", "Copyright (C) 2026 爬爬壁纸"
+#ifdef PAPA_OFFICIAL_BUILD
+            VALUE "OriginalFilename", "PapaWallpaper-Setup-" CCWALL_VER_FULL ".exe"
+#else
+            VALUE "OriginalFilename", "LocalCanvas-Setup-" CCWALL_VER_FULL ".exe"
+#endif
+#ifdef PAPA_OFFICIAL_BUILD
+            VALUE "ProductName", "爬爬壁纸"
+#else
+            VALUE "ProductName", "云窗桌面"
+#endif
+            VALUE "ProductVersion", CCWALL_VER_FULL
+        END
+    END
+    BLOCK "VarFileInfo"
+    BEGIN
+        VALUE "Translation", 0x0804, 1200
+    END
+END

@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; connect-src 'none'; media-src 'none'; base-uri 'none'">
+<title>声波潮汐</title>
+<style>
+:root{color-scheme:dark;--ink:#eaf5f5;--dim:#b1c2d1;--edge:#b5dfe529;font:14px "Segoe UI","Microsoft YaHei UI",sans-serif}
+*{box-sizing:border-box}html,body{width:100%;height:100%;margin:0;overflow:hidden;background:#101d2d;color:var(--ink)}
+main{height:100%;max-width:1140px;margin:auto;display:flex;flex-direction:column;justify-content:center;gap:clamp(8px,2vw,20px);padding:clamp(16px,4vw,48px);position:relative;overflow:auto}
+header{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}.eyebrow{font-size:10px;letter-spacing:.25em;color:#9bcacb}h1{font-weight:520;font-size:clamp(20px,4vw,42px);letter-spacing:.13em;margin:3px 0 0}.chip{background:#213142;border:1px solid var(--edge);padding:6px 12px;border-radius:99px;color:#c1d2de;font-size:11px}.chip[data-live="true"]{color:#c1f4e9;border-color:#79d9c0}
+.visual{position:relative;min-height:96px;height:clamp(120px,48vh,480px);border:1px solid var(--edge);border-radius:14px;overflow:hidden;flex:none}canvas{width:100%;height:100%;display:block}.axis{position:absolute;inset:auto 13px 9px;display:flex;justify-content:space-between;gap:8px;color:#aac1d0;font-size:10px;pointer-events:none}
+.bands{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.band{min-width:0;background:#172537;border:1px solid var(--edge);border-radius:9px;padding:clamp(7px,1.5vw,14px)}.band span{display:block;color:var(--dim);font-size:11px}.band b{font-size:clamp(14px,2.7vw,26px);font-weight:560;font-variant-numeric:tabular-nums;display:block;margin:4px 0}.bar{height:3px;border-radius:5px;background:#9ccdd11c;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,#55a5b9,#a6e5dc);width:0}
+footer{color:#9bb3c6;font-size:10px;line-height:1.6}.credit{display:flex;justify-content:space-between;gap:6px;color:#83a7b5;font-size:9.5px;letter-spacing:.06em}
+@media(max-width:470px){main{padding:10px;gap:8px}.bands{gap:4px}.band{padding:5px}.band span{font-size:10px}.credit{display:none}}@media(max-height:330px){main{justify-content:flex-start;padding:8px}.visual{height:32vh}.band{padding:4px}footer{display:none}}
+</style></head>
+<body>
+<main>
+<header><div><div class="eyebrow">LOCAL SPECTRUM · OPT-IN</div><h1>声波潮汐</h1></div><span class="chip" id="status">未授权 · 静止</span></header>
+<section class="visual"><canvas id="tide" aria-label="匿名频谱的潮汐图"></canvas><div class="axis"><span>低频</span><span>128 个频段</span><span>高频</span></div></section>
+<div class="bands"><div class="band"><span>低频</span><b id="low">—</b><div class="bar"><i id="lowbar"></i></div></div><div class="band"><span>中频</span><b id="mid">—</b><div class="bar"><i id="midbar"></i></div></div><div class="band"><span>高频</span><b id="high">—</b><div class="bar"><i id="highbar"></i></div></div><div class="band"><span>强度 RMS</span><b id="rms">—</b><div class="bar"><i id="rmsbar"></i></div></div></div>
+<footer id="note">请在工坊明确允许本次频谱访问。没有授权，不采集、没有模拟值，也不会产生声音。</footer>
+<div class="credit"><span>独立纯代码 · ccwall-scene/v1</span><span>不录音 / 不联网 / 不改变音量</span></div></main>
+<script>
+(()=>{
+'use strict';
+const el=id=>document.getElementById(id), canvas=el('tide'), c=canvas.getContext('2d',{alpha:false}), keys=['low','mid','high','rms'];
+const unit=v=>typeof v==='number'&&Number.isFinite(v)&&v>=0&&v<=1;
+let spectrum=null, status='revoked', paused=false, raf=0, sequence=-1, stale=0;
+const statuses={starting:'正在启动',active:'已授权 · 本机',paused:'已暂停 · 静止',revoked:'未授权 · 静止',unavailable:'不可用 · 请重新授权'};
+const valid=r=>r&&Array.isArray(r.bins)&&r.bins.length===128&&Array.from(r.bins).every(unit)&&keys.every(k=>unit(r[k]));
+function draw(){
+  raf=0;const w=canvas.clientWidth,h=canvas.clientHeight;if(!w||!h)return;
+  const d=Math.min(devicePixelRatio||1,2,3840/w,2160/h);
+  if(canvas.width!==Math.round(w*d)||canvas.height!==Math.round(h*d)){canvas.width=Math.round(w*d);canvas.height=Math.round(h*d)}
+  c.setTransform(d,0,0,d,0,0);let g=c.createLinearGradient(0,0,w,h);g.addColorStop(0,'#101d30');g.addColorStop(.53,'#152e43');g.addColorStop(1,'#16323a');c.fillStyle=g;c.fillRect(0,0,w,h);
+  const halo=c.createRadialGradient(w*.35,h*.22,1,w*.35,h*.22,w*.65);halo.addColorStop(0,'#587eaf29');halo.addColorStop(1,'#587eaf00');c.fillStyle=halo;c.fillRect(0,0,w,h);
+  const l=12,r=w-12,base=h*.76,usable=Math.max(1,r-l),span=h*.65;
+  c.strokeStyle='#b0c9d91b';c.lineWidth=1;for(let j=0;j<5;j++){let y=h*.12+j*span/4;c.beginPath();c.moveTo(l,y);c.lineTo(r,y);c.stroke()}
+  c.strokeStyle='#98ced291';c.beginPath();c.moveTo(l,base);c.lineTo(r,base);c.stroke();
+  // Use only supplied anonymous, normalized bands; no oscillator or waveform.
+  if(!spectrum||paused||document.hidden){c.font=Math.max(10,Math.min(16,w*.035))+'px Segoe UI, Microsoft YaHei UI, sans-serif';c.fillStyle='#a6c2cb';c.textAlign='center';c.fillText(status==='starting'?'等待本机频谱…':'频谱静止 · 无实时数据',w/2,h*.45);return}
+  const v=spectrum.bins;
+  for(let layer=3;layer>=0;layer--){c.beginPath();c.moveTo(l,base);for(let i=0;i<v.length;i++){const x=l+usable*i/(v.length-1),he=span*(v[i]*.80+v[Math.max(0,i-1)]*.10+v[Math.min(127,i+1)]*.10);c.lineTo(x,base-he*(.59+layer*.14));}c.lineTo(r,base);c.closePath();const col=c.createLinearGradient(0,h*.08,0,base);col.addColorStop(0,['#91eee343','#6ac0d24c','#609bd052','#6d8dc04a'][layer]);col.addColorStop(1,'#7daeba06');c.fillStyle=col;c.fill();c.strokeStyle=['#a0eee4ab','#8ecde3a1','#77b0d593','#9aaed285'][layer];c.lineWidth=1.05;c.stroke()}
+  for(let i=0;i<128;i++){const x=l+(i+.5)*usable/128,bw=Math.max(.5,usable/128*.46),y=v[i]*span*.30;c.fillStyle='rgba(130,222,213,'+(.23+v[i]*.54)+')';c.fillRect(x-bw/2,base-y,bw,y)}
+  window.ccwall?.__reportFrame?.();
+}
+function refresh(immediate=false){if(immediate){if(raf)cancelAnimationFrame(raf);draw()}else if(!raf)raf=requestAnimationFrame(draw)}
+function paint(){const active=status==='active'&&!!spectrum&&!paused&&!document.hidden;el('status').textContent=paused?statuses.paused:status==='active'&&!spectrum?'等待本机频谱':statuses[status]||statuses.unavailable;el('status').dataset.live=String(active);
+ for(const k of keys){const v=active?spectrum[k]:null;el(k).textContent=unit(v)?Math.round(v*100)+'%':'—';el(k+'bar').style.width=unit(v)?(100*v)+'%':'0'}
+ el('note').textContent=active?'此图只接收本机系统播放频谱，不会产生声音。撤回授权后立即清空。':status==='unavailable'?'本机频谱当前不可用，请回工坊明确重新授权。':'请在工坊明确允许本次频谱访问。没有实时数据，不会使用模拟值，也不会产生声音。';refresh(!active)}
+function blank(){spectrum=null;clearTimeout(stale);stale=0;paint()}
+function audio(m){status=typeof m?.status==='string'&&Object.hasOwn(statuses,m.status)?m.status:'unavailable';spectrum=status==='active'&&valid(m.spectrum)?{...m.spectrum,bins:m.spectrum.bins.slice()}:null;clearTimeout(stale);if(spectrum)stale=setTimeout(()=>{status='unavailable';blank()},4300);paint()}
+function state(m){paused=m?.paused===true;if(paused)blank();else paint()}
+const api=window.ccwall;if(typeof api?.onAudioSpectrum==='function')api.onAudioSpectrum(audio);if(typeof api?.onState==='function')api.onState(state);
+window.addEventListener('message',e=>{const m=e.data;if(e.source!==parent||!m?.__ccwallScene)return;if(m.type==='audioSpectrum'&&typeof api?.onAudioSpectrum!=='function'&&e.origin==='https://app.ccwall.local'&&Number.isSafeInteger(m.__audioSequence)&&m.__audioSequence>=sequence&&(m.__audioSequence>sequence||m.status!=='active')){sequence=m.__audioSequence;audio(m)}if(m.type==='state'&&typeof api?.onState!=='function')state(m)});
+addEventListener('resize',()=>refresh(true));document.addEventListener('visibilitychange',()=>{if(document.hidden)blank();else refresh(true)});addEventListener('pagehide',()=>{status='revoked';blank()});paint();
+})();
+</script>
+</body></html>

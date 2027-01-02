@@ -1,0 +1,75 @@
+/* Window hit targets use logical pixels. Keep the scrollbar inside the content inset. */
+.gl-passthrough { display:contents }
+.shell > .resize-edge { z-index: 1000 }
+.shell > :is(.edge-top,.edge-bottom) { height:7px;left:12px;right:12px }
+.shell > :is(.edge-left,.edge-right) { width:7px;top:12px;bottom:12px }
+.shell > :is(.edge-tl,.edge-tr,.edge-bl,.edge-br) { width:12px;height:12px }
+.gl-title-gap { position:fixed;inset:0 0 auto;height:var(--gl-pad);z-index:12;user-select:none }
+.titlebar { user-select:none }
+.toasts { inset: auto auto 100px 50%;transform:translateX(-50%);pointer-events:none }
+html[data-skin="layout"] body { background:var(--bg);color:var(--text) }
+html .shell[data-gl-v2][data-gl-active] {
+  max-width:none;
+  padding-inline:calc(max(0px,(100% - var(--gl-max)) / 2) + var(--gl-pad))!important;
+  color:var(--text);
+}
+html .shell[data-gl-v2]>.titlebar { flex-wrap:nowrap;min-height:48px }
+html .shell[data-gl-v2]>.titlebar .brand { max-width:29% }
+html .shell[data-gl-v2]>.titlebar .search { flex:1 1 var(--gl-search-width);min-width:100px;max-width: min(38vw,520px)!important }
+html .shell[data-gl-v2] .search { color:var(--text);background:var(--glass);border-color:var(--line) }
+html .shell[data-gl-v2]>.titlebar .tb-right { flex:1 0 auto }
+html .shell[data-gl-v2] .gl-more { display:inline-flex;align-items:center;width:auto;gap:4px;padding-inline:9px;white-space:nowrap;font-size:13px }
+html .shell[data-gl-v2][data-gl-active]>.gl-tools.gl-tools-menu {
+  position:absolute;grid-area:auto!important;top:calc(var(--gl-pad) + 53px);
+  right:calc(max(0px,(100% - var(--gl-max)) / 2) + var(--gl-pad) + 104px);
+  width:203px;max-height:calc(100vh - 112px);height:auto;z-index:85;
+  padding:8px;flex-direction:column;align-items:stretch;
+  background:var(--panel)!important;box-shadow:0 10px 30px #09142230!important
+}
+html .shell[data-gl-v2]>.gl-tools.gl-tools-menu .gl-tool-group { flex-direction:column;align-items:stretch;width:auto }
+html .shell[data-gl-v2]>.gl-tools.gl-tools-menu .gl-tool-item { width:100%;min-height:36px }
+html .shell[data-gl-v2][data-gl-active][data-gl-nav="rail"]>.gl-nav { gap:7px;padding:6px 4px }
+html .shell[data-gl-v2][data-gl-nav="rail"] .gl-nav-button { padding:9px 2px;min-height:max-content;gap:5px;flex:none }
+html .shell[data-gl-v2][data-gl-nav="rail"] .gl-nav-button i { position:static;margin:0 auto;font-size:11px;height:17px }
+html .shell[data-gl-v2][data-gl-nav="rail"] .gl-nav-button span { white-space:nowrap;overflow:visible }
+html .shell[data-gl-v2][data-gl-active][data-gl-nav="top"]>.gl-nav { padding:4px 8px;align-items:center }
+html .shell[data-gl-v2][data-gl-active]>.gl-nav .gl-nav-button { min-height:32px }
+html .shell[data-gl-v2][data-gl-active] .gl-flow { position:relative;overflow-anchor:none;scrollbar-gutter:stable;scrollbar-color:var(--line) transparent }
+html .shell[data-gl-v2][data-gl-active][data-gl-density] .gl-flow .main-head {
+  flex-direction:column;align-items:stretch;flex-wrap:nowrap;gap:8px;
+  padding:2px 0 12px!important;overflow:visible
+}
+html .shell[data-gl-v2][data-gl-active][data-gl-density] .gl-flow .main-head-row1 {
+  flex:none;justify-content:space-between;overflow:visible;flex-wrap:wrap;gap:7px
+}
+html .shell[data-gl-v2][data-gl-active] .gl-flow .head-title {font-size:clamp(25px,2.25vw,36px)!important}
+html .shell[data-gl-v2][data-gl-active] .gl-flow .main-head-brand {justify-content:flex-start;gap:10px}
+html .shell[data-gl-v2][data-gl-active] .gl-flow .head-right {flex-wrap:wrap;gap:8px;margin-left:0}
+html .shell[data-gl-v2][data-gl-active] .gl-flow :is(.hero-wrap,.pager-inline-wrap).is-collapsed {
+  margin-block:0!important;pointer-events:none;visibility:hidden
+}
+html .shell[data-gl-v2][data-gl-active] .gl-flow .pager-inline-bar { color:var(--text);border-color:var(--line);box-shadow:var(--gl-shadow) }
+html .shell[data-gl-v2] :is(.source-pill-trigger,.seg,.btn.ghost,.source-account-trigger) {
+  background:var(--glass)!important;border-color:var(--line)!important;color:var(--text)!important;
+  box-shadow:none!important;border-radius:var(--gl-button-radius)!important
+}
+html .shell[data-gl-v2] :is(.seg button,.pi-num,.pi-nav-btn) {color:var(--sub)}
+html .shell[data-gl-v2] :is(.seg button.on,.pi-num.on,.btn.primary) {
+  color:var(--accent-fg)!important;background:var(--accent)!important;border-color:var(--accent)!important;box-shadow:none!important
+}
+html .shell[data-gl-v2] :is(.seg button.on,.seg button) { border-radius:var(--gl-button-radius) }
+html .shell[data-gl-v2] :is(.btn.ghost,.source-pill-trigger,.gl-more,.seg button:not(.on)):hover{background:var(--accent-soft)!important;color:var(--accent)!important}
+html .shell[data-gl-v2] .brand-ver-tag { color:var(--accent);border-color:var(--line);background:var(--accent-soft) }
+html .shell[data-gl-v2] .gl-side-section:empty {display:none}
+@media(max-width:890px) {
+  html .shell[data-gl-v2]>.titlebar .brand-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  html .shell[data-gl-v2]>.titlebar .brand-ver-tag{display:none}
+  html .shell[data-gl-v2] .gl-nav .gl-nav-button { padding-inline:6px }
+}
+@media(max-width:700px) {
+  html .shell[data-gl-v2]>.titlebar {gap:3px;padding-inline:5px!important}
+  html .shell[data-gl-v2] .gl-more .ico{display:none}
+  html .shell[data-gl-v2]>.titlebar .brand-txt{display:none}
+  html .shell[data-gl-v2] .gl-flow .head-right {width:auto}
+}
+

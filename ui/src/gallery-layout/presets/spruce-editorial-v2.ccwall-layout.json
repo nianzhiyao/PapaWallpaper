@@ -1,0 +1,480 @@
+{
+  "schema": "ccwall-layout/v2",
+  "version": 2,
+  "id": "spruce-editorial-v2",
+  "name": "云杉 · 暖白编辑 · 全界面",
+  "description": "暖白编辑式大卡、舒展资料页、上下舞台与列表创作库。",
+  "tokens": {
+    "colorScheme": "light",
+    "colors": {
+      "background": "#F4EFE5",
+      "backgroundAlt": "#FCFAF4",
+      "surface": "#FFFCF6",
+      "surfaceAlt": "#EBE6D8",
+      "text": "#26342B",
+      "muted": "#6D7565",
+      "line": "#D9D4C6",
+      "accent": "#4E735C",
+      "accentText": "#FFFFFF",
+      "success": "#4F8264"
+    },
+    "radius": {
+      "panel": 8,
+      "card": 7,
+      "button": 6
+    },
+    "surface": {
+      "opacity": 100,
+      "blur": 0,
+      "shadow": "soft"
+    },
+    "font": {
+      "preset": "editorial",
+      "scale": 103
+    }
+  },
+  "layout": {
+    "views": {
+      "discover": {
+        "shell": {
+          "maxWidth": 1480,
+          "padding": 36,
+          "gap": 28
+        },
+        "homepage": {
+          "sections": [
+            "intro",
+            "hero",
+            "toolbar",
+            "grid"
+          ]
+        },
+        "navigation": {
+          "style": "tabs",
+          "expandedWidth": 206,
+          "railWidth": 76,
+          "items": [
+            "discover",
+            "favorites",
+            "creator",
+            "library",
+            "settings"
+          ]
+        },
+        "sidebar": {
+          "width": 242,
+          "sections": [
+            "collection",
+            "categories",
+            "status"
+          ]
+        },
+        "carousel": {
+          "variant": "split",
+          "controls": "bottom",
+          "showDots": true
+        },
+        "search": {
+          "variant": "underline",
+          "width": 310,
+          "placeholder": "寻找一幅让人停下来的风景"
+        },
+        "cards": {
+          "variant": "editorial",
+          "ratio": "3:2",
+          "gap": 24,
+          "minWidth": 240,
+          "showDetails": true,
+          "showBadges": false
+        },
+        "menu": {
+          "mode": "sheet",
+          "align": "right",
+          "items": [
+            "preview",
+            "details",
+            "favorite",
+            "apply"
+          ]
+        },
+        "breakpoints": {
+          "compactMax": 790,
+          "mediumMax": 1220
+        },
+        "profiles": {
+          "wide": {
+            "nav": "top",
+            "sidebar": "right",
+            "search": "inline",
+            "columns": 2,
+            "heroHeight": 358,
+            "introAlign": "center"
+          },
+          "medium": {
+            "nav": "top",
+            "sidebar": "none",
+            "search": "inline",
+            "columns": 2,
+            "heroHeight": 310,
+            "introAlign": "center"
+          },
+          "compact": {
+            "nav": "bottom",
+            "sidebar": "none",
+            "search": "inline",
+            "columns": 1,
+            "heroHeight": 264,
+            "introAlign": "left"
+          }
+        },
+        "density": "spacious"
+      },
+      "favorites": {
+        "shell": {
+          "maxWidth": 1480,
+          "padding": 36,
+          "gap": 28
+        },
+        "homepage": {
+          "sections": [
+            "intro",
+            "hero",
+            "toolbar",
+            "grid"
+          ]
+        },
+        "navigation": {
+          "style": "tabs",
+          "expandedWidth": 206,
+          "railWidth": 76,
+          "items": [
+            "discover",
+            "favorites",
+            "creator",
+            "library",
+            "settings"
+          ]
+        },
+        "sidebar": {
+          "width": 242,
+          "sections": [
+            "collection",
+            "categories",
+            "status"
+          ]
+        },
+        "carousel": {
+          "variant": "split",
+          "controls": "bottom",
+          "showDots": true
+        },
+        "search": {
+          "variant": "underline",
+          "width": 310,
+          "placeholder": "搜索收藏标题、标签…"
+        },
+        "cards": {
+          "variant": "editorial",
+          "ratio": "3:2",
+          "gap": 22,
+          "minWidth": 240,
+          "showDetails": true,
+          "showBadges": false
+        },
+        "menu": {
+          "mode": "sheet",
+          "align": "right",
+          "items": [
+            "preview",
+            "details",
+            "favorite",
+            "apply"
+          ]
+        },
+        "breakpoints": {
+          "compactMax": 790,
+          "mediumMax": 1220
+        },
+        "profiles": {
+          "wide": {
+            "nav": "top",
+            "sidebar": "none",
+            "search": "header",
+            "columns": 3,
+            "heroHeight": 358,
+            "introAlign": "center"
+          },
+          "medium": {
+            "nav": "top",
+            "sidebar": "none",
+            "search": "inline",
+            "columns": 3,
+            "heroHeight": 310,
+            "introAlign": "center"
+          },
+          "compact": {
+            "nav": "bottom",
+            "sidebar": "none",
+            "search": "inline",
+            "columns": 1,
+            "heroHeight": 264,
+            "introAlign": "left"
+          }
+        },
+        "density": "spacious"
+      },
+      "library": {
+        "shell": {
+          "maxWidth": 1480,
+          "padding": 36,
+          "gap": 28
+        },
+        "homepage": {
+          "sections": [
+            "intro",
+            "hero",
+            "toolbar",
+            "grid"
+          ]
+        },
+        "navigation": {
+          "style": "tabs",
+          "expandedWidth": 206,
+          "railWidth": 76,
+          "items": [
+            "discover",
+            "favorites",
+            "creator",
+            "library",
+            "settings"
+          ]
+        },
+        "sidebar": {
+          "width": 242,
+          "sections": [
+            "collection",
+            "categories",
+            "status"
+          ]
+        },
+        "carousel": {
+          "variant": "split",
+          "controls": "bottom",
+          "showDots": true
+        },
+        "search": {
+          "variant": "underline",
+          "width": 310,
+          "placeholder": "搜索本地壁纸名称…"
+        },
+        "cards": {
+          "variant": "editorial",
+          "ratio": "3:2",
+          "gap": 24,
+          "minWidth": 240,
+          "showDetails": true,
+          "showBadges": false
+        },
+        "menu": {
+          "mode": "sheet",
+          "align": "right",
+          "items": [
+            "preview",
+            "details",
+            "favorite",
+            "apply"
+          ]
+        },
+        "breakpoints": {
+          "compactMax": 790,
+          "mediumMax": 1220
+        },
+        "profiles": {
+          "wide": {
+            "nav": "top",
+            "sidebar": "left",
+            "search": "sidebar",
+            "columns": 2,
+            "heroHeight": 358,
+            "introAlign": "center"
+          },
+          "medium": {
+            "nav": "top",
+            "sidebar": "none",
+            "search": "inline",
+            "columns": 2,
+            "heroHeight": 310,
+            "introAlign": "center"
+          },
+          "compact": {
+            "nav": "bottom",
+            "sidebar": "none",
+            "search": "inline",
+            "columns": 1,
+            "heroHeight": 264,
+            "introAlign": "left"
+          }
+        },
+        "density": "comfortable"
+      },
+      "creator": {
+        "shell": {
+          "maxWidth": 1480,
+          "padding": 36,
+          "gap": 28
+        },
+        "homepage": {
+          "sections": [
+            "intro",
+            "hero",
+            "toolbar",
+            "grid"
+          ]
+        },
+        "navigation": {
+          "style": "tabs",
+          "expandedWidth": 206,
+          "railWidth": 76,
+          "items": [
+            "discover",
+            "favorites",
+            "creator",
+            "library",
+            "settings"
+          ]
+        },
+        "sidebar": {
+          "width": 242,
+          "sections": [
+            "collection",
+            "status"
+          ]
+        },
+        "carousel": {
+          "variant": "split",
+          "controls": "bottom",
+          "showDots": true
+        },
+        "search": {
+          "variant": "underline",
+          "width": 310,
+          "placeholder": "查找互动作品…"
+        },
+        "cards": {
+          "variant": "editorial",
+          "ratio": "3:2",
+          "gap": 24,
+          "minWidth": 240,
+          "showDetails": true,
+          "showBadges": false
+        },
+        "menu": {
+          "mode": "sheet",
+          "align": "right",
+          "items": [
+            "preview",
+            "details",
+            "favorite",
+            "apply"
+          ]
+        },
+        "breakpoints": {
+          "compactMax": 790,
+          "mediumMax": 1220
+        },
+        "profiles": {
+          "wide": {
+            "nav": "top",
+            "sidebar": "right",
+            "search": "inline",
+            "columns": 2,
+            "heroHeight": 358,
+            "introAlign": "center"
+          },
+          "medium": {
+            "nav": "top",
+            "sidebar": "none",
+            "search": "inline",
+            "columns": 2,
+            "heroHeight": 310,
+            "introAlign": "center"
+          },
+          "compact": {
+            "nav": "bottom",
+            "sidebar": "none",
+            "search": "inline",
+            "columns": 1,
+            "heroHeight": 264,
+            "introAlign": "left"
+          }
+        },
+        "density": "spacious"
+      }
+    },
+    "creator": {
+      "preview": "stacked",
+      "inspectorWidth": 430,
+      "toolbar": "top",
+      "density": "spacious",
+      "libraryColumns": 2,
+      "libraryCards": "list",
+      "search": "inline"
+    },
+    "dialogs": {
+      "settings": {
+        "navigation": "right",
+        "panel": "stacked",
+        "width": 980,
+        "density": "spacious"
+      },
+      "appearance": {
+        "navigation": "right",
+        "panel": "stacked",
+        "width": 1040,
+        "density": "spacious"
+      },
+      "detail": {
+        "navigation": "top",
+        "panel": "stacked",
+        "width": 1040,
+        "density": "spacious"
+      },
+      "sources": {
+        "navigation": "top",
+        "panel": "stacked",
+        "width": 1040,
+        "density": "spacious"
+      },
+      "rules": {
+        "navigation": "right",
+        "panel": "stacked",
+        "width": 1040,
+        "density": "spacious"
+      },
+      "playlist": {
+        "navigation": "right",
+        "panel": "stacked",
+        "width": 1040,
+        "density": "spacious"
+      },
+      "diagnostics": {
+        "navigation": "right",
+        "panel": "stacked",
+        "width": 1040,
+        "density": "spacious"
+      },
+      "topo": {
+        "navigation": "right",
+        "panel": "stacked",
+        "width": 1040,
+        "density": "spacious"
+      },
+      "themeBuilder": {
+        "navigation": "right",
+        "panel": "stacked",
+        "width": 1040,
+        "density": "spacious"
+      }
+    }
+  }
+}

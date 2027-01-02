@@ -1,0 +1,129 @@
+{
+  "schema": "ccwall-layout/v1",
+  "version": 1,
+  "id": "frost-glass",
+  "name": "霜白 · 通透玻璃",
+  "description": "清透浅霜，宽屏精选轮播与左侧分类。",
+  "tokens": {
+    "colorScheme": "light",
+    "colors": {
+      "background": "#E8EFF3",
+      "backgroundAlt": "#F7F9FC",
+      "surface": "#FFFFFF",
+      "surfaceAlt": "#F0F5F8",
+      "text": "#1C3445",
+      "muted": "#60788A",
+      "line": "#CDDCE5",
+      "accent": "#346F8F",
+      "accentText": "#FFFFFF",
+      "success": "#357D70"
+    },
+    "radius": {
+      "panel": 24,
+      "card": 19,
+      "button": 18
+    },
+    "surface": {
+      "opacity": 84,
+      "blur": 16,
+      "shadow": "soft"
+    },
+    "font": {
+      "preset": "system",
+      "scale": 100
+    }
+  },
+  "layout": {
+    "shell": {
+      "maxWidth": 1560,
+      "padding": 26,
+      "gap": 20
+    },
+    "homepage": {
+      "sections": [
+        "intro",
+        "hero",
+        "toolbar",
+        "grid"
+      ]
+    },
+    "navigation": {
+      "style": "pill",
+      "expandedWidth": 210,
+      "railWidth": 76,
+      "items": [
+        "discover",
+        "favorites",
+        "library",
+        "creator",
+        "settings"
+      ]
+    },
+    "sidebar": {
+      "width": 216,
+      "sections": [
+        "categories",
+        "sources",
+        "collection"
+      ]
+    },
+    "carousel": {
+      "variant": "panoramic",
+      "controls": "edges",
+      "showDots": true
+    },
+    "search": {
+      "variant": "pill",
+      "width": 286,
+      "placeholder": "搜索壁纸、主题、色彩..."
+    },
+    "cards": {
+      "variant": "overlay",
+      "ratio": "16:9",
+      "gap": 16,
+      "minWidth": 172,
+      "showDetails": true,
+      "showBadges": true
+    },
+    "menu": {
+      "mode": "popover",
+      "align": "right",
+      "items": [
+        "preview",
+        "favorite",
+        "details",
+        "apply"
+      ]
+    },
+    "breakpoints": {
+      "compactMax": 760,
+      "mediumMax": 1080
+    },
+    "profiles": {
+      "wide": {
+        "nav": "top",
+        "sidebar": "left",
+        "search": "header",
+        "columns": 3,
+        "heroHeight": 340,
+        "introAlign": "left"
+      },
+      "medium": {
+        "nav": "top",
+        "sidebar": "none",
+        "search": "inline",
+        "columns": 3,
+        "heroHeight": 270,
+        "introAlign": "left"
+      },
+      "compact": {
+        "nav": "bottom",
+        "sidebar": "none",
+        "search": "inline",
+        "columns": 1,
+        "heroHeight": 234,
+        "introAlign": "left"
+      }
+    }
+  }
+}

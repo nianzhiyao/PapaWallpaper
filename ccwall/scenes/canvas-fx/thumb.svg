@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" width="640" height="400">
+  <defs>
+    <radialGradient id="cfx" cx="28%" cy="24%" r="82%">
+      <stop offset="0%" stop-color="#224a78"/>
+      <stop offset="52%" stop-color="#111d36"/>
+      <stop offset="100%" stop-color="#070b17"/>
+    </radialGradient>
+  </defs>
+  <rect width="640" height="400" fill="url(#cfx)"/>
+  <!-- Ripples -->
+  <circle cx="384" cy="196" r="108" fill="none" stroke="#38bdf8" stroke-opacity="0.28" stroke-width="2"/>
+  <circle cx="384" cy="196" r="72" fill="none" stroke="#38bdf8" stroke-opacity="0.48" stroke-width="2.2"/>
+  <circle cx="384" cy="196" r="36" fill="none" stroke="#7dd3fc" stroke-opacity="0.72" stroke-width="2.5"/>
+  <!-- Drifting sakura & fireflies -->
+  <ellipse cx="144" cy="112" rx="9" ry="4.5" fill="#ffc4de" opacity="0.78" transform="rotate(-24 144 112)"/>
+  <ellipse cx="268" cy="86" rx="8" ry="4" fill="#ffc4de" opacity="0.72" transform="rotate(18 268 86)"/>
+  <ellipse cx="510" cy="128" rx="9" ry="4.5" fill="#ffc4de" opacity="0.75" transform="rotate(-12 510 128)"/>
+  <circle cx="496" cy="264" r="6" fill="#fef08a" opacity="0.85"/>
+  <circle cx="220" cy="246" r="5" fill="#fef08a" opacity="0.7"/>
+  <!-- Bottom-left HUD -->
+  <text x="38" y="328" font-family="Segoe UI Light, Segoe UI" font-size="52" font-weight="200" fill="#f8fafc">16:20</text>
+  <text x="40" y="354" font-family="Segoe UI, Microsoft YaHei" font-size="13" fill="#cbd5e1" letter-spacing="1.5">自定义底图 · 樱花 / 涟漪 / 视差</text>
+</svg>

@@ -1,0 +1,152 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>涟漪织线</title><style>html,body{width:100%;height:100%;margin:0;overflow:hidden;background:#08131e}canvas{display:block;width:100%;height:100%;touch-action:none}</style></head><body><canvas aria-label="涟漪织线，点击激起光环"></canvas><script>
+const canvas=document.querySelector('canvas'), g=canvas.getContext('2d',{alpha:false});
+const api=window.ccwall?.__v1?window.ccwall:null;
+const clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
+const finite=n=>typeof n==='number'&&Number.isFinite(n);
+let W=1,H=1,dpr=1,needsResize=true,dirty=true,raf=0,last=0,elapsed=0,frames=0;
+let state={paused:false,muted:true,volume:0,targetFps:30},env={time:null,weather:null,safeArea:null};
+let suspended=false;
+const safeInsets=()=>{const s=env.safeArea||{};return {
+ top:clamp(finite(s.top)?s.top:0,0,H*.4),bottom:clamp(finite(s.bottom)?s.bottom:0,0,H*.4),
+ left:clamp(finite(s.left)?s.left:0,0,W*.4),right:clamp(finite(s.right)?s.right:0,0,W*.4)}};
+function fit(){
+ W=Math.max(1,innerWidth);H=Math.max(1,innerHeight);
+ // Draw in CSS coordinates, cap render resolution at DPR 2 and 8 megapixels.
+ dpr=Math.min(2,Math.max(.5,devicePixelRatio||1),Math.sqrt(8000000/(W*H)));
+ canvas.width=Math.max(1,Math.floor(W*dpr));canvas.height=Math.max(1,Math.floor(H*dpr));
+ g.setTransform(canvas.width/W,0,0,canvas.height/H,0,0);needsResize=false;
+}
+function cancel(){if(raf)cancelAnimationFrame(raf);raf=0;last=0}
+function request(){if(!raf&&!suspended&&!state.paused&&!document.hidden)raf=requestAnimationFrame(loop)}
+function invalidate(){dirty=true;request()}
+function loop(t){
+ raf=0;
+ if(suspended||state.paused||document.hidden){last=0;return}
+ const gap=1000/clamp(finite(state.targetFps)?state.targetFps:30,1,60);
+ if(last===0||t-last>=gap-.8){
+  const dt=last===0?0:Math.min(.08,(t-last)/1000);
+  if(needsResize)fit();
+  elapsed+=dt;advance(dt);paint();frames++;last=t;dirty=false;
+  // Report only a completed actual draw; no callback on pause.
+  api?.__reportFrame?.();
+ }
+ if(dirty||isAnimating())request();
+}
+function acceptProps(p){if(p&&typeof p==='object'){setProps(p);invalidate();if(typeof syncTimer==='function')syncTimer()}}
+function acceptState(s){
+ if(!s||typeof s!=='object')return;
+ if(typeof s.paused==='boolean')state.paused=s.paused;
+ if(typeof s.muted==='boolean')state.muted=s.muted;
+ if(finite(s.volume))state.volume=clamp(s.volume,0,100);
+ if(finite(s.targetFps))state.targetFps=clamp(s.targetFps,1,60);
+ cancel();dirty=true;if(!state.paused)request();if(typeof syncTimer==='function')syncTimer();
+}
+function acceptEnv(m){
+ if(!m||typeof m!=='object')return;
+ // Preserve missing fields but respect an explicit null (e.g. unavailable weather).
+ for(const k of ['time','weather','safeArea','instanceKind'])if(Object.prototype.hasOwnProperty.call(m,k))env[k]=m[k];
+ invalidate();if(typeof syncTimer==='function')syncTimer();
+}
+function connect(){
+ if(api){
+  // All values initialized before registering; state/props/env may arrive immediately.
+  api.onProps(acceptProps);api.onEnv(acceptEnv);api.onState(acceptState);
+  if(typeof hostPointer==='function')api.onPointer(hostPointer);
+ }else{
+  // The preview already receives real DOM pointer events. Never bind native and DOM twice.
+  if(typeof domPointer==='function'){
+   canvas.addEventListener('pointerdown',e=>domPointer('down',e));
+   canvas.addEventListener('pointermove',e=>domPointer('move',e));
+  }
+  addEventListener('message',e=>{
+   const m=e.data;
+   if(e.source!==parent||e.source===window||!m||m.__ccwallScene!==true)return;
+   if(m.type==='props')acceptProps(m.props);
+   else if(m.type==='env')acceptEnv(m);
+   else if(m.type==='state')acceptState(m);
+  });
+ }
+ addEventListener('resize',()=>{needsResize=true;invalidate()});
+ document.addEventListener('visibilitychange',()=>{cancel();dirty=true;request()});
+ addEventListener('pagehide',()=>{suspended=true;cancel()});
+ addEventListener('pageshow',()=>{suspended=false;dirty=true;request()});
+ request();
+}
+const opts={accent:'#78d9c6',density:22,style:'flow',hover:true,motion:true,label:'涟漪织线'};
+let center={x:.60,y:.53},goal={x:.60,y:.53},waves=[],phase=0,taps=0;
+const LIMIT=18,LIFE=2.4;
+function setProps(p){
+ if(typeof p.accent==='string'&&/^#[0-9a-f]{6}$/i.test(p.accent))opts.accent=p.accent;
+ if(finite(p.density))opts.density=Math.round(clamp(p.density,6,36));
+ if(['flow','rings'].includes(p.style))opts.style=p.style;
+ for(const k of ['hover','motion'])if(typeof p[k]==='boolean')opts[k]=p[k];
+ if(typeof p.label==='string')opts.label=p.label.slice(0,36);
+}
+function interact(kind,x,y){
+ if(state.paused||document.hidden||!finite(x)||!finite(y)||x<0||x>1||y<0||y>1)return;
+ if(kind==='down'){
+  goal={x,y};center={x,y};waves.push({x,y,age:0});if(waves.length>LIMIT)waves.shift();taps++;invalidate();
+ }else if(kind==='move'&&opts.hover){goal={x,y};invalidate()}
+}
+function hostPointer(e){if(e&&typeof e==='object')interact(e.event,e.nx,e.ny)}
+function domPointer(kind,e){
+ if(kind==='down'&&e.pointerType==='mouse'&&e.button!==0)return;
+ const r=canvas.getBoundingClientRect();
+ interact(kind,(e.clientX-r.left)/Math.max(1,r.width),(e.clientY-r.top)/Math.max(1,r.height));
+}
+function advance(dt){
+ const ease=1-Math.exp(-dt*8);
+ center.x+=(goal.x-center.x)*ease;center.y+=(goal.y-center.y)*ease;
+ if(opts.motion)phase+=dt*.42;
+ for(const q of waves)q.age+=dt;
+ waves=waves.filter(q=>q.age<LIFE);
+}
+function isAnimating(){return opts.motion||waves.length>0||Math.abs(goal.x-center.x)+Math.abs(goal.y-center.y)>.001}
+function paint(){
+ const bg=g.createLinearGradient(0,0,W,H);bg.addColorStop(0,'#081520');bg.addColorStop(.54,'#10293a');bg.addColorStop(1,'#07111a');
+ g.fillStyle=bg;g.fillRect(0,0,W,H);
+ const cx=center.x*W,cy=center.y*H,scale=Math.min(W,H),a=opts.accent;
+ const gl=g.createRadialGradient(cx,cy,0,cx,cy,scale*.48);
+ gl.addColorStop(0,a+'4a');gl.addColorStop(.30,a+'1c');gl.addColorStop(1,a+'00');
+ g.fillStyle=gl;g.fillRect(0,0,W,H);
+ // Calm contour waves; bounded loops and no objects created per pointer move.
+ g.lineWidth=1.1;
+ if(opts.style==='flow'){
+  for(let i=0;i<opts.density;i++){
+   const off=(i/(opts.density-1)-.5)*H*.96;
+   g.beginPath();
+   for(let s=0;s<=80;s++){
+    const x=s/80*W, dx=(x-cx)/Math.max(1,W);
+    const lift=Math.exp(-dx*dx*14)*(cy-H*.52)*.34;
+    const y=H*.53+off+Math.sin(x/Math.max(1,W)*6+phase+i*.18)*scale*.055+lift;
+    if(s===0)g.moveTo(x,y);else g.lineTo(x,y);
+   }
+   g.strokeStyle=a+(i%5===0?'70':'35');g.stroke();
+  }
+ }else{
+  for(let i=1;i<=opts.density;i++){
+   const r=scale*(.05+i/opts.density*.8);
+   g.beginPath();g.ellipse(cx,cy,r,r*.54,phase*.15+i*.007,0,Math.PI*2);
+   g.strokeStyle=a+(i%4===0?'68':'2e');g.stroke();
+  }
+ }
+ for(const q of waves){
+  const t=q.age/LIFE,r=scale*(.016+t*.54);
+  g.globalAlpha=(1-t)*(1-t);g.lineWidth=1.5+2*(1-t);g.strokeStyle=a;
+  g.beginPath();g.ellipse(q.x*W,q.y*H,r,r,.0,0,Math.PI*2);g.stroke();
+  g.globalAlpha=(1-t)*.42;g.lineWidth=1;
+  g.beginPath();g.ellipse(q.x*W,q.y*H,r*.76,r*.76,0,0,Math.PI*2);g.stroke();g.globalAlpha=1;
+ }
+ // Subtle focus mark.
+ g.lineWidth=1;g.strokeStyle=a+'bb';g.beginPath();g.arc(cx,cy,7,0,Math.PI*2);g.stroke();
+ g.fillStyle='#e9fff7';g.beginPath();g.arc(cx,cy,2,0,Math.PI*2);g.fill();
+ const safe=safeInsets(),pad=Math.min(24,Math.max(8,scale*.027)),x=safe.left+pad,y=safe.top+pad;
+ const available=Math.max(8,W-x-safe.right-pad);
+ g.font='600 '+Math.min(24,Math.max(13,scale*.032))+'px system-ui';g.fillStyle='#e7f6f4';
+ g.fillText(opts.label,x,y+22,available);
+ g.font='11px system-ui';g.fillStyle='#85b9c2';g.fillText('RIPPLE STUDY  /  点击点亮 · 移动塑形',x,y+42,available);
+}
+window.__papaDemoSnapshot=()=>({frames,taps,count:waves.length,limit:LIMIT,center:{...center},goal:{...goal},opts:{...opts},paused:state.paused,fps:state.targetFps,width:W,height:H,backing:[canvas.width,canvas.height],safe:safeInsets(),raf:!!raf,elapsed});
+connect();
+</script></body></html>

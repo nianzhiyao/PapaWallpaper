@@ -1,0 +1,20 @@
+{
+  "schema": "ccwall-scene/v1",
+  "id": "canvas-fx",
+  "name": "底图互动特效画布",
+  "author": "爬爬壁纸官方",
+  "version": "1.0.0",
+  "description": "零代码可视化互动特效画布：支持自定义图片或视频底图，叠加点击水波涟漪、鼠标流光粒子、跟随天气雨雪樱花萤火虫、悬浮时钟天气与 3D 微视差。",
+  "entry": "index.html",
+  "features": ["pointer", "time", "weather"],
+  "tags": ["零代码模板", "互动特效", "微视差"],
+  "properties": [
+    { "key": "clickRipple", "label": "点击水波涟漪", "type": "toggle", "default": true },
+    { "key": "cursorTrail", "label": "鼠标流光粒子", "type": "toggle", "default": true },
+    { "key": "particleStyle", "label": "氛围粒子类型", "type": "select", "options": ["auto", "sakura", "firefly", "snow", "rain", "none"], "default": "auto" },
+    { "key": "particleDensity", "label": "粒子密度", "type": "slider", "min": 10, "max": 120, "step": 5, "default": 48 },
+    { "key": "parallax", "label": "3D 鼠标微视差", "type": "slider", "min": 0, "max": 36, "step": 2, "default": 16 },
+    { "key": "accentColor", "label": "流光主色调", "type": "color", "default": "#38bdf8" },
+    { "key": "showClock", "label": "悬浮时钟与天气", "type": "toggle", "default": true }
+  ]
+}

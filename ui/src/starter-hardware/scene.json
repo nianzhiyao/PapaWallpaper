@@ -1,0 +1,12 @@
+{
+  "schema":"ccwall-scene/v1",
+  "id":"hardware-observer-demo",
+  "name":"本机性能观察台",
+  "version":"1.0.0",
+  "author":"开放协议示例",
+  "description":"离线只读性能观察台；硬件访问默认关，明确同意才显示真实指标。",
+  "entry":"index.html",
+  "features":["hardware"],
+  "tags":["代码示例","硬件监控"],
+  "properties":[]
+}

@@ -1,0 +1,256 @@
+﻿目录,包,版本,元数据许可表达式,声明文件数,Cargo.toml SHA-256
+adler2,adler2,2.0.1,0BSD OR MIT OR Apache-2.0,3,8f30dbd092f3acc475b9d339736cd7b64c6489bc47cd234a7f2232fc52e2d490
+android-activity,android-activity,0.6.0,MIT OR Apache-2.0,3,23f64de982cb3862a96ce704f878cfc1574919765b1097851100d93b597053a7
+android-properties,android-properties,0.2.2,MIT,1,f597d8302ab0c3cef92f909ccfc88318d02484e65d1db2cf54eca018c2a1079d
+anstream,anstream,0.6.18,MIT OR Apache-2.0,2,da1897bfc5dec7fe375da24eb8401e208cad60ddb6adb1c5f6c8158a659fc2fc
+anstyle,anstyle,1.0.10,MIT OR Apache-2.0,2,52e5e99b8b4853276a32b8a4a76b341891eac46aa26c5124782744808616b16c
+anstyle-parse,anstyle-parse,0.2.6,MIT OR Apache-2.0,2,9c6fbf548a59370ce126a38243de1fc84449b78b83097bfda64723ed6a523afb
+anstyle-query,anstyle-query,1.1.2,MIT OR Apache-2.0,2,11639f4b2a85c8bc412d0b183f3ebcb2238a67a99144c0a38f387acd13346b9f
+anstyle-wincon,anstyle-wincon,3.0.7,MIT OR Apache-2.0,2,f592c25058a0f99ca8a0a69d6e5f97f682516858b3b1f8f9168fe1cccce0fb1a
+anyhow,anyhow,1.0.98,MIT OR Apache-2.0,2,77502626e95e56fc3cfb2d2f5b27f5415f731bb64314a063f0931d6b54ef401f
+as-raw-xcb-connection,as-raw-xcb-connection,1.0.1,MIT OR Apache-2.0,2,dae814e3b0b70eecddb15987e39180ac987cf6a92703111c678e1310671804cb
+atomic-waker,atomic-waker,1.1.2,Apache-2.0 OR MIT,3,0bcc14ea808935bf632dfaa6746dce30e4fdfc0902e1320df8ab36763dc76250
+autocfg,autocfg,1.4.0,Apache-2.0 OR MIT,2,624e428251fce7244aa71fe7764c1556bc8077ee4579ad7e5803cc8a74061673
+base64,base64,0.22.1,MIT OR Apache-2.0,2,52bee6a418e14918d37058fd15fccfd0f417a06fe4f9668b6f97866bf7f991e3
+bitflags,bitflags,2.9.0,MIT OR Apache-2.0,2,35d0e72b650c99012bd5359e8ec58c0f613aaea8c35a11ca0cb8a7352f799bc6
+bitflags-1.3.2,bitflags,1.3.2,MIT/Apache-2.0,2,87aced7532a7974eb37ab5fe6037f0abafc36d6b2d74891ecd2bf2f14f50d11e
+block-buffer,block-buffer,0.10.4,MIT OR Apache-2.0,2,c76e4bd298cd6223882238449e31939d75613e82757ca87e249df843decf5f9a
+block2,block2,0.5.1,MIT,0,5b1e38f82e1a70cf6493c2d2b0c6085bb671bd1c98316d2d71baea53674f227c
+bumpalo,bumpalo,3.17.0,MIT OR Apache-2.0,2,833fd8f179fa82acaae5cb2c17e8961822bda56bdadb52b0ca9a95b65fc67a25
+bytemuck,bytemuck,1.22.0,Zlib OR Apache-2.0 OR MIT,3,f13bc608a2ef6f83704f5b8da6b69f4eef9f64c24c9ceb03aab81b076703256a
+bytes,bytes,1.10.1,MIT,1,eb4c0ac524e35ea8ccd9bed2b79b69565196bf36029ee1149d684622befa1300
+calloop,calloop,0.13.0,MIT,1,5de8eda097adb23bf1933f5175b80913eb160cd5f49a442698a36004cfbc2c11
+cc,cc,1.2.17,MIT OR Apache-2.0,2,63fe7177bb1771500fcf6b0a58ebc22d55028ea6ac64f8781d4d101fa2b5d732
+cesu8,cesu8,1.1.0,Apache-2.0/MIT,1,78e66dd24c12e0ac858e7524cdd7d51d1eee753c1e9c32e5b915dc9f1d767870
+cfg-if,cfg-if,1.0.0,MIT/Apache-2.0,2,5b2a8f6e5256957c029cf3a8912d51438e7faa5891c5c102c312f6d4599c1f00
+cfg_aliases,cfg_aliases,0.2.1,MIT,1,120227a96e9faeebfd1323d7faa3a0ec51e6d873cded83e3a5dc7e31e183b254
+clap,clap,4.5.37,MIT OR Apache-2.0,2,e10f300bbf5f4e4577aff76f74db1be28fc3ada48ac080298abd387bca3c35fc
+clap_builder,clap_builder,4.5.37,MIT OR Apache-2.0,2,45b7e838d41e83032da84f6dfd39721891803bfc24941b5e296aeb6c12afdc6f
+clap_derive,clap_derive,4.5.32,MIT OR Apache-2.0,2,9777ed12da31746a07f1023293b15abb40782ebc9c39f13176fb02aba6337256
+clap_lex,clap_lex,0.7.4,MIT OR Apache-2.0,2,ae2260f91ae5dbc2916937eda79ea4cfa0eaafb7f288f39b95f873b74a2859d6
+colorchoice,colorchoice,1.0.3,MIT OR Apache-2.0,2,7c573523cff54af9eb7a6fa896c47f33920487cba6c5ce284861457998e9f6b4
+combine,combine,4.6.7,MIT,1,7e755c2622b7a6ee59bd8c21c0e6c98df1f6f30c3f416c6632684a0117dec49a
+concurrent-queue,concurrent-queue,2.5.0,Apache-2.0 OR MIT,2,d14f713829a83746178dd8a52732e1d106c895b3b4370bb9436fb190a2d763b2
+core-foundation,core-foundation,0.9.4,MIT OR Apache-2.0,2,2e85272c5cffb75aadcbb83d8ca1a619af3ccb9d810c1e07349f3b618fa05b7e
+core-foundation-sys,core-foundation-sys,0.8.7,MIT OR Apache-2.0,2,8f18dba99a0470c9d6b59917291e7ece5465b3a05def7c244217bfa56867c8cc
+core-graphics,core-graphics,0.23.2,MIT OR Apache-2.0,3,4d21a9057ea907dcee0302723b3c6c818cffa094a25552218ca0d0435d7a5bc9
+core-graphics-types,core-graphics-types,0.1.3,MIT OR Apache-2.0,2,a49bc6534c1e5be53c72f3016ff7f64509a5570868dc943178c75b541fa839da
+core_maths,core_maths,0.1.1,MIT,1,1564fee10504e497a68aad04f7a6ebacb467956f4a50a85415227eaafa55b96e
+cpufeatures,cpufeatures,0.2.17,MIT OR Apache-2.0,2,25160ea4dfa195721d352d42827b882a41f18f4c55fff58e5c3878ecae84ca44
+crc32fast,crc32fast,1.4.2,MIT OR Apache-2.0,2,91382647edb52759ca5bfd49a9d3eb425007a0c0c5799b6f76819bf4471e34c3
+crossbeam-utils,crossbeam-utils,0.8.21,MIT OR Apache-2.0,2,961aa297754d8fdbae9e23d15bbbcfdcd2b50b2db56becddb84e8cba4f730713
+crypto-common,crypto-common,0.1.6,MIT OR Apache-2.0,2,0d7c931e6a6c24d1b440ba45ae038f396d5356c39d9eff40df8ba224254bd64a
+cursor-icon,cursor-icon,1.1.0,MIT OR Apache-2.0 OR Zlib,3,650db269ddb0a9d254ad5b68ceb0e7e8a65fb3af88c78af936e4d73463f067bd
+data-encoding,data-encoding,2.8.0,MIT,1,5753a5a8a142450015609c9283dc395f4ab1f59ad0b39366623cd23979ccfb2c
+digest,digest,0.10.7,MIT OR Apache-2.0,2,f0cc2fc18c6e7f3533658b9e59d71b55e641e7d8226e5d1b915a5e7c0a1d3f36
+dispatch,dispatch,0.2.0,MIT,0,bd6cecbea33be54304d73d48e29182b4baff69695a25e68d7ac67ff3e69263a9
+displaydoc,displaydoc,0.2.5,MIT OR Apache-2.0,2,c6f12ae2dd031cf599ec131d3b6b89fb5de66edc4416b4a8f2f06b3fda889620
+dlib,dlib,0.5.2,MIT,1,bea088d3642e6a69dc62e0ec112baa5292b151fe7270ddd989fab40d77a1bc77
+dpi,dpi,0.1.1,Apache-2.0,1,0c619d779cc2f52d16c24bf029c4b5062159faddfaf506674375ac245816e081
+equivalent,equivalent,1.0.2,Apache-2.0 OR MIT,2,92fcf6d8b32d99f40a5053b9026e417c958d6f5f19581c632d675211b7eeb9f9
+errno,errno,0.3.10,MIT OR Apache-2.0,2,cc2500943746775f965932f0a758702dfcf3b3a97b69428d88d82d124c7476e5
+fdeflate,fdeflate,0.3.7,MIT OR Apache-2.0,2,d5f832103c61c132a406b738c55d0fbc31de926186ded715816bc56ee04e3c53
+flate2,flate2,1.1.5,MIT OR Apache-2.0,2,dcff605fcc59e74e53342b05b8afdce143aa8de914664b7fd4a3933e8748b189
+fnv,fnv,1.0.7,Apache-2.0 / MIT,2,0854ced32611c6389356c0b43ae663da9d4480376c5f0825b82eb442dd84e8d8
+foldhash,foldhash,0.1.5,Zlib,1,73f8a9098a796d870371f47aaace67ba93a1786b7d54f93c1122223dced77ea3
+foreign-types,foreign-types,0.5.0,MIT/Apache-2.0,2,2e1b7838114ee31147555eb858dd837f1f8ac80d53f00c62b2c81c5a0121224d
+foreign-types-macros,foreign-types-macros,0.2.3,MIT/Apache-2.0,2,829c9da0910b673669e0401c6affd6564c94c49cf9629740104ffabf46f54d08
+foreign-types-shared,foreign-types-shared,0.3.1,MIT/Apache-2.0,2,096ac915be03aa1eb99b12ad4c5552a50bd550de4d1fb9a52e0799319f98f994
+generic-array,generic-array,0.14.7,MIT,1,4b5daed75505275d11f4854dd9172f910da61d9856ca2936d95e2e6e0c9040e4
+gethostname,gethostname,0.4.3,Apache-2.0,1,50ccdfdeb19880848196c2868bfe772fc36151e0c9b662a167be2ab30b3ac9f4
+getrandom,getrandom,0.3.2,MIT OR Apache-2.0,2,c28b7f7990609d764f8e3636cf72c88d0886121ef1e270ab636e184455cccd9a
+getrandom-0.2.16,getrandom,0.2.16,MIT OR Apache-2.0,2,9159f7c43445be8d9a5f97a1615cd79f243fcfa7a288da4f929ab7c8374ec64a
+hashbrown,hashbrown,0.15.2,MIT OR Apache-2.0,2,04ca9c21392dc5171b18af0630cae19af1a6896f9d2f61a9ab788a0511ebd63d
+heck,heck,0.5.0,MIT OR Apache-2.0,2,db0e63b72de157a2f5194458b73b6542c3f4e17e33ab34a71d0260bfc035467e
+hermit-abi,hermit-abi,0.4.0,MIT OR Apache-2.0,2,55bad706b6e522847e4ca8b5cf6c65c9220b13cb8b70dfeeb99bf8b02f1f3cd6
+http,http,1.3.1,MIT OR Apache-2.0,2,d99daf9f512a13d25bc391848ae69f19f47a358681ee827d2ee7ef7b97d77b8c
+httparse,httparse,1.10.1,MIT OR Apache-2.0,2,067da5f6334526ce5f080909e5c271dd0968ab4198a65eea51d93b242febb48a
+icu_collections,icu_collections,2.0.0,Unicode-3.0,1,a1bcce20ab29725ab0d9a44d2b09eda57368c56b2b9d12b73b2958f7d7df4d83
+icu_locale,icu_locale,2.0.0,Unicode-3.0,1,805f67596f172ac7494771909ebf7b32211d9d6b69010798fe0741e78fc0845d
+icu_locale_core,icu_locale_core,2.0.0,Unicode-3.0,1,ebb55df81d0405b2082b744cd000449625d424bd43a89fbbfcf99488bffbad9b
+icu_locale_data,icu_locale_data,2.0.0,Unicode-3.0,1,b8949d4e2a6a1b2972735b7cc37a4b61ca7680159ef88a0c95d71482700cf80d
+icu_properties,icu_properties,2.0.2,Unicode-3.0,1,5d7276dcdfd5a02711ed529085448ce92ad5355751f3e8d0c938a2c0be11baf4
+icu_properties_data,icu_properties_data,2.0.1,Unicode-3.0,1,c17c16c8e2cbf4f05e1d7fda7de888cbcb71161bbcfd68ffaba2e9260e45d4b3
+icu_provider,icu_provider,2.0.0,Unicode-3.0,1,40e2902a5893116a633aef952dc8c79fcae1d7d73cc392ef2b6f0908b4a2a1c9
+icu_segmenter,icu_segmenter,2.0.0,Unicode-3.0,1,132d8290e8b4ce455f05858708e763549cf1f9e619aef5043f8850fcd1cbeda6
+icu_segmenter_data,icu_segmenter_data,2.0.0,Unicode-3.0,1,f254ecdc85d08fc74c14e4d1281f37f2b6a727e6041d6a4b2403ce6991f0a609
+implib,implib,0.4.0,MIT,2,d72a58bfec4f578f94aabb1720e120b056bb1210197c51212ffdb2372b14038c
+indexmap,indexmap,2.8.0,Apache-2.0 OR MIT,2,f47b2601b06cf4a9944b990114c6341d3b748e2bddb2b1c6c868b05340773401
+is_terminal_polyfill,is_terminal_polyfill,1.70.1,MIT OR Apache-2.0,2,148ce2eba1264f8193303120326caa2120c7ff0d63f78be7b1391179f3f87b5d
+itoa,itoa,1.0.15,MIT OR Apache-2.0,2,c1d45a6aa2324a0862b0e6c8100e8f595616f91612f915f63c862010954667bc
+jni,jni,0.21.1,MIT/Apache-2.0,2,2fda05f58a29d6d9adc0cf69e1b313f3a25ab7d403d89bb05ca9eed48fd243dc
+jni-sys,jni-sys,0.3.0,MIT/Apache-2.0,2,627714c0fd46e3f8e1f4f2f972d92700197ca192eb37c5506db55121c7ec43e3
+jobserver,jobserver,0.1.32,MIT OR Apache-2.0,2,9eb074df6c05dd3b88b3bd5b68312da8552b116e148d9270ce474840408cf93f
+js-sys,js-sys,0.3.77,MIT OR Apache-2.0,2,28f25a4ab6aadb0013787e5cf229ab28c15d8b7c25403388fd908be63e2c3674
+libc,libc,0.2.171,MIT OR Apache-2.0,2,7f31f2e612b4c14b57ecdcec4912ac1514e26e3c061d5b06b54e1e34e83191b1
+libloading,libloading,0.8.6,ISC,1,d4cf414be22ce0ddce103d5896f58c24c472910d48fea40490b084802869656d
+libm,libm,0.2.13,MIT,1,3f84de7a324a445ee6e4380d7059818a629990ce20eb421f7d4ae7e264b76cb2
+libredox,libredox,0.1.3,MIT,1,c17857681a3fea1cd7cc5a2fb801fd6d21c2fdd79aa5d471f746e3fa66420ca3
+linux-raw-sys,linux-raw-sys,0.4.15,Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT,4,0158431ac8b7b25dca745feef8cb28d5a58d0bf78b97e2a9027af5eeadc3af55
+litemap,litemap,0.8.0,Unicode-3.0,1,fd3c09014ccc46d152b6753d8d05492c4751cdd7074a816cb437182ff90d4695
+log,log,0.4.27,MIT OR Apache-2.0,2,af00dbdb7f605d037b937fa8affbb73086cc9f3eb38eb6502b4036689a044deb
+memchr,memchr,2.7.4,Unlicense OR MIT,3,8333f270d28547eec87c63083418550a6d9d1de14e9adbcba94ebe0f2a40db61
+memoffset,memoffset,0.9.1,MIT,1,772e523da630871e710cc229f36282205713bba853d4d3f78e5a5d099bb3a814
+miniz_oxide,miniz_oxide,0.8.9,MIT OR Zlib OR Apache-2.0,4,f0d2683434f1c0d3cd9b8080031e82aa5089c9be1779cc5101e065883258d77d
+ndk,ndk,0.9.0,MIT OR Apache-2.0,0,e2fd0c3c8be9826bfc4a52735e948e38588621edb3df9314ca60e819080e9835
+ndk-context,ndk-context,0.1.1,MIT OR Apache-2.0,0,caed75f8ae352e5f07b1cf5b34cfb1e47cc4d76485dbaf12fe6cd033075bc67a
+ndk-sys,ndk-sys,0.6.0+11769913,MIT OR Apache-2.0,0,228e4432b6367f8c8348757f9798732b331b1748c116a0af9d2a1ef02b92eaa8
+num_enum,num_enum,0.7.3,BSD-3-Clause OR MIT OR Apache-2.0,3,082e79c61709d357721349f4b713895e3667adf1b9700875a7051386d0f7ac5b
+num_enum_derive,num_enum_derive,0.7.3,BSD-3-Clause OR MIT OR Apache-2.0,3,ac84593a71b70db708e92d6034ce541e835bbbad03d2adb575f8bc10c7c27ade
+objc-sys,objc-sys,0.3.5,MIT,0,a53c0faf4873ad69640d01b1d64a32b4fa7a75a12b8b7980f6f2de9c1308a865
+objc2,objc2,0.5.2,MIT,0,1f14e0f35c5f9ca2b197f8941cf546eb21c93111df661f5a283749a9191e10f3
+objc2-app-kit,objc2-app-kit,0.2.2,MIT,0,3ae36868a6318fb30bc564f207821b311ee1fb0081d29294266440be29b08280
+objc2-cloud-kit,objc2-cloud-kit,0.2.2,MIT,0,f68060509a378e2008cb4a36fb02f476dddbbf0eb4d1dd15f45ebb5b33a5bca5
+objc2-contacts,objc2-contacts,0.2.2,MIT,0,37dd9d43e11e3673a4b3a3c19ecd145b12705ca6d698d9d70217e97e8e47c322
+objc2-core-data,objc2-core-data,0.2.2,MIT,0,0e1849dfd4d11eaa221849615e90bde6902e4bfad1f5ddbb30882d377ee520ef
+objc2-core-image,objc2-core-image,0.2.2,MIT,0,695f382dee4539af619769936f35c32dfe3e808d982984e524a67b26d8281618
+objc2-core-location,objc2-core-location,0.2.2,MIT,0,7ff9e2ca0d2faabac396a4d21d839197dff1074f3796a5fa84ccb4804e368450
+objc2-encode,objc2-encode,4.1.0,MIT,0,cf9a8cc812710344d7fe618a5e615530baeeceae5c2826b9d5bb557dc419f159
+objc2-foundation,objc2-foundation,0.2.2,MIT,0,32e045ebbc4c009b67f63070744b1a443958eb5807f4a8facdc4de2754e1bfa9
+objc2-link-presentation,objc2-link-presentation,0.2.2,MIT,0,33f0d8279e3c1c3b1bee67224277d43939ffd83b35e776b0bda5c715ed5cf9ab
+objc2-metal,objc2-metal,0.2.2,MIT,0,4b00c561d9ecb0441f2fe9c9fa85f747772548998c838e7b74e4217e1ea5c1f7
+objc2-quartz-core,objc2-quartz-core,0.2.2,MIT,0,1c09139b63daef0bad18254082fb6df7d36e1293ac9235b404903ecd74c5c5dd
+objc2-symbols,objc2-symbols,0.2.2,MIT,0,d23583104b8173a5b8d365ab51d0baa819ba752d4260a8af1a9d311568bddc5c
+objc2-ui-kit,objc2-ui-kit,0.2.2,MIT,0,847bba990c71764b6caa9858e8f95916e594beb5bf53bbbca17d107ccd41c3a2
+objc2-uniform-type-identifiers,objc2-uniform-type-identifiers,0.2.2,MIT,0,66a25b9844c539abd8c6b3973d16929a97699d36658f4433a9eeb1420101379d
+objc2-user-notifications,objc2-user-notifications,0.2.2,MIT,0,3e0c2ec2344ec7d2ab61dc00274e0656fd75f5c73c7c577a80331dea789c70b9
+object,object,0.37.1,Apache-2.0 OR MIT,2,25d794cad8e2e70f68d0188e0e8c2719b8565025f9399462b89dc42e4970bc57
+once_cell,once_cell,1.21.3,MIT OR Apache-2.0,2,596b44254327ebe6a182fc70132e544ec437630f8910024ac2bd86187de6fff9
+orbclient,orbclient,0.3.48,MIT,1,715650ec7d34d6aaf9552364921805a04006dd5dfd4f5a95ca2ab5044e06d709
+percent-encoding,percent-encoding,2.3.1,MIT OR Apache-2.0,2,5ec334dea682150e380cf2321fa326bd97a1752314ee5cdb3a6202318cbc7ab0
+pin-project,pin-project,1.1.10,Apache-2.0 OR MIT,2,fb342bd53a58cff7d49aa406e46811458e9c12ee6ed3a484f46e05318cb7b8c5
+pin-project-internal,pin-project-internal,1.1.10,Apache-2.0 OR MIT,2,596870a12da16b94d6124d69ed6df9959e99b04d6a808d96c49a8647ce9eb4d4
+pin-project-lite,pin-project-lite,0.2.16,Apache-2.0 OR MIT,2,21af3f4e9564a78293aa3e71bd146510a31c818c9cb78619b789c51dc45fa638
+pkg-config,pkg-config,0.3.32,MIT OR Apache-2.0,2,19b7808a36b6f42c812ba154cdd7b48347511158a7f69f52bcf2c4d073ee4a37
+png,png,0.18.0,MIT OR Apache-2.0,2,49f6371a3cb2902abffd8f1695d76ffa4c73c5c50c9302f799b9f31f9b45bb36
+polling,polling,3.7.4,Apache-2.0 OR MIT,2,0a8b92d816ca96f167d172dba36c5af26f3eabb874bb2ac0cfb21a07d951f462
+potential_utf,potential_utf,0.1.2,Unicode-3.0,1,82fd80e6633b773f2c8c72016c7966f4dec32f36a27c6ae634490cfec34e0445
+ppv-lite86,ppv-lite86,0.2.21,MIT OR Apache-2.0,2,aa9337145bd03a6e76fd42c2ee5f07c5c23ff6b2eb73cfc35c3070d76c5bacb8
+proc-macro-crate,proc-macro-crate,3.3.0,MIT OR Apache-2.0,2,4c723b24d21a10acab4ad16f249bcb8ffb30d769afada2e90c8e6bcc31b30620
+proc-macro2,proc-macro2,1.0.92,MIT OR Apache-2.0,2,d21381d5e881f303c6be26e599f61a5555550bf1fdaf81a0f3151b63cadc733a
+quick-xml,quick-xml,0.36.2,MIT,1,437cb0b80cc4279aed1905ddd1ace307feb8cd1d424649ad7403c53aecc146d2
+quick-xml-0.30.0,quick-xml,0.30.0,MIT,1,6df976ab6da30e32dd7f500c08a1530b53fcde9008e332b2c870f09f6e23a840
+quote,quote,1.0.37,MIT OR Apache-2.0,2,8bdca3d4bf8c01d302dc8f779c5c546c7e0357601ed3d62771b7cd7a05b459ee
+r-efi,r-efi,5.2.0,MIT OR Apache-2.0 OR LGPL-2.1-or-later,1,694ce9bcb148cb9ec2e6850cf3bc3121b5f46b585327aa33c2626ecdf1ff55f2
+rand,rand,0.9.0,MIT OR Apache-2.0,3,69b56138e7969cbc8d18257bc2179e442fa4960976cde885fb719f436b7b4b31
+rand_chacha,rand_chacha,0.9.0,MIT OR Apache-2.0,3,f413a8d1156cb6c7271427e5f406ed65e3056e2422224ad5d13f7d40a0c35803
+rand_core,rand_core,0.9.3,MIT OR Apache-2.0,3,88d9db5184a8b48028072059c1fdd54ba7fcdadac452ebdadbfc16f7f50790ad
+raw-window-handle,raw-window-handle,0.6.2,MIT OR Apache-2.0 OR Zlib,3,16454e56cca25a5d66d5cfb070db6e3741138334e4f2546e9c5010e5221889f5
+redox_syscall,redox_syscall,0.5.10,MIT,1,8404f516e2e1eb6457de71d7628b9cbfb7d4cd50fce3de4585f5ffd7df0b104c
+redox_syscall-0.4.1,redox_syscall,0.4.1,MIT,1,91d2cdde6f3eaad21dc8f0d8879b0572d92b0eca34fd2dcac26ccc00c50b6839
+ring,ring,0.17.14,Apache-2.0 AND ISC,6,b81a19b27cc744410b056eb1d1195ecd41e25a163acadfca3c6457e96b797d3f
+rustix,rustix,0.38.44,Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT,4,a3ef392e8b5aa8f4662a38db0f78ea353982e51b010dd8040df07bad7c63f59c
+rustls,rustls,0.23.35,Apache-2.0 OR ISC OR MIT,3,fa072cc581c1a83429166b8629844618a7349fdf41d34898d16e538b237bb40b
+rustls-pki-types,rustls-pki-types,1.13.0,MIT OR Apache-2.0,2,121b42cf96557ad58f015269c77b5c9e81ffa3543151cb9bbe0166cefd677bbc
+rustls-webpki,rustls-webpki,0.103.8,ISC,1,d2c36903a870b64fab4053f7b582d0a23ce0245d96ac3fabeb349c338e67e70b
+rustversion,rustversion,1.0.20,MIT OR Apache-2.0,2,cf4368897b430c15f09f30084d13b9ba5a88023ccd7e4189d94abf06373a9431
+ryu,ryu,1.0.20,Apache-2.0 OR BSL-1.0,2,e524f009fc014c8553ae7f6e0517e555ee25fd4fe20d4acd1d0d7397abdfb163
+same-file,same-file,1.0.6,Unlicense/MIT,3,991f8df8fa5a259801900a56908cf21a66c5cf7b238bc81ba9bdf348e233252e
+serde,serde,1.0.228,MIT OR Apache-2.0,2,d7fc24e39691a0831eaa0eac677b46ecbae407a40fa816b904759822d10f42e8
+serde_core,serde_core,1.0.228,MIT OR Apache-2.0,2,b1c07acb994f88418a0bbb0d393f76c4ca4276d9f4497ca734eb182286169ea8
+serde_derive,serde_derive,1.0.228,MIT OR Apache-2.0,2,3de014980e9645f2e33779acd06919c9f3b717a79e10f56004918d12c4365c27
+serde_json,serde_json,1.0.145,MIT OR Apache-2.0,2,a603996936a2ed8d62e4bf158aeacd830b7c8f237cefc31c3bf6313fbf26d214
+sha1,sha1,0.10.6,MIT OR Apache-2.0,2,cbfdd2dcaf34776f686caf30420c0a32a13d032fdd62495a054e65c3b0769132
+sha2,sha2,0.10.9,MIT OR Apache-2.0,2,f5b86209df69360114aaee67a66c3fcd31d8c840b8f34b9ad383aacd63cd15da
+shlex,shlex,1.3.0,MIT OR Apache-2.0,2,d7eb8c4bce681b4dd1dfc2c98c649754390775f38f4796d491948ddbb53aa2ef
+simd-adler32,simd-adler32,0.3.7,MIT,1,1df396cf8d69ee6f333bae303d4051c9f189167fa1ce07791becc5d3f2bd14fe
+slab,slab,0.4.9,MIT,1,cc4f904c3a853b1b5efe9c36dd973e86ae72094ae27398b7c04ff05606517061
+smol_str,smol_str,0.2.2,MIT OR Apache-2.0,2,ddbc0a2fbeed9eb84ac10f9dd2c7a4118dbc123e0d806df831de517588be1557
+stable_deref_trait,stable_deref_trait,1.2.0,MIT/Apache-2.0,2,5a8352eba01791ecee28b37cfe1324fa48db52e35023b23a4f07ca84267abfd6
+strsim,strsim,0.11.1,MIT,1,e74cc8f9ab1f8680c26aebab519e3fbda7521eebd1e8fdcebdfc2e1bf138a875
+subtle,subtle,2.6.1,BSD-3-Clause,1,a3b9aefa358b0cd742de62e880ea080414ead838847a95892acaa58575dfc4cf
+syn,syn,2.0.91,MIT OR Apache-2.0,2,df41c2c786d71e8e1ea1eb826e20d8b2920d62fad412e9602bc1561f6b081132
+synstructure,synstructure,0.13.1,MIT,1,55000e8899a31356e26ba655954f38c80f6d9e20b222a1b871014b6fc5bc1d4c
+thiserror,thiserror,2.0.12,MIT OR Apache-2.0,2,ee2c50c5cc5bf9690ce99d8c5c9ff7b7f8171ca4ffa208b2a6fe44770f4a26ef
+thiserror-1.0.63,thiserror,1.0.63,MIT OR Apache-2.0,2,3cf35724af79fd32f56da3d664d1f9fe4c02c39e74bf66d3bf10280a0caf3d28
+thiserror-impl,thiserror-impl,2.0.12,MIT OR Apache-2.0,2,4cdb56333675df024c3c9980713aff1aa76f50aafb72dc87357c43a531058496
+thiserror-impl-1.0.63,thiserror-impl,1.0.63,MIT OR Apache-2.0,2,8f4acbe57979cf65fdca303b08b8ba7bda1d71b73dbdf699b5b765842103fd6c
+tinystr,tinystr,0.8.1,Unicode-3.0,1,3d9722213fe432999bc943056f9c51eefa21023b6b069122ae7e3890a4d0e76f
+toml_datetime,toml_datetime,0.6.9,MIT OR Apache-2.0,2,0b51b2779fbb317ca528c051af3c8687c4cf559349ea76a0b7843123396a9298
+toml_edit,toml_edit,0.22.25,MIT OR Apache-2.0,2,2c45914f82c40d73237bf8009cbdbb086cf37f3bb81797c0b9d1aa5eb3075063
+tracing,tracing,0.1.41,MIT,1,6c23bca19dcda69692ad102f2c395d5f098635cdcd27091c467837251827522f
+tracing-core,tracing-core,0.1.33,MIT,2,a82d888a16b81163af0264a7c5c59349dde16301969c2cc042267c35a9b1d6e2
+tungstenite,tungstenite,0.26.2,MIT OR Apache-2.0,2,98fcd0bc29ac342c91f821213b7ca4e0c825345b9e14443122c25d8e6c8f2abd
+typenum,typenum,1.18.0,MIT OR Apache-2.0,3,844dc4929d3245191969f3e0f7776731fac9b6182e21232b649324049cf26c16
+unicode-bidi,unicode-bidi,0.3.18,MIT OR Apache-2.0,4,bcb0d64219014de87ea032f13929f6b532e85628ea774ba87ea262f63efab811
+unicode-ident,unicode-ident,1.0.13,(MIT OR Apache-2.0) AND Unicode-DFS-2016,3,c70b3baee70a764f26f25ac77ee48b2a3a471028bbed2896bba07a7338faffca
+unicode-segmentation,unicode-segmentation,1.12.0,MIT OR Apache-2.0,3,483a1ec00d7b705eff7b41dbfc9385c280d15c0631779ed55749f76d921633c6
+untrusted,untrusted,0.9.0,ISC,1,25efda62e6e0a7e3cf463ff88bd9d9321befb22de7660cd63b2a0a195d70aed6
+ureq,ureq,3.1.4,MIT OR Apache-2.0,2,0e350caf181fa2a3f25e6e1147af19a92796ecd8193b146a3f6502e70e5746f8
+ureq-proto,ureq-proto,0.5.3,MIT OR Apache-2.0,1,2129dbc7adcd85af6b21f1b81901f8ae95a0151fef4397594fd603f122ff2a2b
+utf-8,utf-8,0.7.6,MIT OR Apache-2.0,2,e0009dd2e366cbb98b75dbadb9de9e5662c5f3fe971e99dd98eaa9adb7ecb648
+utf8_iter,utf8_iter,1.0.4,Apache-2.0 OR MIT,3,df82c17a094e56a7c66d9aba1f68a1c3647518694c25326f09c5634a9012f21e
+utf8parse,utf8parse,0.2.2,Apache-2.0 OR MIT,2,ab073da31fea03203d8e78d4d1169905474f9c9e37fa17d734c65f8e67f72c39
+version_check,version_check,0.9.5,MIT/Apache-2.0,2,399ea74400a173c02eabe91cb9487d0cf351117857a5d2ebc6231f0efde67681
+walkdir,walkdir,2.5.0,Unlicense/MIT,3,425547c73a8eae93c39110869fd5ecac3a99a984c715ad7ab1d6a40b7efb0ee5
+wasi,wasi,0.14.2+wasi-0.2.4,Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT,3,f43ee004589d9330d76d998fe7d9dd88ffd2a3daf5872b60fcaa495f47b02583
+wasi-0.11.1+wasi-snapshot-preview1,wasi,0.11.1+wasi-snapshot-preview1,Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT,3,25915be68a3057b798a4a6d4e5ceef36047e03bf0353d3f2a99236cd23e410db
+wasm-bindgen,wasm-bindgen,0.2.100,MIT OR Apache-2.0,2,ae469393a9ea0c0b265f6171f26a3c91a93a5e7cc83968f76ba8a4b4c1cdcb28
+wasm-bindgen-backend,wasm-bindgen-backend,0.2.100,MIT OR Apache-2.0,2,b0eda410d0be0b5e6c28eac37692af650ad9763d4f55f9b263e5c1edb5f14fe9
+wasm-bindgen-futures,wasm-bindgen-futures,0.4.50,MIT OR Apache-2.0,2,d71a6affd1bec619af7a670fa49980c5622c90d005c83e98f89dbc7192748003
+wasm-bindgen-macro,wasm-bindgen-macro,0.2.100,MIT OR Apache-2.0,2,3953bbe14f4c99f9a07756364e028f6b75225a07617e0892e9d06e3480408534
+wasm-bindgen-macro-support,wasm-bindgen-macro-support,0.2.100,MIT OR Apache-2.0,2,91d642858419a994d726a10fef714f9ce95d42d5c3a1e76aad9addce34dcb0b3
+wasm-bindgen-shared,wasm-bindgen-shared,0.2.100,MIT OR Apache-2.0,2,5bcd44eccc91a1595ca3f0438333edb53018328c4146922a65f64e274690cc26
+web-sys,web-sys,0.3.77,MIT OR Apache-2.0,2,18d6cec674c839c6e95b48e1890da9ac6081d294f6075e367d972239c5bf1d41
+web-time,web-time,1.1.0,MIT OR Apache-2.0,2,9198de3124f782282d83fb54569440c3ccd660fe02a291376a1f935d6563ea9d
+webpki-roots,webpki-roots,1.0.4,CDLA-Permissive-2.0,1,065f817793ae61e4dbc0b5eaafa78c5bea3f561d561aba8be455507f082040a5
+winapi-util,winapi-util,0.1.9,Unlicense OR MIT,3,b9d4197841980b956399ad9455cc5e009c0b662d4cc9e9039483af7012a18a59
+windows,windows,0.61.1,MIT OR Apache-2.0,2,bbad6f5991b76712190f571d9404ad9c86a969092261a3cd6b1b9615760d9eb2
+windows-collections,windows-collections,0.2.0,MIT OR Apache-2.0,2,1997af171348cb0d0fea600729bbdd0c586946d182f9032742c8009451c4fe6c
+windows-core,windows-core,0.61.0,MIT OR Apache-2.0,2,c6f0a67031678d4a6b28ad876b7e4021471e78c59d2ba6bdde3eeb9be800d7ff
+windows-future,windows-future,0.2.0,MIT OR Apache-2.0,2,4012bd88dae378c4dd6cae30dfd44468bc40553c93067a62eac02cf3904474a2
+windows-implement,windows-implement,0.60.0,MIT OR Apache-2.0,2,4dab9cdda3e2a5cf3b4212f42b3ddcba34ecb766ffc0bd3449264289165aa73f
+windows-interface,windows-interface,0.59.1,MIT OR Apache-2.0,2,744f3033320d71ddbd8c260605dc161b856e29abcf4a7ea8751f2d5ffb1df75e
+windows-link,windows-link,0.1.1,MIT OR Apache-2.0,2,bff03cd2cb573427f5db58e0553ef8291fba08c9dda06b4a3bff8d0488fe4526
+windows-numerics,windows-numerics,0.2.0,MIT OR Apache-2.0,2,a3af0c060a7be121d7ae98dbadb164618a0a56c29ea25691c74d644ddabc4183
+windows-result,windows-result,0.3.2,MIT OR Apache-2.0,2,466f463564e2e584fae9ecf918941ccfe2f5bfeb37caffd2c02c4578c35edc69
+windows-strings,windows-strings,0.4.0,MIT OR Apache-2.0,2,92487a24eeca2c8da76b2836c64244c1260ba2fd7b18b3f79cb5724eb37755a1
+windows-sys,windows-sys,0.59.0,MIT OR Apache-2.0,2,07576ed48257647854834ec9a8cde3bb55ffb59296a0a0efa28a9f2f141800d7
+windows-sys-0.45.0,windows-sys,0.45.0,MIT OR Apache-2.0,2,2c13a49c4c9919dec040b6e4ffa3dcc0b8b42f5703e1588460bec5937745e7aa
+windows-sys-0.52.0,windows-sys,0.52.0,MIT OR Apache-2.0,2,ff53899cc9a441f18f66fd21c4784716a0aab5020a21cba5764ac8ee1e1f34cd
+windows-targets,windows-targets,0.52.6,MIT OR Apache-2.0,2,315c2609b517bc97f1ddb62ecdadfc66f44f03f6bceb74adcdc3cec26f2126b6
+windows-targets-0.42.2,windows-targets,0.42.2,MIT OR Apache-2.0,2,e4a3471446b8ae5d6085edaf8401c0151837498af90be6f49b37c6bc3675d6a0
+windows-targets-0.48.5,windows-targets,0.48.5,MIT OR Apache-2.0,2,93ac4dab0542eb56e36fd608b4b53bf6424aa1301aa2ba4b4619f038bb65f839
+windows_aarch64_gnullvm,windows_aarch64_gnullvm,0.52.6,MIT OR Apache-2.0,2,7535a631f6950dae31847b64f09469b499bc00fc492374fbb37589cfb9f2d02e
+windows_aarch64_gnullvm-0.42.2,windows_aarch64_gnullvm,0.42.2,MIT OR Apache-2.0,2,32ff800c5b6609e881c4ca55d3e003de4746d0cf8193b2d95526c764db5f0a8b
+windows_aarch64_gnullvm-0.48.5,windows_aarch64_gnullvm,0.48.5,MIT OR Apache-2.0,2,00179999ef14d8b04c6e0f7e73f73bf7f2399c506131aa949bbb0bb94827b7d2
+windows_aarch64_msvc,windows_aarch64_msvc,0.52.6,MIT OR Apache-2.0,2,36a94f20ae8c86cfc38b0489dc9c4a9d0607d5f8e1e3216c866eae9e5bd2d5a5
+windows_aarch64_msvc-0.42.2,windows_aarch64_msvc,0.42.2,MIT OR Apache-2.0,2,15258fc81d95c4889fe785af4b1a4704e414fcb6cd77cf01cd515f7dfe881518
+windows_aarch64_msvc-0.48.5,windows_aarch64_msvc,0.48.5,MIT OR Apache-2.0,2,8b36b4927aaaf3cbec161986a224296a51294bb955534fe57e27009c4687dee8
+windows_i686_gnu,windows_i686_gnu,0.52.6,MIT OR Apache-2.0,2,bd9f2440820141c9a41c21b48a9d98c4c14f41936afe10e911ba963aa2c35809
+windows_i686_gnu-0.42.2,windows_i686_gnu,0.42.2,MIT OR Apache-2.0,2,c3187fb2069bf2413efdc4461661fb8b2d13623c4ad109ca5fb6298c0eabc726
+windows_i686_gnu-0.48.5,windows_i686_gnu,0.48.5,MIT OR Apache-2.0,2,1c0389f891c27af0e3cb34c38e4308b0177012ae188c99729dcff69116e6f6a6
+windows_i686_gnullvm,windows_i686_gnullvm,0.52.6,MIT OR Apache-2.0,2,ab3340805fce89252fa7d9c7e38fcdc2d8f5aa114dfdaa4d7926c7265ea54f38
+windows_i686_msvc,windows_i686_msvc,0.52.6,MIT OR Apache-2.0,2,30419314e9cb467e2ddfe347f1626a9b59f030041bcdc9cb563cbc5a39fc4a5f
+windows_i686_msvc-0.42.2,windows_i686_msvc,0.42.2,MIT OR Apache-2.0,2,2161050920210893e3d6de65420adc597cdc46717a2cdb8ea9a7d94e73f9423b
+windows_i686_msvc-0.48.5,windows_i686_msvc,0.48.5,MIT OR Apache-2.0,2,a35fd9001d4be05bb3b661df76986deb4e7f81a41bda59d81b415ddfd4f795a2
+windows_x86_64_gnu,windows_x86_64_gnu,0.52.6,MIT OR Apache-2.0,2,7bd069878ae02213cb113a56b15a1eac497a697de64ec0006bb0930c49b65386
+windows_x86_64_gnu-0.42.2,windows_x86_64_gnu,0.42.2,MIT OR Apache-2.0,2,8a38a3054dd609f87af8f3d7915b220aeaa1905a247eff9d75d7fda44b238ed7
+windows_x86_64_gnu-0.48.5,windows_x86_64_gnu,0.48.5,MIT OR Apache-2.0,2,07d82446d9957667a6a137de519e94544a19302391b4e33de6e6d26cab981d77
+windows_x86_64_gnullvm,windows_x86_64_gnullvm,0.52.6,MIT OR Apache-2.0,2,b4e30fa8303981a233886a54ab98a180041adf2815f4a0d45e34484e5fb20585
+windows_x86_64_gnullvm-0.42.2,windows_x86_64_gnullvm,0.42.2,MIT OR Apache-2.0,2,283b00ca67d2308e441e9f9e34c7795bb3829632b53b02b3db1488a5b6924f90
+windows_x86_64_gnullvm-0.48.5,windows_x86_64_gnullvm,0.48.5,MIT OR Apache-2.0,2,9197179a8767a782571f4764ab4413940020a4a155de0c4378c9681dc0891333
+windows_x86_64_msvc,windows_x86_64_msvc,0.52.6,MIT OR Apache-2.0,2,cebfc4eefe4d2c0da8ab97e31e3f5a518fc9db453a131d31d84dcdb5c16acb26
+windows_x86_64_msvc-0.42.2,windows_x86_64_msvc,0.42.2,MIT OR Apache-2.0,2,ebfbf192594ebe92aedd070215e27faec80aaf6a50b8520491534dea891c3e96
+windows_x86_64_msvc-0.48.5,windows_x86_64_msvc,0.48.5,MIT OR Apache-2.0,2,31fc0613dd41a20ea6963ace966c06a11afe06cc62465a7eb2e706667f6d6d02
+winit,winit,0.30.9,Apache-2.0,1,a23c730572d2dbc64c5a21c0cf3829de9e27686d342e75e4544f80a99c9b1154
+winnow,winnow,0.7.7,MIT,1,825be7e64e1e0aa8b5c350ee09378ccbff6df85c9c660fba03afed9c4ad5c2ad
+wit-bindgen-rt,wit-bindgen-rt,0.39.0,Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT,0,3afc3d79b7c8dc63f0c9bc2c795f4f7dbca85807618636a4b594524ed20d53ed
+writeable,writeable,0.6.1,Unicode-3.0,1,298a52da95aa60f0c4f1e774f923fa4dfca0f444ac85ed39dbb0040b2d0cc45a
+x11,x11,2.21.0,MIT,1,5cda06af607265aa8a7a9d99d9e40c1bb0674da0d1cc9c4c494d9068adb46186
+x11-dl,x11-dl,2.21.0,MIT,1,050489fe79382bf918203cc32e7c5684e8298989ce7420ffa4221c59bd93176c
+x11rb,x11rb,0.13.1,MIT OR Apache-2.0,2,37568559fac51a94d8ee386e5eba46b0d6447282e269c473ea73fe5765110178
+x11rb-protocol,x11rb-protocol,0.13.1,MIT OR Apache-2.0,2,ed4a909889b3808d9d95ce686adb2e87a4bed85a47ded3975197071851225785
+xcb,xcb,1.5.0,MIT,1,a62fe5adcb377beb77658988b65805a0c5fac5a7129f299a78e5dbc473d5a78c
+xkbcommon-dl,xkbcommon-dl,0.4.2,MIT,1,4ef7dd0d9c14dc5ca3f8170450592f2ceaa3b666d1cc873af88d13df0dd07169
+xkeysym,xkeysym,0.2.1,MIT OR Apache-2.0 OR Zlib,3,41be3cfb7ea7f6b299c35e71410b61f15bf08634164ba58ce54fd757f543b3a3
+yoke,yoke,0.8.0,Unicode-3.0,1,f9a5a54c78aed49176658f805e96a6a96add1e10e79a7cff0d6ebe7efc36267a
+yoke-derive,yoke-derive,0.8.0,Unicode-3.0,1,72441bd7e852f3174204382615ca6d32fb737ff7aafb455f75b1102c5ab9fe3f
+zerocopy,zerocopy,0.8.24,BSD-2-Clause OR Apache-2.0 OR MIT,3,c9000c2538b97594085b1c4a8f35148f1407d8a60a1c3f53c7b47eabe76ad948
+zerocopy-derive,zerocopy-derive,0.8.24,BSD-2-Clause OR Apache-2.0 OR MIT,3,febc954a304d74876f822d00b13af61fef5921d50f3fdf6985c578c067beb766
+zerofrom,zerofrom,0.1.6,Unicode-3.0,1,83a794ae5d54368a14328428b87d7dfbacedfce5af37cd8f6ef7486db492916b
+zerofrom-derive,zerofrom-derive,0.1.6,Unicode-3.0,1,f40baba6038bc2ebbbe173d602be2679db6ce248590cfd01a136ce42005965d4
+zeroize,zeroize,1.8.2,Apache-2.0 OR MIT,2,9c1e860dc7a900c701375428b96882698890110eef48cf8375433665859557da
+zerotrie,zerotrie,0.2.2,Unicode-3.0,1,51b4e43e670ff1a0552f6973efdf26eba7063a2f5e91e3b734501e41b2bcd6cb
+zerovec,zerovec,0.11.2,Unicode-3.0,1,7cddacf719cf4af3c16e8992bd6dd631759a86638097033b5750160cfee3b90e
+zerovec-derive,zerovec-derive,0.11.1,Unicode-3.0,1,d772679a28dfb795f9ff0d398de47a94194e05d69fcef29a6f99cab60a1a464a

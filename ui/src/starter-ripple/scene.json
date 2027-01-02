@@ -1,0 +1,88 @@
+{
+  "schema": "ccwall-scene/v1",
+  "id": "papa-ripple-weave-demo",
+  "name": "涟漪织线",
+  "version": "1.0.0",
+  "author": "开放工坊原创示例",
+  "description": "点击激起光环，移动影响线场，独立无声纯 Canvas 模板",
+  "entry": "index.html",
+  "features": [
+    "pointer"
+  ],
+  "tags": [
+    "开放示例",
+    "离线",
+    "互动"
+  ],
+  "properties": [
+    {
+      "group": "线场",
+      "key": "accent",
+      "label": "主色",
+      "type": "color",
+      "default": "#78d9c6"
+    },
+    {
+      "group": "线场",
+      "key": "density",
+      "label": "线条密度",
+      "type": "range",
+      "min": 6,
+      "max": 36,
+      "step": 1,
+      "default": 22
+    },
+    {
+      "group": "线场",
+      "key": "style",
+      "label": "构图",
+      "type": "select",
+      "options": [
+        {
+          "label": "流线",
+          "value": "flow"
+        },
+        {
+          "label": "同心光纹",
+          "value": "rings"
+        }
+      ],
+      "default": "flow"
+    },
+    {
+      "group": "交互",
+      "key": "hover",
+      "label": "移动跟随",
+      "type": "toggle",
+      "default": true
+    },
+    {
+      "group": "交互",
+      "key": "motion",
+      "label": "持续微动",
+      "type": "toggle",
+      "default": true
+    },
+    {
+      "group": "交互",
+      "key": "label",
+      "label": "标题",
+      "type": "text",
+      "default": "涟漪织线"
+    }
+  ],
+  "community": {
+    "schemaVersion": 1,
+    "authorId": "",
+    "workId": "",
+    "releaseId": "",
+    "licenses": {
+      "code": "",
+      "assets": ""
+    },
+    "derivedFrom": "",
+    "requires": [],
+    "permissions": [],
+    "assets": []
+  }
+}

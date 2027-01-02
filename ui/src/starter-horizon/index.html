@@ -1,0 +1,179 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>一窗晨昏</title><style>html,body{width:100%;height:100%;margin:0;overflow:hidden;background:#142c40}canvas{display:block;width:100%;height:100%}</style></head><body><canvas aria-label="一窗晨昏，循时间天气变换的山水"></canvas><script>
+const canvas=document.querySelector('canvas'), g=canvas.getContext('2d',{alpha:false});
+const api=window.ccwall?.__v1?window.ccwall:null;
+const clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
+const finite=n=>typeof n==='number'&&Number.isFinite(n);
+let W=1,H=1,dpr=1,needsResize=true,dirty=true,raf=0,last=0,elapsed=0,frames=0;
+let state={paused:false,muted:true,volume:0,targetFps:30},env={time:null,weather:null,safeArea:null};
+let suspended=false;
+const safeInsets=()=>{const s=env.safeArea||{};return {
+ top:clamp(finite(s.top)?s.top:0,0,H*.4),bottom:clamp(finite(s.bottom)?s.bottom:0,0,H*.4),
+ left:clamp(finite(s.left)?s.left:0,0,W*.4),right:clamp(finite(s.right)?s.right:0,0,W*.4)}};
+function fit(){
+ W=Math.max(1,innerWidth);H=Math.max(1,innerHeight);
+ // Draw in CSS coordinates, cap render resolution at DPR 2 and 8 megapixels.
+ dpr=Math.min(2,Math.max(.5,devicePixelRatio||1),Math.sqrt(8000000/(W*H)));
+ canvas.width=Math.max(1,Math.floor(W*dpr));canvas.height=Math.max(1,Math.floor(H*dpr));
+ g.setTransform(canvas.width/W,0,0,canvas.height/H,0,0);needsResize=false;
+}
+function cancel(){if(raf)cancelAnimationFrame(raf);raf=0;last=0}
+function request(){if(!raf&&!suspended&&!state.paused&&!document.hidden)raf=requestAnimationFrame(loop)}
+function invalidate(){dirty=true;request()}
+function loop(t){
+ raf=0;
+ if(suspended||state.paused||document.hidden){last=0;return}
+ const gap=1000/clamp(finite(state.targetFps)?state.targetFps:30,1,60);
+ if(last===0||t-last>=gap-.8){
+  const dt=last===0?0:Math.min(.08,(t-last)/1000);
+  if(needsResize)fit();
+  elapsed+=dt;advance(dt);paint();frames++;last=t;dirty=false;
+  // Report only a completed actual draw; no callback on pause.
+  api?.__reportFrame?.();
+ }
+ if(dirty||isAnimating())request();
+}
+function acceptProps(p){if(p&&typeof p==='object'){setProps(p);invalidate();if(typeof syncTimer==='function')syncTimer()}}
+function acceptState(s){
+ if(!s||typeof s!=='object')return;
+ if(typeof s.paused==='boolean')state.paused=s.paused;
+ if(typeof s.muted==='boolean')state.muted=s.muted;
+ if(finite(s.volume))state.volume=clamp(s.volume,0,100);
+ if(finite(s.targetFps))state.targetFps=clamp(s.targetFps,1,60);
+ cancel();dirty=true;if(!state.paused)request();if(typeof syncTimer==='function')syncTimer();
+}
+function acceptEnv(m){
+ if(!m||typeof m!=='object')return;
+ // Preserve missing fields but respect an explicit null (e.g. unavailable weather).
+ for(const k of ['time','weather','safeArea','instanceKind'])if(Object.prototype.hasOwnProperty.call(m,k))env[k]=m[k];
+ invalidate();if(typeof syncTimer==='function')syncTimer();
+}
+function connect(){
+ if(api){
+  // All values initialized before registering; state/props/env may arrive immediately.
+  api.onProps(acceptProps);api.onEnv(acceptEnv);api.onState(acceptState);
+  if(typeof hostPointer==='function')api.onPointer(hostPointer);
+ }else{
+  // The preview already receives real DOM pointer events. Never bind native and DOM twice.
+  if(typeof domPointer==='function'){
+   canvas.addEventListener('pointerdown',e=>domPointer('down',e));
+   canvas.addEventListener('pointermove',e=>domPointer('move',e));
+  }
+  addEventListener('message',e=>{
+   const m=e.data;
+   if(e.source!==parent||e.source===window||!m||m.__ccwallScene!==true)return;
+   if(m.type==='props')acceptProps(m.props);
+   else if(m.type==='env')acceptEnv(m);
+   else if(m.type==='state')acceptState(m);
+  });
+ }
+ addEventListener('resize',()=>{needsResize=true;invalidate()});
+ document.addEventListener('visibilitychange',()=>{cancel();dirty=true;request()});
+ addEventListener('pagehide',()=>{suspended=true;cancel()});
+ addEventListener('pageshow',()=>{suspended=false;dirty=true;request()});
+ request();
+}
+const opts={palette:'auto',density:48,showClock:true,motion:true,caption:'一窗晨昏'};
+let phase=0,lastKind=null,lastHour=0,lastTemp='温度未知',timer=0;
+const TYPES=['clear','cloudy','fog','rain','storm','snow'];
+const LABELS={clear:'晴朗',cloudy:'多云',fog:'薄雾',rain:'降雨',storm:'雷雨',snow:'降雪'};
+function setProps(p){
+ if(['auto','ink','warm'].includes(p.palette))opts.palette=p.palette;
+ if(finite(p.density))opts.density=Math.round(clamp(p.density,16,80));
+ if(typeof p.showClock==='boolean')opts.showClock=p.showClock;
+ if(typeof p.motion==='boolean')opts.motion=p.motion;
+ if(typeof p.caption==='string')opts.caption=p.caption.slice(0,36);
+}
+function advance(dt){if(opts.motion)phase+=dt}
+function isAnimating(){return opts.motion}
+function readHour(){
+ const t=env.time||{};
+ if(finite(t.hourFloat))return ((t.hourFloat%24)+24)%24;
+ if(finite(t.hour))return clamp(t.hour,0,23)+clamp(finite(t.minute)?t.minute:0,0,59)/60;
+ const n=new Date();return n.getHours()+n.getMinutes()/60;
+}
+function rgb(s){return [parseInt(s.slice(1,3),16),parseInt(s.slice(3,5),16),parseInt(s.slice(5,7),16)]}
+function blend(a,b,t){a=rgb(a);b=rgb(b);return '#'+a.map((v,i)=>Math.round(v*(1-t)+b[i]*t).toString(16).padStart(2,'0')).join('')}
+const KEY=[
+ [0,'#071426','#243a55','#142e41','#263b4e','#10232e'],
+ [6,'#4b617c','#edb591','#668c93','#54777d','#263f4f'],
+ [12,'#60b8d4','#e2ead6','#81a6a3','#477b83','#214c5c'],
+ [18,'#3d537b','#f4ad8c','#8a8799','#52647d','#23334c'],
+ [24,'#071426','#243a55','#142e41','#263b4e','#10232e']
+];
+function palette(h){
+ const i=Math.min(3,Math.floor(h/6)),f=(h-KEY[i][0])/6;
+ let c=KEY[i].slice(1).map((a,k)=>blend(a,KEY[i+1][k+1],f));
+ if(opts.palette==='ink')c=c.map((v,i)=>blend(v,['#181c2c','#71838b','#557177','#354f58','#101f29'][i],.62));
+ if(opts.palette==='warm')c=c.map((v,i)=>blend(v,['#594860','#ebc099','#ad9b8f','#6e797a','#403e4b'][i],.45));
+ return c;
+}
+function ridge(base,amp,seed,color){
+ g.beginPath();g.moveTo(0,H);
+ for(let i=0;i<=18;i++){const x=i*W/18,y=H*base+Math.sin(i*.79+seed)*amp+Math.sin(i*1.67+seed*.8)*amp*.48;g.lineTo(x,y)}
+ g.lineTo(W,H);g.closePath();g.fillStyle=color;g.fill();
+}
+function hash(i){return ((Math.sin(i*127.1+19.9)*43758.5453123)%1+1)%1}
+function paint(){
+ const h=readHour(),c=palette(h),w=env.weather;
+ const kind=w&&typeof w==='object'&&TYPES.includes(w.kind)?w.kind:null;
+ const temp=w&&finite(w.temp)?Math.round(w.temp*10)/10:null;
+ const sim=(env.time?.simulated===true||w?.simulated===true);
+ lastKind=kind;lastHour=h;lastTemp=temp===null?'温度未知':temp+'°C';
+ const sky=g.createLinearGradient(0,0,0,H*.72);sky.addColorStop(0,c[0]);sky.addColorStop(1,c[1]);g.fillStyle=sky;g.fillRect(0,0,W,H);
+ const night=h<5.8||h>19.4;const u=night?((h+6)%12)/12:clamp((h-6)/12,0,1);
+ const sx=W*(.12+.76*u),sy=H*(.44-.31*Math.sin(Math.PI*u)),r=Math.min(W,H)*.045;
+ if(night){
+  g.fillStyle='#eff1e1';for(let i=0;i<34;i++){g.globalAlpha=.25+hash(i+72)*.55;const x=hash(i+9)*W,y=hash(i+55)*H*.44;g.fillRect(x,y,1+hash(i+111)*1.2,1+hash(i+111)*1.2)}g.globalAlpha=1;
+ }
+ const sun=night?'#edf4df':'#fff1bd';const glow=g.createRadialGradient(sx,sy,0,sx,sy,r*3.8);
+ glow.addColorStop(0,sun+'9c');glow.addColorStop(.38,sun+'36');glow.addColorStop(1,sun+'00');
+ g.fillStyle=glow;g.fillRect(sx-r*4,sy-r*4,8*r,8*r);
+ g.fillStyle=sun;g.beginPath();g.arc(sx,sy,r,0,Math.PI*2);g.fill();
+ if(kind==='cloudy'||kind==='rain'||kind==='storm'||kind==='snow'){
+  g.fillStyle=night?'#b0c1c737':'#f6f6ef68';
+  for(let i=0;i<5;i++){
+   const x=((hash(i+4)*W+phase*4+W*.25)%(W*1.5))-W*.25,y=H*(.13+hash(i+64)*.15);
+   g.beginPath();g.ellipse(x,y,W*.16,H*.052,0,0,Math.PI*2);g.fill();
+   g.beginPath();g.ellipse(x+W*.08,y+H*.02,W*.1,H*.035,0,0,Math.PI*2);g.fill();
+  }
+ }
+ ridge(.50,H*.070,2.3,c[2]);ridge(.59,H*.087,8.4,c[3]);ridge(.72,H*.075,15.7,c[4]);
+ const river=g.createLinearGradient(0,H*.66,0,H);river.addColorStop(0,blend(c[1],c[2],.52));river.addColorStop(1,c[4]);g.fillStyle=river;g.fillRect(0,H*.76,W,H*.24);
+ g.strokeStyle=night?'#c1d9e037':'#f8eedc60';g.lineWidth=1.1;
+ for(let i=0;i<23;i++){const t=i/23, y=H*(.78+t*.21),x=sx+Math.sin(i*2+t+phase*.32)*W*(.06+.15*t),len=W*(.012+.10*t)*(.6+hash(i+100));g.beginPath();g.moveTo(x-len,y);g.lineTo(x+len,y);g.stroke()}
+ if(kind==='fog'){
+  const fog=g.createLinearGradient(0,H*.23,0,H*.79);fog.addColorStop(0,'#d2dedd00');fog.addColorStop(.48,'#d2dedd95');fog.addColorStop(1,'#d2dedd00');g.fillStyle=fog;g.fillRect(0,H*.23,W,H*.56);
+ }
+ if(kind==='rain'||kind==='storm'||kind==='snow'){
+  const snow=kind==='snow';g.lineWidth=1;g.strokeStyle='#dcecf270';g.fillStyle='#f1f5eecc';
+  for(let i=0;i<opts.density;i++){
+   const x=((hash(i+111)*W+(phase*(snow?8:19)))%W+W)%W,y=(hash(i+555)*H+phase*(snow?18:105))%H;
+   if(snow){g.beginPath();g.arc(x,y,1+hash(i+222)*1.7,0,Math.PI*2);g.fill()}else{g.beginPath();g.moveTo(x,y);g.lineTo(x-4,y-13);g.stroke()}
+  }
+ }
+ if(opts.showClock){
+  const s=safeInsets(),pad=Math.max(8,Math.min(28,Math.min(W,H)*.035));
+  const x=s.left+pad,y=s.top+pad,maxW=Math.max(10,W-x-s.right-pad),boxW=Math.min(maxW,290),boxH=Math.min(126,Math.max(72,H-y-s.bottom-pad));
+  g.fillStyle='#102333bd';g.beginPath();g.roundRect(x,y,boxW,boxH,Math.min(15,boxW/6));g.fill();
+  const clock=String(Math.floor(h)).padStart(2,'0')+':'+String(Math.floor(h%1*60+.001)).padStart(2,'0');
+  const tx=x+Math.min(16,boxW*.08),inner=Math.max(4,boxW-(tx-x)*2);
+  g.fillStyle='#f3f4df';g.font='600 '+Math.min(37,boxW*.2,boxH*.36)+'px system-ui';g.fillText(clock,tx,y+boxH*.45,inner);
+  g.fillStyle='#dbe9ea';g.font='12px system-ui';g.fillText(opts.caption,tx,y+boxH*.65,inner);
+  g.fillStyle='#b3c9d0';g.font='11px system-ui';g.fillText((sim?'模拟 · ':'')+(kind?LABELS[kind]:'天气未提供')+'  /  '+lastTemp,tx,y+boxH*.84,inner);
+ }
+}
+function syncTimer(){
+ clearTimeout(timer);timer=0;
+ if(!state.paused&&!document.hidden&&!suspended&&(!env.time&&opts.motion===false)){
+  timer=setTimeout(()=>{invalidate();syncTimer()},30000);
+ }
+}
+window.__papaDemoSnapshot=()=>({frames,elapsed,paused:state.paused,fps:state.targetFps,opts:{...opts},weather:lastKind,hour:lastHour,temp:lastTemp,safe:safeInsets(),width:W,height:H,backing:[canvas.width,canvas.height],raf:!!raf});
+connect();
+document.addEventListener('pagehide',()=>{clearTimeout(timer);timer=0});
+addEventListener('pageshow',syncTimer);
+// If the app delivers explicit state or env events, update the static clock via that event.
+// In ordinary browser mode a low-frequency fallback timer is sufficient.
+syncTimer();
+</script></body></html>

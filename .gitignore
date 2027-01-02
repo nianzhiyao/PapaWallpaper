@@ -1,0 +1,21 @@
+/out/
+/ui/node_modules/
+/ui/dist/
+__pycache__/
+*.log
+*.pdb
+*.obj
+.env*
+.vs/
+*.user
+*.mp3
+
+# The public project only ships these two samples.
+ccwall/scenes/*
+!ccwall/scenes/aurora-clock/
+!ccwall/scenes/canvas-fx/
+ccwall/tools/
+resources/
+*.glb
+*.zip
+*.msix*

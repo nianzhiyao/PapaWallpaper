@@ -1,0 +1,88 @@
+name	basis	revision_or_archive	source	verification	archive_entries	line_endings_only	excluded_gitlinks	input_hash_sha256
+amf-headers	log-04+cache	57ee0cfb0e1a08d9041f77435653794c1b012be0	https://github.com/GPUOpen-LibrariesAndSDKs/AMF.git	pinned Git tree	14898	0	0	
+angle-headers	run-1433	3de623bf6ddcfb2fb6e3cd40b88b7c157d3999bc	https://github.com/google/angle.git	revision archive / digest	4113	0	0	d5fbe92d50e4205479b5d280143dfc3205e72c0b61507cb7994e03e74e4ff770
+aom	run-1433	d273e34f92755783fdf82aed2590ca39f80f3e01	https://aomedia.googlesource.com/aom	revision archive / digest	1608	0	0	40559b1e7abd7550f7e6295decbe3371d7b3b99a16fca4293d1e904e43637ed6
+avisynth-headers	recipe	21fdc997f9724b994896ba5520ddf64d677976b3	https://github.com/AviSynth/AviSynthPlus.git	pinned Git tree	811	0	1	
+brotli	log-04+cache	717514a67b3f8abf53365d4471a102a60fff8ef5	https://github.com/google/brotli.git	pinned Git tree	420	0	0	
+bzip2	cache-branch-evidence	66c46b8c9436613fd81bc5d03f63a61933a4dcc3	https://gitlab.com/bzip2/bzip2.git	pinned Git tree	174	0	0	
+c-ares	run-1431	49f14a21b73316c99f9eafdfd7d81290a9e51706	https://github.com/c-ares/c-ares.git	revision archive / digest	603	0	0	2195817e278449cedaf63d64cbbb6e6f0a6dba13561c02ba1f49e32422839d97
+curl	curl-equivalent-code	24ff74fa8db2dd84b2acd190a1bcc04b7d69e1e7	https://github.com/curl/curl.git	two revisions / identical build sources	4438	0	0	
+dav1d	run-1433	12da134eb39c7889724a90286e8383312cc62d0e	https://code.videolan.org/videolan/dav1d.git	revision archive / digest	366	0	0	57670b70ffeb34e0a1583eca1c8c5f68ec8f70c3f0fd3419ad71286cf21476d7
+davs2	cache-branch-evidence	f50435051b72c168c2b566c544e27fcff71ba61a	https://github.com/saindriches/davs2.git	pinned Git tree	116	99	0	
+fast_float	log-04+cache	7b546290044a3ad1f44ca7a36f42356048cc4f57	https://github.com/fastfloat/fast_float.git	pinned Git tree	128	0	0	
+ffmpeg	run-1433	a08586ab61540afbf523538f6896af8969a22483	https://github.com/FFmpeg/FFmpeg.git	revision archive / digest	11677	0	0	521849f1aebd1ef21940c011b23a87ce9ff81ec8fcdb576dc21eb832e472fe53
+fontconfig	run-1433	8da0109bda745c1606a194a273ebdf54e17fc024	https://gitlab.freedesktop.org/fontconfig/fontconfig.git	revision archive / digest	715	0	0	0a3893d2d86b3f5ff43331bb9cc081074e9b881c6bbdd6b145302d05330afa51
+freetype2	run-1431	cee8c45a74ccf249caad9d926d0d8f11e283f5c8	https://github.com/freetype/freetype.git	revision archive / digest	782	0	0	fec8aa9f4ce14a5b5c397e49e50dbeb7354eeb7601d507fbf90cdd50502071df
+fribidi	log-04+cache	15393e4937aa95bcf865d92143735746aeb654fa	https://github.com/fribidi/fribidi.git	pinned Git tree	139	0	0	
+glad	log-04+cache	77b3de37c6ab0bb4ceec49927e1fc8b30634f7a6	https://github.com/Dav1dde/glad.git	pinned Git tree	245	0	0	
+glslang	run-1431	bdf00b727b3a622573203bff0b6db503518905ad	https://github.com/KhronosGroup/glslang.git	revision archive / digest	3939	0	0	42c4ccc3baaeb7725d777e74d281113819e5c0bae27b11801d2da32b8a993529
+graphengine	log-04+cache	b23cbce403f019888f8328e7f69c028352e349d1	https://github.com/sekrit-twc/graphengine.git	pinned Git tree	53	0	1	
+harfbuzz	run-1432	455633725467978788ac9742984d4fa23675aa44	https://github.com/harfbuzz/harfbuzz.git	revision archive / digest	4302	0	0	3ba051ff8c390ae57243843936f99a667412832121e8efdca793960e72115045
+highway	run-1433	d5b54ec1c429e64e2dda5223affe004f77b221c2	https://github.com/google/highway.git	revision archive / digest	503	0	0	f94df1e1ebcc075154c599f4095a12d5e59f2ff012a425092407738e9a774688
+lame	cache-branch-evidence	9a5b35c430a2e6d150d65a96c7d7acdd64962a8f	https://gitlab.com/shinchiro/lame.git	pinned Git tree	327	0	0	
+lcms2	log-04+cache	5fc56f3e989041e2e6d31cc6110839aa888ada5b	https://github.com/mm2/Little-CMS.git	pinned Git tree	338	0	0	
+libarchive	run-1430	f647bd6a5103f407d63ef7f447ac103ec3d43dac	https://github.com/libarchive/libarchive.git	revision archive / digest	1625	0	0	dc92cca3363d59acdee2d6f11c15ab4423115fcc1203c7150bcb5ae162d0d5df
+libaribcaption	run-1433	f1fb3be467dab1418a114439e2e74924d93bfbb0	https://github.com/xqq/libaribcaption.git	revision archive / digest	133	0	0	94e73730734ae14ad08cee0f21b3ff1456ac82795b18cdcb9d732f6f9872eb4c
+libass	run-1432	49f9be0be47a5fc9e0903a80b1e9b353f2b33f29	https://github.com/libass/libass.git	revision archive / digest	136	0	0	dced53a1df7c961a32a951feecb7e45f0ba8d7fc9510c4867b2935fd9433912d
+libbluray	log-04+cache	9a9f9c7c10c911dcf5bb95548947b5047c72159d	https://code.videolan.org/videolan/libbluray.git	pinned Git tree	924	0	1	
+libbs2b	cache-branch-evidence	5ca2d59888df047f1e4b028e3a2fd5be8b5a7277	https://github.com/alexmarsev/libbs2b.git	pinned Git tree	34	0	0	
+libdvdcss	cache-branch-evidence	811ce97a1d4d1c9d936f4b2707f533a9ef768251	https://code.videolan.org/videolan/libdvdcss.git	pinned Git tree	40	0	0	
+libdvdnav	cache-branch-evidence	8147ccd35e5aae4afdd21171cf7b6b4d8f179d28	https://code.videolan.org/videolan/libdvdnav.git	pinned Git tree	58	0	0	
+libdvdread	log-04+cache	7055e82edce2a3dbe7f3403259b6c7886d555f12	https://code.videolan.org/videolan/libdvdread.git	pinned Git tree	59	0	0	
+libiconv	recipe	SHA256=9A06844846D664D7122161700C10A64480D7C7BCEAD3091925A785B38C91EDAB	https://ftp.gnu.org/pub/gnu/libiconv/libiconv-1.19.1.tar.gz	recipe archive digest	1	0	0	9a06844846d664d7122161700c10a64480d7c7bcead3091925a785b38c91edab
+libjpeg	run-1432	4b393201fb3e576ef401a903a5cceafa1a8e65c1	https://github.com/libjpeg-turbo/libjpeg-turbo.git	revision archive / digest	621	0	0	544b15273f18e572a0671601a4c31b735d546b8718041607e69d45ff865014f2
+libjxl	run-1432	00f73b0d59f82622dfe21cc8937e132bc0165cba	https://github.com/libjxl/libjxl.git	revision archive / digest	878	0	0	8f22a91ae90322e9075e26f9d832aeecd2b63e1d54e4da97e24d79ee21292161
+libmodplug	run-1432	fb58b798b5a5d53a0d9dd4024b058cf6b526ae80	https://github.com/Konstanty/libmodplug.git	revision archive / digest	56	0	0	d20c8aead410c50fa0c8a20f4a36a49f0e1df5efeaf33d517b19febbff21ec08
+libmysofa	cache-branch-evidence	648eed03472e6720a1ea45d1a1f86c4efb569ff9	https://github.com/hoene/libmysofa.git	pinned Git tree	172	0	0	
+libopenmpt	recipe	SHA256=976D259288C40CD285771F77D09EFF3D02514511D5677ECFCFB53BE5013317E2	https://lib.openmpt.org/files/libopenmpt/src/libopenmpt-0.8.10+release.autotools.tar.gz	recipe archive digest	1	0	0	976d259288c40cd285771f77d09eff3d02514511d5677ecfcfb53be5013317e2
+libplacebo	run-1433	bd819969bc5de677e9ed01bba984d8799a7ea04e	https://github.com/haasn/libplacebo.git	revision archive / digest	258	0	0	f052638cc027cec4633ae3099881b3121294e768384ac1cdbea781b6e80ff924
+libpng	log-04+cache	1de8239f30b0aeda0ae20a5c8f115007aeb6b600	https://github.com/glennrp/libpng.git	pinned Git tree	614	0	0	
+libpsl	run-1432	06ea770deae17bb2bd4551d3390fe2ef53826a22	https://github.com/rockdaboot/libpsl.git	revision archive / digest	2399	0	0	98dd570f6e1f99265fa9df86f9d5106fb6ac96f32a32c075fe622b115aafdaae
+libsamplerate	cache-branch-evidence	0844c208f683527c08ea8a80acc13b398aa9c8bf	https://github.com/libsndfile/libsamplerate.git	pinned Git tree	99	1	0	
+libsdl2	log-04+cache	0000a4b07a9cf42ec8327bc2a5e466253a432b49	https://github.com/libsdl-org/SDL.git	pinned Git tree	1762	0	0	
+libsixel	recipe	af12e5bc6f3f69ad83479da85ddb371420da9b17	https://github.com/saitoha/libsixel.git	pinned Git tree	413	0	0	
+libsoxr	cache-branch-evidence	945b592b70470e29f917f4de89b4281fbbd540c0	https://gitlab.com/shinchiro/soxr.git	pinned Git tree	138	0	0	
+libsrt	run-1433	90afa5a8ea760c914b4d1552ee63c3596c69b8eb	https://github.com/Haivision/srt.git	revision archive / digest	393	0	0	87b51273dfb697fca6a6fc9e0411314e6c71b89b9826f8ada7c37b9d7f6b3329
+libssh	run-1433	a97f9d899f2f04a53634b9dbe0215045f2a68839	https://gitlab.com/libssh/libssh-mirror.git	revision archive / digest	636	0	0	2405bc853c8c847a3af5420ee3c7672a87c11fa6870ae1c7e05448da53009dff
+libudfread	cache-branch-evidence	b0bc6957e7e07d5f35391f210596d9eb71cffdd9	https://code.videolan.org/videolan/libudfread.git	pinned Git tree	52	0	0	
+libunibreak	log-04+cache	9266fa15190eb2017476e6315b5176143a8f80b3	https://github.com/adah1972/libunibreak.git	pinned Git tree	70	0	0	
+libva	run-1433	20c92c8a306e9a72bc2985ee81f95447f4a1416e	https://github.com/intel/libva.git	revision archive / digest	127	0	0	c589f9ad0c82e2af0269fee33ec9c19c0e86a8e7171ff68b199cedc307e18073
+libvpl	log-04+cache	ec718e8ede859f16d29c3cdeba3a3025031bc83d	https://github.com/intel/libvpl.git	pinned Git tree	659	6	0	
+libvpx	run-1431	ae5ba64a703f7170b9f285615216de434ddaad48	https://chromium.googlesource.com/webm/libvpx.git	revision archive / digest	1304	0	0	8d2068b0b98d199eb1ec2014d0432c53fa93dbd1196f6304d0c99da4df3bff94
+libwebp	run-1433	c0eab7b9f5780f12027f2a1770b3136f862623cb	https://chromium.googlesource.com/webm/libwebp.git	revision archive / digest	435	0	0	4cedc4421f9fa5165bd0730fd046589392d00d1e64a61960b2b1073565eeaaa2
+libxml2	log-04+cache	9efd021b6b7a7d8fba15386aadf83a5632725463	https://github.com/GNOME/libxml2.git	pinned Git tree	3905	0	0	
+libzimg	log-04+cache	9806db428022893543121c94c7069263cd92a71a	https://github.com/sekrit-twc/zimg.git	pinned Git tree	244	0	2	
+libzvbi	log-04+cache	34bb6f660c5c1bacd4a66cc7b22311e4ca3c1ab5	https://github.com/zapping-vbi/zvbi.git	pinned Git tree	224	0	0	
+luajit	log-04+cache	9138a5dfce027b7596e82931b37c0176ec3813c4	https://github.com/openresty/luajit2.git	pinned Git tree	261	0	0	
+lzo	recipe	SHA1=4924676a9bae5db58ef129dc1cebce3baa3c4b5d	https://www.oberhumer.com/opensource/lzo/download/lzo-2.10.tar.gz	recipe archive digest	1	0	0	c0f892943208266f9b6543b3ae308fab6284c5c90e627931446fb49b4221a072
+mpv	run-1433	afd386480c27e8556e9fdef503a9ca82ab754d4f	https://github.com/mpv-player/mpv.git	revision archive / digest	914	0	0	9800478bc34bc075f986cbac1578ed494c28c26ef4608907f60469d3d33302ef
+mujs	log-04+cache	a968144dcf3516635e3cb02d1849ccb4401d3668	https://codeberg.org/ccxvii/mujs.git	Codeberg revision archive	55	0	0	
+nghttp2	run-1432	fd17d89cddeca2afb2a81b796c930d1e30dd555f	https://github.com/nghttp2/nghttp2.git	revision archive / digest	622	0	0	5b05cabb1815fe20debce28a66827c37ff826e19c23b754633a93076828b4a97
+nghttp3	run-1432	54f1ffe44fa050bcbb43051a7bba4fd7b1a22191	https://github.com/ngtcp2/nghttp3.git	revision archive / digest	207	0	0	343964fbcd3aebfbab0685791246966d774aed20d4668011b58e3e5d5c36795a
+ngtcp2	run-1433	aabb7915d0b8caee0d9c402a74ef62b0107434ad	https://github.com/ngtcp2/ngtcp2.git	revision archive / digest	474	0	0	8ee7ad3147c6b157cbf430472a01dac84dd37cf9f5d879e9a8977898dd4153ac
+nvcodec-headers	log-04+cache	f2053071ea93137255b6dcf42e9b4c9e0965a44e	https://github.com/FFmpeg/nv-codec-headers.git	pinned Git tree	10	0	0	
+ogg	cache-branch-evidence	be05b13e98b048f0b5a0f5fa8ce514d56db5f822	https://github.com/xiph/ogg.git	pinned Git tree	125	0	0	
+openal-soft	run-1429	f9745d2810f7bb7d41185f1976128c3732deca47	https://github.com/kcat/openal-soft.git	revision archive / digest	525	0	0	b351485119c66cbc519ffda47ff3493a7b91e657060dcae72d1894ec3c880b40
+openssl	run-1433	3733e3e5032ce5cac5ad63d5ebd1cc0bb61230a9	https://github.com/openssl/openssl.git	revision archive / digest	6147	0	0	fc25cd6cd6bf5fa695cfe0a091066a6594eeea34f76032eedb89ca4713b4679c
+opus	run-1432	2afd6616181997fe1200c3640d6ee1dd0efca2e4	https://github.com/xiph/opus.git	revision archive / digest	765	0	0	e0e18003a408534c2d27cbe6e4a904cbbbcdcf5a02d4735cd99ea64e4df9bf08
+opus-dnn	recipe	SHA256=8a07d57c4fce6fb30f23b3e0d264004e04f1d7b421f5392ef61543d021a439af	https://media.xiph.org/opus/models/opus_data-8a07d57c4fce6fb30f23b3e0d264004e04f1d7b421f5392ef61543d021a439af.tar.gz	recipe URL and verified upstream digest only	0	0	0	8a07d57c4fce6fb30f23b3e0d264004e04f1d7b421f5392ef61543d021a439af
+rubberband	run-1433	da48b9ac0961c3ce31b85ee3f51473e1300a86fa	https://github.com/breakfastquay/rubberband.git	revision archive / digest	169	0	0	be75bc915974b7b042ed34b633724d98539647bc7a24e81a63a6fa6a27fae513
+shaderc	log-04+cache	337b018a12cd319f25b85f0237d5028b6e287205	https://github.com/google/shaderc.git	pinned Git tree	227	0	0	
+speex	log-04+cache	09b569d1b437e5edccf3406a38714ad795e46d38	https://github.com/xiph/speex.git	pinned Git tree	275	0	0	
+spirv-cross	run-1428	41c2648c7d1d45b9c97922af2f6ad75e26802c29	https://github.com/KhronosGroup/SPIRV-Cross.git	revision archive / digest	5112	0	0	91c48298eb4a823070452871d6e3b0e15e1d10de13e555a2c3a6e1714cb9692a
+spirv-headers	run-1433	7944ae8122329d77f6618b5984bd95335828eb1a	https://github.com/KhronosGroup/SPIRV-Headers.git	revision archive / digest	121	0	0	a410d0908afd914b7e8f968863715aaa2b9b73570b56d8c359c1439f5e81cbed
+spirv-tools	run-1432	9c5bc9d91a93e80d07d5c175b2a69ebbe8d43db0	https://github.com/KhronosGroup/SPIRV-Tools.git	revision archive / digest	1762	0	0	cde0b6721ac85f74b6853d733956c5674ae3cc71f78e22fe66600e027b022270
+subrandr	run-1429	76ac4d3f1b589567d54a7e5a25d7813132760cf9	https://github.com/afishhh/subrandr.git	revision archive / digest	14045	0	0	9bf77fb90dcc0fd644eabc57ff65105952f3d40f2fda4485b7ac08d2eeec476a
+svtav1	run-1431	6e501d7c7e978349eeab45a5c1d43a226395cd5b	https://github.com/AOMediaCodec/SVT-AV1.git	revision archive / digest	1344	0	0	0281db18a2cf0993c68b7bb0dd527727b8bf9f5640a73dfbf6fc15fe51324439
+uavs3d	cache-branch-evidence	0e20d2c291853f196c68922a264bcd8471d75b68	https://github.com/uavs3/uavs3d.git	pinned Git tree	112	0	0	
+uchardet	cache-branch-evidence	06029ec3340cdf6bf9a6a537dafb3f39eda0560e	https://gitlab.freedesktop.org/uchardet/uchardet.git	pinned Git tree	400	0	0	
+vapoursynth	recipe	e46204429041e95a881b61eedddd46c08f9a307c	https://github.com/vapoursynth/vapoursynth.git	pinned Git tree	285	0	0	
+vorbis	cache-branch-evidence	c2aa86b05e981c96bf381fc6aa11cdd03eccc2fb	https://github.com/xiph/vorbis.git	pinned Git tree	419	0	0	
+vulkan	run-1431	bf7b4584ba10b662d1e45640313412a7dda7240e	https://github.com/KhronosGroup/Vulkan-Loader.git	revision archive / digest	300	0	0	b312edf94a2599e5660deb592a20d3e0e07f79c417aa84f2280ecbe852e18602
+vulkan-header	run-1432	69adb3b9f65bd88e3b1794dc04dd3a9de660f13b	https://github.com/KhronosGroup/Vulkan-Headers.git	revision archive / digest	89	0	0	9388aee93d7911e44b18c47d5490cf6323620937e73b4587b9a85e09a4d65add
+x264	cache-branch-evidence	0480cb05fa188d37ae87e8f4fd8f1aea3711f7ee	https://code.videolan.org/videolan/x264.git	pinned Git tree	270	0	0	
+x265	run-1433	758c734c479c2fc20b3af180683ecc1fabe5de18	https://github.com/Multicorewareinc/x265.git	revision archive / digest	441	0	0	dba8ef3ac69678b2452aa3843fff0cb7541ddbbb61726b1b87e6f83daa5a521c
+xxhash	log-04+cache	2ec67caeb18ec15ae60c0853174331089acddfc0	https://github.com/Cyan4973/xxHash.git	pinned Git tree	149	5	0	
+xz	log-04+cache	59fe283691c0d18793e3aad43cdf45ea700a3972	https://github.com/tukaani-project/xz.git	pinned Git tree	538	0	0	
+zlib	run-1433	c8ca226d0a445d5cc61bfdd9ee5d6c2635f4df65	https://github.com/zlib-ng/zlib-ng.git	revision archive / digest	434	0	0	d17cd060583fc284ff9d853b7026849f763e5fd8055d088d94d5dea4e9ee74d9
+zstd	run-1433	ec54f30acf7714a1589588ffc3a3229939e3f05f	https://github.com/meta/zstd.git	revision archive / digest	722	0	0	0c9c3892663bc11b0b87c3b641d0c4ae7da0375ec63afd42e62ee7226d56c4e5

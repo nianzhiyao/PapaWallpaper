@@ -1,0 +1,41 @@
+<!doctype html><html><head><meta charset="utf-8"><style>body{margin:0;background:#16272e;color:#eee}</style></head><body>
+<script>
+(async()=>{
+  const pending=[]
+  function queue(e){
+    if(e.source===parent && e.data?.__ccwallScene && pending.length<64)pending.push({data:e.data,origin:e.origin})
+  }
+  window.addEventListener('message',queue)
+  try{
+    const payload='PAYLOAD'
+    let bytes
+    if(typeof Uint8Array.fromBase64==='function')bytes=Uint8Array.fromBase64(payload)
+    else {
+      const bin=atob(payload)
+      bytes=new Uint8Array(bin.length)
+      for(let i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i)
+    }
+    const stream=new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'))
+    const raw=await new Response(stream).text()
+    const page=new DOMParser().parseFromString(raw,'text/html')
+    const scripts=[...page.scripts]
+    document.documentElement.lang=page.documentElement.lang
+    document.head.replaceWith(page.head)
+    document.body.replaceWith(page.body)
+    for(const node of scripts){
+      // Keep non-executable model and data blocks available to the scene's own scripts.
+      if(node.type==='text/plain'||node.type==='application/json')continue
+      const run=document.createElement('script')
+      for(const attr of node.attributes)run.setAttribute(attr.name,attr.value)
+      run.textContent=node.textContent
+      node.replaceWith(run)
+      run.remove()
+    }
+    window.removeEventListener('message',queue)
+    for(const item of pending)window.dispatchEvent(new MessageEvent('message',{source:parent,...item}))
+  }catch(error){
+    document.body.textContent='内置场景加载失败，请更新 WebView2 后重试。'
+    console.error(error)
+  }finally{window.removeEventListener('message',queue)}
+})()
+</script></body></html>

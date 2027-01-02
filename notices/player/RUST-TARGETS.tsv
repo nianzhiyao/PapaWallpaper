@@ -1,0 +1,256 @@
+directory	name	version	license	under_vendor	windows_gnullvm	windows_gnu	linux_xtask	supplement_revision
+adler2	adler2	2.0.1	0BSD OR MIT OR Apache-2.0	3	0	0	0	
+android-activity	android-activity	0.6.0	MIT OR Apache-2.0	3	0	0	0	
+android-properties	android-properties	0.2.2	MIT	1	0	0	0	
+anstream	anstream	0.6.18	MIT OR Apache-2.0	2	0	0	1	
+anstyle	anstyle	1.0.10	MIT OR Apache-2.0	2	0	0	1	
+anstyle-parse	anstyle-parse	0.2.6	MIT OR Apache-2.0	2	0	0	1	
+anstyle-query	anstyle-query	1.1.2	MIT OR Apache-2.0	2	0	0	1	
+anstyle-wincon	anstyle-wincon	3.0.7	MIT OR Apache-2.0	2	0	0	0	
+anyhow	anyhow	1.0.98	MIT OR Apache-2.0	2	0	0	1	
+as-raw-xcb-connection	as-raw-xcb-connection	1.0.1	MIT OR Apache-2.0	2	0	0	0	
+atomic-waker	atomic-waker	1.1.2	Apache-2.0 OR MIT	3	0	0	0	
+autocfg	autocfg	1.4.0	Apache-2.0 OR MIT	2	0	0	1	
+base64	base64	0.22.1	MIT OR Apache-2.0	2	0	0	0	
+bitflags	bitflags	2.9.0	MIT OR Apache-2.0	2	0	0	0	
+bitflags-1.3.2	bitflags	1.3.2	MIT/Apache-2.0	2	0	0	0	
+block-buffer	block-buffer	0.10.4	MIT OR Apache-2.0	2	0	0	0	
+block2	block2	0.5.1	MIT	0	0	0	0	4fc083f1c6d6784577e38b0ee8dbd344481e2fd2
+bumpalo	bumpalo	3.17.0	MIT OR Apache-2.0	2	0	0	0	
+bytemuck	bytemuck	1.22.0	Zlib OR Apache-2.0 OR MIT	3	0	0	0	
+bytes	bytes	1.10.1	MIT	1	0	0	0	
+calloop	calloop	0.13.0	MIT	1	0	0	0	
+cc	cc	1.2.17	MIT OR Apache-2.0	2	0	0	0	
+cesu8	cesu8	1.1.0	Apache-2.0/MIT	1	0	0	0	
+cfg-if	cfg-if	1.0.0	MIT/Apache-2.0	2	0	0	1	
+cfg_aliases	cfg_aliases	0.2.1	MIT	1	0	0	0	
+clap	clap	4.5.37	MIT OR Apache-2.0	2	0	0	1	
+clap_builder	clap_builder	4.5.37	MIT OR Apache-2.0	2	0	0	1	
+clap_derive	clap_derive	4.5.32	MIT OR Apache-2.0	2	0	0	1	
+clap_lex	clap_lex	0.7.4	MIT OR Apache-2.0	2	0	0	1	
+colorchoice	colorchoice	1.0.3	MIT OR Apache-2.0	2	0	0	1	
+combine	combine	4.6.7	MIT	1	0	0	0	
+concurrent-queue	concurrent-queue	2.5.0	Apache-2.0 OR MIT	2	0	0	0	
+core-foundation	core-foundation	0.9.4	MIT OR Apache-2.0	2	0	0	0	
+core-foundation-sys	core-foundation-sys	0.8.7	MIT OR Apache-2.0	2	0	0	0	
+core-graphics	core-graphics	0.23.2	MIT OR Apache-2.0	3	0	0	0	
+core-graphics-types	core-graphics-types	0.1.3	MIT OR Apache-2.0	2	0	0	0	
+core_maths	core_maths	0.1.1	MIT	1	1	1	0	
+cpufeatures	cpufeatures	0.2.17	MIT OR Apache-2.0	2	0	0	0	
+crc32fast	crc32fast	1.4.2	MIT OR Apache-2.0	2	0	0	1	
+crossbeam-utils	crossbeam-utils	0.8.21	MIT OR Apache-2.0	2	0	0	0	
+crypto-common	crypto-common	0.1.6	MIT OR Apache-2.0	2	0	0	0	
+cursor-icon	cursor-icon	1.1.0	MIT OR Apache-2.0 OR Zlib	3	0	0	0	
+data-encoding	data-encoding	2.8.0	MIT	1	0	0	0	
+digest	digest	0.10.7	MIT OR Apache-2.0	2	0	0	0	
+dispatch	dispatch	0.2.0	MIT	0	0	0	0	82d6c7a5b75dc0c71c3f46f87bb6c16a476f7748
+displaydoc	displaydoc	0.2.5	MIT OR Apache-2.0	2	1	1	0	
+dlib	dlib	0.5.2	MIT	1	0	0	0	
+dpi	dpi	0.1.1	Apache-2.0	1	0	0	0	
+equivalent	equivalent	1.0.2	Apache-2.0 OR MIT	2	0	0	1	
+errno	errno	0.3.10	MIT OR Apache-2.0	2	0	0	0	
+fdeflate	fdeflate	0.3.7	MIT OR Apache-2.0	2	0	0	0	
+flate2	flate2	1.1.5	MIT OR Apache-2.0	2	0	0	0	
+fnv	fnv	1.0.7	Apache-2.0 / MIT	2	0	0	0	
+foldhash	foldhash	0.1.5	Zlib	1	0	0	1	
+foreign-types	foreign-types	0.5.0	MIT/Apache-2.0	2	0	0	0	
+foreign-types-macros	foreign-types-macros	0.2.3	MIT/Apache-2.0	2	0	0	0	
+foreign-types-shared	foreign-types-shared	0.3.1	MIT/Apache-2.0	2	0	0	0	
+generic-array	generic-array	0.14.7	MIT	1	0	0	0	
+gethostname	gethostname	0.4.3	Apache-2.0	1	0	0	0	
+getrandom	getrandom	0.3.2	MIT OR Apache-2.0	2	0	0	0	
+getrandom-0.2.16	getrandom	0.2.16	MIT OR Apache-2.0	2	0	0	0	
+hashbrown	hashbrown	0.15.2	MIT OR Apache-2.0	2	1	1	1	
+heck	heck	0.5.0	MIT OR Apache-2.0	2	0	0	1	
+hermit-abi	hermit-abi	0.4.0	MIT OR Apache-2.0	2	0	0	0	
+http	http	1.3.1	MIT OR Apache-2.0	2	0	0	0	
+httparse	httparse	1.10.1	MIT OR Apache-2.0	2	0	0	0	
+icu_collections	icu_collections	2.0.0	Unicode-3.0	1	1	1	0	
+icu_locale	icu_locale	2.0.0	Unicode-3.0	1	1	1	0	
+icu_locale_core	icu_locale_core	2.0.0	Unicode-3.0	1	1	1	0	
+icu_locale_data	icu_locale_data	2.0.0	Unicode-3.0	1	1	1	0	
+icu_properties	icu_properties	2.0.2	Unicode-3.0	1	1	1	0	
+icu_properties_data	icu_properties_data	2.0.1	Unicode-3.0	1	1	1	0	
+icu_provider	icu_provider	2.0.0	Unicode-3.0	1	1	1	0	
+icu_segmenter	icu_segmenter	2.0.0	Unicode-3.0	1	1	1	0	
+icu_segmenter_data	icu_segmenter_data	2.0.0	Unicode-3.0	1	1	1	0	
+implib	implib	0.4.0	MIT	2	0	0	1	
+indexmap	indexmap	2.8.0	Apache-2.0 OR MIT	2	0	0	1	
+is_terminal_polyfill	is_terminal_polyfill	1.70.1	MIT OR Apache-2.0	2	0	0	1	
+itoa	itoa	1.0.15	MIT OR Apache-2.0	2	0	0	1	
+jni	jni	0.21.1	MIT/Apache-2.0	2	0	0	0	
+jni-sys	jni-sys	0.3.0	MIT/Apache-2.0	2	0	0	0	
+jobserver	jobserver	0.1.32	MIT OR Apache-2.0	2	0	0	0	
+js-sys	js-sys	0.3.77	MIT OR Apache-2.0	2	0	0	0	
+libc	libc	0.2.171	MIT OR Apache-2.0	2	0	0	0	
+libloading	libloading	0.8.6	ISC	1	0	0	0	
+libm	libm	0.2.13	MIT	1	1	1	0	
+libredox	libredox	0.1.3	MIT	1	0	0	0	
+linux-raw-sys	linux-raw-sys	0.4.15	Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT	4	0	0	0	
+litemap	litemap	0.8.0	Unicode-3.0	1	1	1	0	
+log	log	0.4.27	MIT OR Apache-2.0	2	0	0	0	
+memchr	memchr	2.7.4	Unlicense OR MIT	3	1	1	1	
+memoffset	memoffset	0.9.1	MIT	1	0	0	1	
+miniz_oxide	miniz_oxide	0.8.9	MIT OR Zlib OR Apache-2.0	4	0	0	0	
+ndk	ndk	0.9.0	MIT OR Apache-2.0	0	0	0	0	49bbbba16c58ff63cb8a0ad0eca5a9fb7ecaec25
+ndk-context	ndk-context	0.1.1	MIT OR Apache-2.0	0	0	0	0	10f2ba388fca20f7349996ebae26ccda7a6fda5c
+ndk-sys	ndk-sys	0.6.0+11769913	MIT OR Apache-2.0	0	0	0	0	49bbbba16c58ff63cb8a0ad0eca5a9fb7ecaec25
+num_enum	num_enum	0.7.3	BSD-3-Clause OR MIT OR Apache-2.0	3	0	0	0	
+num_enum_derive	num_enum_derive	0.7.3	BSD-3-Clause OR MIT OR Apache-2.0	3	0	0	0	
+objc-sys	objc-sys	0.3.5	MIT	0	0	0	0	4fc083f1c6d6784577e38b0ee8dbd344481e2fd2
+objc2	objc2	0.5.2	MIT	0	0	0	0	4fc083f1c6d6784577e38b0ee8dbd344481e2fd2
+objc2-app-kit	objc2-app-kit	0.2.2	MIT	0	0	0	0	e282618be4c3a3b9542957e0c8540e9588472ce8
+objc2-cloud-kit	objc2-cloud-kit	0.2.2	MIT	0	0	0	0	e282618be4c3a3b9542957e0c8540e9588472ce8
+objc2-contacts	objc2-contacts	0.2.2	MIT	0	0	0	0	e282618be4c3a3b9542957e0c8540e9588472ce8
+objc2-core-data	objc2-core-data	0.2.2	MIT	0	0	0	0	e282618be4c3a3b9542957e0c8540e9588472ce8
+objc2-core-image	objc2-core-image	0.2.2	MIT	0	0	0	0	e282618be4c3a3b9542957e0c8540e9588472ce8
+objc2-core-location	objc2-core-location	0.2.2	MIT	0	0	0	0	e282618be4c3a3b9542957e0c8540e9588472ce8
+objc2-encode	objc2-encode	4.1.0	MIT	0	0	0	0	8d214f5477365ffcbcbb7de058c86ed9a518efb7
+objc2-foundation	objc2-foundation	0.2.2	MIT	0	0	0	0	e282618be4c3a3b9542957e0c8540e9588472ce8
+objc2-link-presentation	objc2-link-presentation	0.2.2	MIT	0	0	0	0	e282618be4c3a3b9542957e0c8540e9588472ce8
+objc2-metal	objc2-metal	0.2.2	MIT	0	0	0	0	e282618be4c3a3b9542957e0c8540e9588472ce8
+objc2-quartz-core	objc2-quartz-core	0.2.2	MIT	0	0	0	0	e282618be4c3a3b9542957e0c8540e9588472ce8
+objc2-symbols	objc2-symbols	0.2.2	MIT	0	0	0	0	e282618be4c3a3b9542957e0c8540e9588472ce8
+objc2-ui-kit	objc2-ui-kit	0.2.2	MIT	0	0	0	0	e282618be4c3a3b9542957e0c8540e9588472ce8
+objc2-uniform-type-identifiers	objc2-uniform-type-identifiers	0.2.2	MIT	0	0	0	0	e282618be4c3a3b9542957e0c8540e9588472ce8
+objc2-user-notifications	objc2-user-notifications	0.2.2	MIT	0	0	0	0	e282618be4c3a3b9542957e0c8540e9588472ce8
+object	object	0.37.1	Apache-2.0 OR MIT	2	0	0	1	
+once_cell	once_cell	1.21.3	MIT OR Apache-2.0	2	1	1	0	
+orbclient	orbclient	0.3.48	MIT	1	0	0	0	
+percent-encoding	percent-encoding	2.3.1	MIT OR Apache-2.0	2	0	0	0	
+pin-project	pin-project	1.1.10	Apache-2.0 OR MIT	2	0	0	0	
+pin-project-internal	pin-project-internal	1.1.10	Apache-2.0 OR MIT	2	0	0	0	
+pin-project-lite	pin-project-lite	0.2.16	Apache-2.0 OR MIT	2	0	0	0	
+pkg-config	pkg-config	0.3.32	MIT OR Apache-2.0	2	0	0	0	
+png	png	0.18.0	MIT OR Apache-2.0	2	0	0	0	
+polling	polling	3.7.4	Apache-2.0 OR MIT	2	0	0	0	
+potential_utf	potential_utf	0.1.2	Unicode-3.0	1	1	1	0	
+ppv-lite86	ppv-lite86	0.2.21	MIT OR Apache-2.0	2	0	0	0	
+proc-macro-crate	proc-macro-crate	3.3.0	MIT OR Apache-2.0	2	0	0	0	
+proc-macro2	proc-macro2	1.0.92	MIT OR Apache-2.0	2	1	1	1	
+quick-xml	quick-xml	0.36.2	MIT	1	1	1	0	
+quick-xml-0.30.0	quick-xml	0.30.0	MIT	1	0	0	0	
+quote	quote	1.0.37	MIT OR Apache-2.0	2	1	1	1	
+r-efi	r-efi	5.2.0	MIT OR Apache-2.0 OR LGPL-2.1-or-later	1	0	0	0	
+rand	rand	0.9.0	MIT OR Apache-2.0	3	0	0	0	
+rand_chacha	rand_chacha	0.9.0	MIT OR Apache-2.0	3	0	0	0	
+rand_core	rand_core	0.9.3	MIT OR Apache-2.0	3	0	0	0	
+raw-window-handle	raw-window-handle	0.6.2	MIT OR Apache-2.0 OR Zlib	3	0	0	0	
+redox_syscall	redox_syscall	0.5.10	MIT	1	0	0	0	
+redox_syscall-0.4.1	redox_syscall	0.4.1	MIT	1	0	0	0	
+ring	ring	0.17.14	Apache-2.0 AND ISC	6	0	0	0	
+rustix	rustix	0.38.44	Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT	4	0	0	0	
+rustls	rustls	0.23.35	Apache-2.0 OR ISC OR MIT	3	0	0	0	
+rustls-pki-types	rustls-pki-types	1.13.0	MIT OR Apache-2.0	2	0	0	0	
+rustls-webpki	rustls-webpki	0.103.8	ISC	1	0	0	0	
+rustversion	rustversion	1.0.20	MIT OR Apache-2.0	2	0	0	0	
+ryu	ryu	1.0.20	Apache-2.0 OR BSL-1.0	2	0	0	1	
+same-file	same-file	1.0.6	Unlicense/MIT	3	0	0	0	
+serde	serde	1.0.228	MIT OR Apache-2.0	2	0	0	1	
+serde_core	serde_core	1.0.228	MIT OR Apache-2.0	2	0	0	1	
+serde_derive	serde_derive	1.0.228	MIT OR Apache-2.0	2	0	0	1	
+serde_json	serde_json	1.0.145	MIT OR Apache-2.0	2	0	0	1	
+sha1	sha1	0.10.6	MIT OR Apache-2.0	2	0	0	0	
+sha2	sha2	0.10.9	MIT OR Apache-2.0	2	0	0	0	
+shlex	shlex	1.3.0	MIT OR Apache-2.0	2	0	0	0	
+simd-adler32	simd-adler32	0.3.7	MIT	1	0	0	0	
+slab	slab	0.4.9	MIT	1	0	0	0	
+smol_str	smol_str	0.2.2	MIT OR Apache-2.0	2	0	0	0	
+stable_deref_trait	stable_deref_trait	1.2.0	MIT/Apache-2.0	2	1	1	0	
+strsim	strsim	0.11.1	MIT	1	0	0	1	
+subtle	subtle	2.6.1	BSD-3-Clause	1	0	0	0	
+syn	syn	2.0.91	MIT OR Apache-2.0	2	1	1	1	
+synstructure	synstructure	0.13.1	MIT	1	1	1	0	
+thiserror	thiserror	2.0.12	MIT OR Apache-2.0	2	0	0	0	
+thiserror-1.0.63	thiserror	1.0.63	MIT OR Apache-2.0	2	1	1	0	
+thiserror-impl	thiserror-impl	2.0.12	MIT OR Apache-2.0	2	0	0	0	
+thiserror-impl-1.0.63	thiserror-impl	1.0.63	MIT OR Apache-2.0	2	1	1	0	
+tinystr	tinystr	0.8.1	Unicode-3.0	1	1	1	0	
+toml_datetime	toml_datetime	0.6.9	MIT OR Apache-2.0	2	0	0	0	
+toml_edit	toml_edit	0.22.25	MIT OR Apache-2.0	2	0	0	0	
+tracing	tracing	0.1.41	MIT	1	0	0	0	
+tracing-core	tracing-core	0.1.33	MIT	2	0	0	0	
+tungstenite	tungstenite	0.26.2	MIT OR Apache-2.0	2	0	0	0	
+typenum	typenum	1.18.0	MIT OR Apache-2.0	3	0	0	0	
+unicode-bidi	unicode-bidi	0.3.18	MIT OR Apache-2.0	4	1	1	0	
+unicode-ident	unicode-ident	1.0.13	(MIT OR Apache-2.0) AND Unicode-DFS-2016	3	1	1	1	
+unicode-segmentation	unicode-segmentation	1.12.0	MIT OR Apache-2.0	3	0	0	0	
+untrusted	untrusted	0.9.0	ISC	1	0	0	0	
+ureq	ureq	3.1.4	MIT OR Apache-2.0	2	0	0	0	
+ureq-proto	ureq-proto	0.5.3	MIT OR Apache-2.0	1	0	0	0	
+utf-8	utf-8	0.7.6	MIT OR Apache-2.0	2	0	0	0	
+utf8_iter	utf8_iter	1.0.4	Apache-2.0 OR MIT	3	1	1	0	
+utf8parse	utf8parse	0.2.2	Apache-2.0 OR MIT	2	0	0	1	
+version_check	version_check	0.9.5	MIT/Apache-2.0	2	0	0	0	
+walkdir	walkdir	2.5.0	Unlicense/MIT	3	0	0	0	
+wasi	wasi	0.14.2+wasi-0.2.4	Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT	3	0	0	0	
+wasi-0.11.1+wasi-snapshot-preview1	wasi	0.11.1+wasi-snapshot-preview1	Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT	3	0	0	0	
+wasm-bindgen	wasm-bindgen	0.2.100	MIT OR Apache-2.0	2	0	0	0	
+wasm-bindgen-backend	wasm-bindgen-backend	0.2.100	MIT OR Apache-2.0	2	0	0	0	
+wasm-bindgen-futures	wasm-bindgen-futures	0.4.50	MIT OR Apache-2.0	2	0	0	0	
+wasm-bindgen-macro	wasm-bindgen-macro	0.2.100	MIT OR Apache-2.0	2	0	0	0	
+wasm-bindgen-macro-support	wasm-bindgen-macro-support	0.2.100	MIT OR Apache-2.0	2	0	0	0	
+wasm-bindgen-shared	wasm-bindgen-shared	0.2.100	MIT OR Apache-2.0	2	0	0	0	
+web-sys	web-sys	0.3.77	MIT OR Apache-2.0	2	0	0	0	
+web-time	web-time	1.1.0	MIT OR Apache-2.0	2	0	0	0	
+webpki-roots	webpki-roots	1.0.4	CDLA-Permissive-2.0	1	0	0	0	
+winapi-util	winapi-util	0.1.9	Unlicense OR MIT	3	0	0	0	
+windows	windows	0.61.1	MIT OR Apache-2.0	2	1	1	0	
+windows-collections	windows-collections	0.2.0	MIT OR Apache-2.0	2	1	1	0	
+windows-core	windows-core	0.61.0	MIT OR Apache-2.0	2	1	1	0	
+windows-future	windows-future	0.2.0	MIT OR Apache-2.0	2	1	1	0	
+windows-implement	windows-implement	0.60.0	MIT OR Apache-2.0	2	1	1	0	
+windows-interface	windows-interface	0.59.1	MIT OR Apache-2.0	2	1	1	0	
+windows-link	windows-link	0.1.1	MIT OR Apache-2.0	2	1	1	0	
+windows-numerics	windows-numerics	0.2.0	MIT OR Apache-2.0	2	1	1	0	
+windows-result	windows-result	0.3.2	MIT OR Apache-2.0	2	1	1	0	
+windows-strings	windows-strings	0.4.0	MIT OR Apache-2.0	2	1	1	0	
+windows-sys	windows-sys	0.59.0	MIT OR Apache-2.0	2	0	0	0	
+windows-sys-0.45.0	windows-sys	0.45.0	MIT OR Apache-2.0	2	0	0	0	
+windows-sys-0.52.0	windows-sys	0.52.0	MIT OR Apache-2.0	2	0	0	0	
+windows-targets	windows-targets	0.52.6	MIT OR Apache-2.0	2	0	0	0	
+windows-targets-0.42.2	windows-targets	0.42.2	MIT OR Apache-2.0	2	0	0	0	
+windows-targets-0.48.5	windows-targets	0.48.5	MIT OR Apache-2.0	2	0	0	0	
+windows_aarch64_gnullvm	windows_aarch64_gnullvm	0.52.6	MIT OR Apache-2.0	2	0	0	0	
+windows_aarch64_gnullvm-0.42.2	windows_aarch64_gnullvm	0.42.2	MIT OR Apache-2.0	2	0	0	0	
+windows_aarch64_gnullvm-0.48.5	windows_aarch64_gnullvm	0.48.5	MIT OR Apache-2.0	2	0	0	0	
+windows_aarch64_msvc	windows_aarch64_msvc	0.52.6	MIT OR Apache-2.0	2	0	0	0	
+windows_aarch64_msvc-0.42.2	windows_aarch64_msvc	0.42.2	MIT OR Apache-2.0	2	0	0	0	
+windows_aarch64_msvc-0.48.5	windows_aarch64_msvc	0.48.5	MIT OR Apache-2.0	2	0	0	0	
+windows_i686_gnu	windows_i686_gnu	0.52.6	MIT OR Apache-2.0	2	0	0	0	
+windows_i686_gnu-0.42.2	windows_i686_gnu	0.42.2	MIT OR Apache-2.0	2	0	0	0	
+windows_i686_gnu-0.48.5	windows_i686_gnu	0.48.5	MIT OR Apache-2.0	2	0	0	0	
+windows_i686_gnullvm	windows_i686_gnullvm	0.52.6	MIT OR Apache-2.0	2	0	0	0	
+windows_i686_msvc	windows_i686_msvc	0.52.6	MIT OR Apache-2.0	2	0	0	0	
+windows_i686_msvc-0.42.2	windows_i686_msvc	0.42.2	MIT OR Apache-2.0	2	0	0	0	
+windows_i686_msvc-0.48.5	windows_i686_msvc	0.48.5	MIT OR Apache-2.0	2	0	0	0	
+windows_x86_64_gnu	windows_x86_64_gnu	0.52.6	MIT OR Apache-2.0	2	0	0	0	
+windows_x86_64_gnu-0.42.2	windows_x86_64_gnu	0.42.2	MIT OR Apache-2.0	2	0	0	0	
+windows_x86_64_gnu-0.48.5	windows_x86_64_gnu	0.48.5	MIT OR Apache-2.0	2	0	0	0	
+windows_x86_64_gnullvm	windows_x86_64_gnullvm	0.52.6	MIT OR Apache-2.0	2	0	0	0	
+windows_x86_64_gnullvm-0.42.2	windows_x86_64_gnullvm	0.42.2	MIT OR Apache-2.0	2	0	0	0	
+windows_x86_64_gnullvm-0.48.5	windows_x86_64_gnullvm	0.48.5	MIT OR Apache-2.0	2	0	0	0	
+windows_x86_64_msvc	windows_x86_64_msvc	0.52.6	MIT OR Apache-2.0	2	0	0	0	
+windows_x86_64_msvc-0.42.2	windows_x86_64_msvc	0.42.2	MIT OR Apache-2.0	2	0	0	0	
+windows_x86_64_msvc-0.48.5	windows_x86_64_msvc	0.48.5	MIT OR Apache-2.0	2	0	0	0	
+winit	winit	0.30.9	Apache-2.0	1	0	0	0	
+winnow	winnow	0.7.7	MIT	1	0	0	0	
+wit-bindgen-rt	wit-bindgen-rt	0.39.0	Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT	0	0	0	0	f2393e6e98fa5f9236cac580db8a3fc9de6a4b70
+writeable	writeable	0.6.1	Unicode-3.0	1	1	1	0	
+x11	x11	2.21.0	MIT	1	0	0	0	
+x11-dl	x11-dl	2.21.0	MIT	1	0	0	0	
+x11rb	x11rb	0.13.1	MIT OR Apache-2.0	2	0	0	0	
+x11rb-protocol	x11rb-protocol	0.13.1	MIT OR Apache-2.0	2	0	0	0	
+xcb	xcb	1.5.0	MIT	1	0	0	0	
+xkbcommon-dl	xkbcommon-dl	0.4.2	MIT	1	0	0	0	
+xkeysym	xkeysym	0.2.1	MIT OR Apache-2.0 OR Zlib	3	0	0	0	
+yoke	yoke	0.8.0	Unicode-3.0	1	1	1	0	
+yoke-derive	yoke-derive	0.8.0	Unicode-3.0	1	1	1	0	
+zerocopy	zerocopy	0.8.24	BSD-2-Clause OR Apache-2.0 OR MIT	3	0	0	0	
+zerocopy-derive	zerocopy-derive	0.8.24	BSD-2-Clause OR Apache-2.0 OR MIT	3	0	0	0	
+zerofrom	zerofrom	0.1.6	Unicode-3.0	1	1	1	0	
+zerofrom-derive	zerofrom-derive	0.1.6	Unicode-3.0	1	1	1	0	
+zeroize	zeroize	1.8.2	Apache-2.0 OR MIT	2	0	0	0	
+zerotrie	zerotrie	0.2.2	Unicode-3.0	1	1	1	0	
+zerovec	zerovec	0.11.2	Unicode-3.0	1	1	1	0	
+zerovec-derive	zerovec-derive	0.11.1	Unicode-3.0	1	1	1	0	

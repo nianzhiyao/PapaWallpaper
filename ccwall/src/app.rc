@@ -1,0 +1,66 @@
+#pragma code_page(65001)
+#include <windows.h>
+
+#ifndef CCWALL_VER_MAJOR
+#define CCWALL_VER_MAJOR 0
+#define CCWALL_VER_MINOR 1
+#define CCWALL_VER_PATCH 0
+#endif
+#ifndef CCWALL_VER_FULL
+#define CCWALL_VER_FULL "0.1.0"
+#endif
+
+#define IDI_APP_ICON 101
+#ifdef PAPA_OFFICIAL_BUILD
+IDI_APP_ICON ICON "../assets/app.ico"
+#else
+IDI_APP_ICON ICON "../assets/community.ico"
+#endif
+
+VS_VERSION_INFO VERSIONINFO
+ FILEVERSION CCWALL_VER_MAJOR,CCWALL_VER_MINOR,CCWALL_VER_PATCH,0
+ PRODUCTVERSION CCWALL_VER_MAJOR,CCWALL_VER_MINOR,CCWALL_VER_PATCH,0
+ FILEFLAGSMASK 0x3fL
+ FILEFLAGS 0x0L
+ FILEOS 0x40004L
+ FILETYPE 0x1L
+ FILESUBTYPE 0x0L
+BEGIN
+    BLOCK "StringFileInfo"
+    BEGIN
+        BLOCK "080404b0"
+        BEGIN
+#ifdef PAPA_OFFICIAL_BUILD
+            VALUE "CompanyName", "爬爬壁纸"
+#else
+            VALUE "CompanyName", "云窗桌面"
+#endif
+#ifdef PAPA_OFFICIAL_BUILD
+            VALUE "FileDescription", "爬爬壁纸"
+#else
+            VALUE "FileDescription", "云窗桌面"
+#endif
+            VALUE "FileVersion", CCWALL_VER_FULL
+#ifdef PAPA_OFFICIAL_BUILD
+            VALUE "InternalName", "CrawlWallpaper"
+#else
+            VALUE "InternalName", "LocalCanvas"
+#endif
+#ifdef PAPA_OFFICIAL_BUILD
+            VALUE "OriginalFilename", "爬爬壁纸.exe"
+#else
+            VALUE "OriginalFilename", "云窗桌面.exe"
+#endif
+#ifdef PAPA_OFFICIAL_BUILD
+            VALUE "ProductName", "爬爬壁纸"
+#else
+            VALUE "ProductName", "云窗桌面"
+#endif
+            VALUE "ProductVersion", CCWALL_VER_FULL
+        END
+    END
+    BLOCK "VarFileInfo"
+    BEGIN
+        VALUE "Translation", 0x0804, 1200
+    END
+END

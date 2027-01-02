@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<title>底图互动特效画布 · 爬爬壁纸</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; }
+  html, body { width: 100%; height: 100%; overflow: hidden; background: #0b1120; font-family: "Segoe UI", "Microsoft YaHei UI", sans-serif; }
+  #bg-wrap {
+    position: fixed; inset: -32px; overflow: hidden;
+    background: radial-gradient(circle at 26% 24%, #1e3a5f 0%, #0f172a 55%, #060913 100%);
+    transition: transform 0.14s ease-out;
+  }
+  #bg-img, #bg-vid { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: none; }
+  canvas { position: fixed; inset: 0; width: 100%; height: 100%; display: block; }
+  #hud {
+    position: fixed; left: 36px; bottom: 32px; pointer-events: none; color: rgba(248, 250, 252, 0.92);
+    text-shadow: 0 4px 20px rgba(0, 0, 0, 0.52); transition: opacity 0.3s;
+  }
+  #hud.hidden { opacity: 0; }
+  #hud-time { font-size: clamp(34px, 4.8vw, 66px); font-weight: 200; letter-spacing: 0.05em; font-variant-numeric: tabular-nums; }
+  #hud-sub { margin-top: 4px; font-size: 14px; opacity: 0.85; letter-spacing: 0.08em; }
+</style>
+</head>
+<body>
+<div id="bg-wrap">
+  <img id="bg-img" alt="" />
+  <video id="bg-vid" muted loop autoplay playsinline></video>
+</div>
+<canvas id="fx"></canvas>
+<div id="hud">
+  <div id="hud-time">12:00</div>
+  <div id="hud-sub">互动特效画布 · 晴朗 22°C</div>
+</div>
+<script>
+(function(){
+  if (!window.ccwall || !window.ccwall.__v1) {
+    const L = { pointer: [], env: [], props: [], state: [] };
+    const emit = (k, p) => (L[k] || []).forEach(fn => { try { fn(p); } catch (e) {} });
+    window.ccwall = {
+      __v1: true,
+      onPointer: fn => L.pointer.push(fn),
+      onEnv: fn => L.env.push(fn),
+      onProps: fn => L.props.push(fn),
+      onState: fn => L.state.push(fn),
+      getState: () => ({}),
+      __dispatch: m => { if (m && m.type) emit(m.type, m.type === 'props' ? (m.props || {}) : m); }
+    };
+    window.addEventListener('message', e => { if (e.data && e.data.__ccwallScene) window.ccwall.__dispatch(e.data); });
+  }
+  const DEFAULT_BG = "__CCWALL_BG_SRC__";
+  const EMPTY_BG_SENTINEL = "__CCWALL_" + "BG_SRC__";
+  const DEFAULT_IS_VIDEO = false;
+  const bgWrap = document.getElementById('bg-wrap');
+  const bgImg = document.getElementById('bg-img');
+  const bgVid = document.getElementById('bg-vid');
+  const canvas = document.getElementById('fx'), ctx = canvas.getContext('2d');
+  const hud = document.getElementById('hud'), hudTime = document.getElementById('hud-time'), hudSub = document.getElementById('hud-sub');
+
+  const cfg = {
+    clickRipple: true, cursorTrail: true, particleStyle: 'auto', particleDensity: 48,
+    parallax: 16, accentColor: '#38bdf8', showClock: true, bgUrl: '', bgIsVideo: DEFAULT_IS_VIDEO
+  };
+  let env = { time: null, weather: { city: '北京', kind: 'clear', desc: '晴朗', temp: 22 }, safeArea: { top: 0, right: 0, bottom: 0, left: 0 } };
+  let paused = false, targetFps = 30, W = 1280, H = 720, DPR = 1, raf = 0, lastTs = 0, frameAccum = 0, t = 0;
+  let lastHudTime = '', lastHudSub = '';
+  let mx = 0.5, my = 0.5;
+  const ripples = [], trails = [], parts = [];
+
+  function releaseVideo() {
+    try { bgVid.pause(); } catch (_) {}
+    if (bgVid.getAttribute('src')) {
+      bgVid.removeAttribute('src');
+      try { bgVid.load(); } catch (_) {}
+    }
+    bgVid.style.display = 'none';
+  }
+  function applySafeArea() {
+    const sa = env.safeArea || { top: 0, right: 0, bottom: 0, left: 0 };
+    hud.style.left = ((sa.left || 0) + 36) + 'px';
+    hud.style.bottom = ((sa.bottom || 0) + 32) + 'px';
+  }
+  function applyBg(src, isVideo) {
+    if (!src || src === EMPTY_BG_SENTINEL) {
+      bgImg.style.display = 'none';
+      releaseVideo();
+      return;
+    }
+    if (isVideo) {
+      bgImg.style.display = 'none';
+      bgVid.style.display = 'block';
+      if (bgVid.getAttribute('src') !== src) {
+        bgVid.src = src;
+        if (!paused && !document.hidden) bgVid.play().catch(() => {});
+      }
+    } else {
+      releaseVideo();
+      bgImg.style.display = 'block';
+      if (bgImg.getAttribute('src') !== src) bgImg.src = src;
+    }
+  }
+  function activeMode() {
+    if (cfg.particleStyle !== 'auto') return cfg.particleStyle;
+    const wk = env.weather && env.weather.kind;
+    if (wk === 'rain' || wk === 'storm') return 'rain';
+    if (wk === 'snow') return 'snow';
+    const hr = env.time && env.time.hourFloat !== undefined ? env.time.hourFloat : new Date().getHours();
+    return (hr >= 19 || hr < 6) ? 'firefly' : 'sakura';
+  }
+  function syncParts() {
+    const n = activeMode() === 'none' ? 0 : Math.round(cfg.particleDensity);
+    while (parts.length < n) parts.push({ x: Math.random() * W, y: Math.random() * H, r: 2 + Math.random() * 4, sp: 24 + Math.random() * 55, p: Math.random() * 6.28 });
+    if (parts.length > n) parts.length = n;
+  }
+  function resize() {
+    DPR = Math.min(window.devicePixelRatio || 1, 2);
+    W = Math.max(320, window.innerWidth); H = Math.max(200, window.innerHeight);
+    canvas.width = Math.round(W * DPR); canvas.height = Math.round(H * DPR);
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    syncParts();
+  }
+  function onPtr(ev) {
+    if (paused) return;
+    const x = ev.x ?? (ev.nx !== undefined ? ev.nx * W : W * 0.5);
+    const y = ev.y ?? (ev.ny !== undefined ? ev.ny * H : H * 0.5);
+    mx = x / W; my = y / H;
+    const p = Number(cfg.parallax || 0);
+    bgWrap.style.transform = p > 0 ? `translate3d(${(0.5 - mx) * p}px, ${(0.5 - my) * p}px, 0) scale(1.03)` : 'none';
+    if (ev.event === 'click' && cfg.clickRipple) {
+      for (let i = 0; i < 3; i++) {
+        if (ripples.length > 36) ripples.shift();
+        ripples.push({ x, y, r: 4, maxR: 130 - i * 24, life: 1, delay: i * 0.11 });
+      }
+    } else if (ev.event === 'move' && cfg.cursorTrail) {
+      if (trails.length > 64) trails.shift();
+      trails.push({ x, y, vx: (Math.random() - 0.5) * 28, vy: (Math.random() - 0.5) * 28 - 10, r: 2.2 + Math.random() * 2.5, life: 1 });
+    }
+  }
+  function draw(dt) {
+    t += dt;
+    ctx.clearRect(0, 0, W, H);
+    const mode = activeMode();
+    syncParts();
+
+    for (const p of parts) {
+      p.p += dt * 1.4;
+      if (mode === 'rain') {
+        p.y += p.sp * 11 * dt; p.x -= p.sp * 1.8 * dt;
+        ctx.strokeStyle = 'rgba(210, 238, 255, 0.42)'; ctx.lineWidth = 1.1;
+        ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(p.x + 3.5, p.y - 20); ctx.stroke();
+      } else if (mode === 'snow') {
+        p.y += p.sp * 0.9 * dt; p.x += Math.sin(p.p) * 22 * dt;
+        ctx.fillStyle = 'rgba(248, 252, 255, 0.8)';
+        ctx.beginPath(); ctx.arc(p.x, p.y, p.r * 0.6, 0, Math.PI * 2); ctx.fill();
+      } else if (mode === 'sakura') {
+        p.y += p.sp * 0.72 * dt; p.x += (16 + Math.sin(p.p) * 26) * dt;
+        ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.p);
+        ctx.fillStyle = 'rgba(255, 196, 222, 0.72)';
+        ctx.beginPath(); ctx.ellipse(0, 0, p.r * 1.3, p.r * 0.65, 0, 0, Math.PI * 2); ctx.fill();
+        ctx.restore();
+      } else if (mode === 'firefly') {
+        p.x += Math.sin(p.p * 0.7) * 24 * dt; p.y += Math.cos(p.p * 0.6) * 18 * dt;
+        const glow = 0.3 + 0.7 * Math.max(0, Math.sin(p.p * 1.5));
+        const g = ctx.createRadialGradient(p.x, p.y, 0.4, p.x, p.y, p.r * 3.8);
+        g.addColorStop(0, `rgba(255,244,170,${glow})`); g.addColorStop(1, 'rgba(255,220,90,0)');
+        ctx.fillStyle = g; ctx.beginPath(); ctx.arc(p.x, p.y, p.r * 3.8, 0, Math.PI * 2); ctx.fill();
+      }
+      if (p.y > H + 24) { p.y = -18; p.x = Math.random() * W; }
+      if (p.x < -24) p.x = W + 18;
+      if (p.x > W + 24) p.x = -18;
+    }
+
+    for (let i = trails.length - 1; i >= 0; i--) {
+      const tr = trails[i];
+      tr.life -= dt * 1.3; tr.x += tr.vx * dt; tr.y += tr.vy * dt;
+      if (tr.life <= 0) { trails.splice(i, 1); continue; }
+      ctx.save(); ctx.globalAlpha = tr.life * 0.85; ctx.fillStyle = cfg.accentColor;
+      ctx.beginPath(); ctx.arc(tr.x, tr.y, tr.r * tr.life, 0, Math.PI * 2); ctx.fill();
+      ctx.restore();
+    }
+    for (let i = ripples.length - 1; i >= 0; i--) {
+      const rp = ripples[i];
+      if (rp.delay > 0) { rp.delay -= dt; continue; }
+      rp.r += 110 * dt; rp.life = 1 - rp.r / rp.maxR;
+      if (rp.life <= 0) { ripples.splice(i, 1); continue; }
+      ctx.save(); ctx.globalAlpha = rp.life * 0.72; ctx.strokeStyle = cfg.accentColor; ctx.lineWidth = 2 * rp.life;
+      ctx.beginPath(); ctx.arc(rp.x, rp.y, rp.r, 0, Math.PI * 2); ctx.stroke();
+      ctx.restore();
+    }
+
+    hud.classList.toggle('hidden', !cfg.showClock);
+    if (cfg.showClock) {
+      const now = new Date();
+      const nt = env.time && env.time.timeText ? env.time.timeText : (String(now.getHours()).padStart(2, '0') + ':' + String(now.getMinutes()).padStart(2, '0'));
+      const w = env.weather || {};
+      const ns = `${w.city || '北京'} · ${w.desc || '晴朗'} ${Math.round(w.temp ?? 22)}°C`;
+      if (nt !== lastHudTime) { lastHudTime = nt; hudTime.textContent = nt; }
+      if (ns !== lastHudSub) { lastHudSub = ns; hudSub.textContent = ns; }
+    }
+  }
+  function loop(ts) {
+    if (paused || document.hidden) { raf = 0; return; }
+    const rawDt = lastTs ? Math.min(0.08, (ts - lastTs) / 1000) : 0.016;
+    lastTs = ts;
+    const minStep = targetFps >= 55 ? 0 : (1 / Math.max(15, targetFps));
+    frameAccum += rawDt;
+    if (frameAccum >= minStep) { const dt = Math.min(0.06, frameAccum); frameAccum = 0; draw(dt); }
+    raf = requestAnimationFrame(loop);
+  }
+  const start = () => { if (!raf && !paused && !document.hidden) { lastTs = 0; frameAccum = 0; raf = requestAnimationFrame(loop); if (bgVid.style.display === 'block' && bgVid.getAttribute('src')) bgVid.play().catch(() => {}); } };
+  const stop = () => { if (raf) { cancelAnimationFrame(raf); raf = 0; } try { bgVid.pause(); } catch (_) {} };
+
+  window.ccwall.onPointer(onPtr);
+  window.ccwall.onProps(p => {
+    Object.assign(cfg, p);
+    if (p.bgUrl !== undefined) applyBg(p.bgUrl, !!p.bgIsVideo);
+    syncParts();
+  });
+  window.ccwall.onEnv(e => { env = Object.assign({}, env, e); applySafeArea(); });
+  window.ccwall.onState(s => {
+    paused = !!s.paused;
+    if (s.targetFps !== undefined) targetFps = Math.max(15, Math.min(60, Number(s.targetFps) || 30));
+    if (paused) stop(); else start();
+  });
+  canvas.addEventListener('pointerdown', e => onPtr({ event: 'click', x: e.clientX, y: e.clientY }));
+  canvas.addEventListener('pointermove', e => onPtr({ event: 'move', x: e.clientX, y: e.clientY }));
+  document.addEventListener('visibilitychange', () => document.hidden ? stop() : start());
+  window.addEventListener('beforeunload', () => { stop(); releaseVideo(); });
+  window.addEventListener('resize', resize);
+  applySafeArea();
+  applyBg(DEFAULT_BG, DEFAULT_IS_VIDEO);
+  resize(); start();
+})();
+</script>
+</body>
+</html>

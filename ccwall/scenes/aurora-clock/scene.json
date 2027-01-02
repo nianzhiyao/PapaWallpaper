@@ -1,0 +1,18 @@
+{
+  "schema": "ccwall-scene/v1",
+  "id": "aurora-clock",
+  "name": "极光天气时钟",
+  "author": "爬爬壁纸官方",
+  "version": "1.0.0",
+  "description": "丝绸极光流体天幕 + 实时天气粒子与悬浮极简时钟，随昼夜自动变幻色温，鼠标轻拂产生星辉视差。",
+  "entry": "index.html",
+  "features": ["pointer", "time", "weather"],
+  "tags": ["示范模板", "极光时钟", "天气联动"],
+  "properties": [
+    { "key": "primaryColor", "label": "主极光色", "type": "color", "default": "#38bdf8" },
+    { "key": "secondaryColor", "label": "副极光色", "type": "color", "default": "#a855f7" },
+    { "key": "ribbonSpeed", "label": "极光流速", "type": "slider", "min": 20, "max": 200, "step": 10, "default": 100 },
+    { "key": "starDensity", "label": "星尘密度", "type": "slider", "min": 20, "max": 180, "step": 10, "default": 90 },
+    { "key": "showSeconds", "label": "显示秒数", "type": "toggle", "default": true }
+  ]
+}

@@ -1,0 +1,36 @@
+/* 沙发在家 · only the built-in skin has the story and this sidebar portrait. */
+html[data-shafa] .main-head.shafa-library {
+  padding:0; gap:0; align-items:stretch; min-height:0; display:flex; flex-direction:column;
+  flex:0 0 auto; border-bottom:1px solid var(--line); overflow:visible;
+}
+html[data-shafa] .main-head.shafa-library .source-filter-bar {
+  padding:11px 25px 0; width:100%; box-sizing:border-box;
+}
+html[data-shafa] .sidebar .skin-mascot:not(.collapsed) {
+  order:-1; background:var(--panel); border:1px solid var(--line);
+  box-shadow:0 6px 18px #67381313; margin:3px 0 7px;
+}
+html[data-shafa] .sidebar .skin-mascot .ms-pet-img {
+  width:auto; height:90%; max-width:96%; aspect-ratio:1;
+  border-radius:50%; object-fit:cover; object-position:50% 38%;
+  box-shadow:0 0 0 3px var(--panel),0 0 0 5px #edac57,0 6px 16px #7d39172b;
+}
+html[data-shafa] .sidebar .skin-mascot .ms-bubble {top:auto;bottom:5px;}
+html[data-shafa] .sidebar .skin-mascot .ms-bubble::after {display:none;}
+.theme-workshop .town-card[data-skin="shafa"] .town-thumb,
+html[data-shafa] .town-profile img {
+  width:auto; max-width:100%; aspect-ratio:1; height:auto; border-radius:50%; object-fit:cover;
+  box-shadow:0 0 0 2px var(--panel),0 0 0 3px #ebad6170;
+}
+html[data-shafa] .town-profile img {width:52px; height:52px;}
+.theme-workshop .town-card[data-skin="shafa"] .town-scene {overflow:hidden;display:block;}
+.town-card .shafa-chair {display:block; width:100%; height:100%; object-fit:cover; object-position:65% 45%;}
+@media(max-height:680px) {
+  html[data-shafa] .sidebar .skin-mascot:not(.collapsed) {margin-block:0;}
+}
+/* Empty state leaves room for the library grid. */
+html[data-shafa] .capsule.empty .town-charm {display:none;}
+html[data-shafa] .capsule.empty {
+  background:var(--panel); border-radius:999px; box-shadow:0 4px 20px #56382020;
+  padding:9px 15px; min-height:0; height:auto;
+}

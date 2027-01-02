@@ -1,0 +1,129 @@
+{
+  "schema": "ccwall-layout/v1",
+  "version": 1,
+  "id": "obsidian-graphite",
+  "name": "玄曜 · 石墨专业",
+  "description": "石墨深色、低饱和蓝、图标导航与紧凑信息密度。",
+  "tokens": {
+    "colorScheme": "dark",
+    "colors": {
+      "background": "#151B22",
+      "backgroundAlt": "#1B242D",
+      "surface": "#222C36",
+      "surfaceAlt": "#293541",
+      "text": "#E3E8EF",
+      "muted": "#98AABB",
+      "line": "#3A4856",
+      "accent": "#718FAC",
+      "accentText": "#111B24",
+      "success": "#83B7A8"
+    },
+    "radius": {
+      "panel": 13,
+      "card": 10,
+      "button": 9
+    },
+    "surface": {
+      "opacity": 100,
+      "blur": 0,
+      "shadow": "none"
+    },
+    "font": {
+      "preset": "system",
+      "scale": 97
+    }
+  },
+  "layout": {
+    "shell": {
+      "maxWidth": 1680,
+      "padding": 22,
+      "gap": 16
+    },
+    "homepage": {
+      "sections": [
+        "intro",
+        "toolbar",
+        "hero",
+        "grid"
+      ]
+    },
+    "navigation": {
+      "style": "icons",
+      "expandedWidth": 200,
+      "railWidth": 72,
+      "items": [
+        "discover",
+        "library",
+        "favorites",
+        "creator",
+        "settings"
+      ]
+    },
+    "sidebar": {
+      "width": 206,
+      "sections": [
+        "collection",
+        "sources",
+        "status"
+      ]
+    },
+    "carousel": {
+      "variant": "minimal",
+      "controls": "bottom",
+      "showDots": true
+    },
+    "search": {
+      "variant": "box",
+      "width": 340,
+      "placeholder": "搜索资源名称、分类、标签"
+    },
+    "cards": {
+      "variant": "compact",
+      "ratio": "16:9",
+      "gap": 13,
+      "minWidth": 150,
+      "showDetails": true,
+      "showBadges": true
+    },
+    "menu": {
+      "mode": "compact",
+      "align": "left",
+      "items": [
+        "details",
+        "preview",
+        "favorite",
+        "apply"
+      ]
+    },
+    "breakpoints": {
+      "compactMax": 720,
+      "mediumMax": 1160
+    },
+    "profiles": {
+      "wide": {
+        "nav": "rail",
+        "sidebar": "right",
+        "search": "inline",
+        "columns": 4,
+        "heroHeight": 230,
+        "introAlign": "left"
+      },
+      "medium": {
+        "nav": "rail",
+        "sidebar": "none",
+        "search": "header",
+        "columns": 3,
+        "heroHeight": 205,
+        "introAlign": "left"
+      },
+      "compact": {
+        "nav": "bottom",
+        "sidebar": "none",
+        "search": "inline",
+        "columns": 2,
+        "heroHeight": 196,
+        "introAlign": "left"
+      }
+    }
+  }
+}

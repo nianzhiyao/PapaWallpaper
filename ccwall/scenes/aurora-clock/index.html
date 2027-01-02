@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<title>极光天气时钟 · 爬爬壁纸</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; }
+  html, body { width: 100%; height: 100%; overflow: hidden; background: #060916; font-family: "Segoe UI", "Microsoft YaHei UI", sans-serif; }
+  canvas { display: block; width: 100%; height: 100%; }
+  #center {
+    position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
+    pointer-events: none; color: #f8fafc; text-shadow: 0 8px 36px rgba(2, 6, 23, 0.55);
+  }
+  #clock { font-size: clamp(54px, 9vw, 128px); font-weight: 200; letter-spacing: 0.06em; font-variant-numeric: tabular-nums; }
+  #sub { margin-top: 10px; font-size: clamp(14px, 1.5vw, 22px); opacity: 0.86; letter-spacing: 0.14em; }
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="center">
+  <div id="clock">12:00:00</div>
+  <div id="sub">极光穹顶 · 晴朗 22°C</div>
+</div>
+<script>
+(function(){
+  if (!window.ccwall || !window.ccwall.__v1) {
+    const L = { pointer: [], env: [], props: [], state: [] };
+    const emit = (k, p) => (L[k] || []).forEach(fn => { try { fn(p); } catch (e) {} });
+    window.ccwall = {
+      __v1: true,
+      onPointer: fn => L.pointer.push(fn),
+      onEnv: fn => L.env.push(fn),
+      onProps: fn => L.props.push(fn),
+      onState: fn => L.state.push(fn),
+      getState: () => ({}),
+      __dispatch: m => { if (m && m.type) emit(m.type, m.type === 'props' ? (m.props || {}) : m); }
+    };
+    window.addEventListener('message', e => { if (e.data && e.data.__ccwallScene) window.ccwall.__dispatch(e.data); });
+  }
+  const c = document.getElementById('c'), ctx = c.getContext('2d', { alpha: false });
+  const clockEl = document.getElementById('clock'), subEl = document.getElementById('sub');
+  const cfg = { primaryColor: '#38bdf8', secondaryColor: '#a855f7', ribbonSpeed: 100, starDensity: 90, showSeconds: true };
+  let env = { time: null, weather: { city: '北京', kind: 'clear', desc: '晴朗', temp: 22 }, safeArea: { top: 0, right: 0, bottom: 0, left: 0 } };
+  let paused = false, targetFps = 30, W = 1280, H = 720, DPR = 1, t = 0, mx = 0.5, my = 0.5, raf = 0, lastTs = 0, frameAccum = 0;
+  let lastClockStr = '', lastSubStr = '';
+  const centerEl = document.getElementById('center');
+  function applySafeArea() {
+    const sa = env.safeArea || { top: 0, right: 0, bottom: 0, left: 0 };
+    centerEl.style.padding = `${sa.top || 0}px ${sa.right || 0}px ${sa.bottom || 0}px ${sa.left || 0}px`;
+  }
+  let stars = [], bursts = [];
+
+  function initStars() {
+    stars = [];
+    for (let i = 0; i < Math.round(cfg.starDensity); i++) {
+      stars.push({ x: Math.random() * W, y: Math.random() * H * 0.78, r: 0.7 + Math.random() * 1.8, p: Math.random() * 6.28, s: 0.8 + Math.random() * 1.8 });
+    }
+  }
+  function resize() {
+    DPR = Math.min(window.devicePixelRatio || 1, 2);
+    W = Math.max(320, window.innerWidth); H = Math.max(200, window.innerHeight);
+    c.width = Math.round(W * DPR); c.height = Math.round(H * DPR);
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    initStars();
+  }
+  function spawnBurst(x, y) {
+    for (let i = 0; i < 14; i++) {
+      const a = Math.random() * Math.PI * 2, sp = 40 + Math.random() * 110;
+      bursts.push({ x, y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, life: 1, color: i % 2 ? cfg.primaryColor : cfg.secondaryColor });
+    }
+    if (bursts.length > 90) bursts.splice(0, bursts.length - 90);
+  }
+  function draw(dt) {
+    t += dt * (cfg.ribbonSpeed / 100);
+    const hr = env.time && env.time.hourFloat !== undefined ? env.time.hourFloat : (new Date().getHours() + new Date().getMinutes() / 60);
+    const isDay = hr >= 7 && hr <= 17.5;
+    const bg = ctx.createLinearGradient(0, 0, 0, H);
+    if (isDay) { bg.addColorStop(0, '#0c2340'); bg.addColorStop(0.55, '#133a63'); bg.addColorStop(1, '#09182c'); }
+    else { bg.addColorStop(0, '#040712'); bg.addColorStop(0.6, '#0b142c'); bg.addColorStop(1, '#050814'); }
+    ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
+
+    // Stars
+    for (const s of stars) {
+      const a = 0.25 + 0.75 * Math.abs(Math.sin(t * s.s + s.p));
+      ctx.fillStyle = `rgba(232,244,255,${a})`;
+      ctx.beginPath(); ctx.arc(s.x + (mx - 0.5) * 18, s.y + (my - 0.5) * 12, s.r, 0, Math.PI * 2); ctx.fill();
+    }
+
+    // Flowing silk aurora curtains
+    ctx.save();
+    ctx.globalCompositeOperation = 'screen';
+    for (let k = 0; k < 3; k++) {
+      const grad = ctx.createLinearGradient(0, H * 0.12, W, H * 0.72);
+      grad.addColorStop(0, 'transparent');
+      grad.addColorStop(0.32, k % 2 ? cfg.secondaryColor : cfg.primaryColor);
+      grad.addColorStop(0.68, k % 2 ? cfg.primaryColor : cfg.secondaryColor);
+      grad.addColorStop(1, 'transparent');
+      ctx.fillStyle = grad;
+      ctx.globalAlpha = 0.22 - k * 0.04;
+      ctx.beginPath();
+      const baseY = H * (0.34 + k * 0.11) + (my - 0.5) * 32;
+      ctx.moveTo(0, H);
+      for (let x = 0; x <= W; x += 28) {
+        const y = baseY + Math.sin(x * 0.0042 + t * (0.7 + k * 0.25) + k * 2) * 58 + Math.cos(x * 0.009 - t * 0.5) * 24;
+        ctx.lineTo(x, y);
+      }
+      ctx.lineTo(W, H); ctx.closePath(); ctx.fill();
+    }
+    // Click star bursts
+    for (let i = bursts.length - 1; i >= 0; i--) {
+      const b = bursts[i];
+      b.life -= dt * 1.1; b.x += b.vx * dt; b.y += b.vy * dt; b.vx *= 0.96; b.vy *= 0.96;
+      if (b.life <= 0) { bursts.splice(i, 1); continue; }
+      ctx.globalAlpha = b.life;
+      ctx.fillStyle = b.color;
+      ctx.beginPath(); ctx.arc(b.x, b.y, 2.4 * b.life, 0, Math.PI * 2); ctx.fill();
+    }
+    ctx.restore();
+
+    // Update clock text only when displayed string actually changes (Item 37)
+    const now = new Date();
+    const hh = env.time && env.time.timeText ? env.time.timeText : (String(now.getHours()).padStart(2, '0') + ':' + String(now.getMinutes()).padStart(2, '0'));
+    const nextClock = cfg.showSeconds ? `${hh}:${String(now.getSeconds()).padStart(2, '0')}` : hh;
+    if (nextClock !== lastClockStr) { lastClockStr = nextClock; clockEl.textContent = nextClock; }
+    const w = env.weather || {};
+    const nextSub = `${env.time && env.time.dateText ? env.time.dateText : (now.getMonth() + 1) + '月' + now.getDate() + '日'} · ${w.city || '北京'} · ${w.desc || '晴朗'} ${Math.round(w.temp ?? 22)}°C`;
+    if (nextSub !== lastSubStr) { lastSubStr = nextSub; subEl.textContent = nextSub; }
+  }
+  function loop(ts) {
+    if (paused || document.hidden) { raf = 0; return; }
+    const rawDt = lastTs ? Math.min(0.08, (ts - lastTs) / 1000) : 0.016;
+    lastTs = ts;
+    const minStep = targetFps >= 55 ? 0 : (1 / Math.max(15, targetFps));
+    frameAccum += rawDt;
+    if (frameAccum >= minStep) { const dt = Math.min(0.06, frameAccum); frameAccum = 0; draw(dt); }
+    raf = requestAnimationFrame(loop);
+  }
+  const start = () => { if (!raf && !paused && !document.hidden) { lastTs = 0; frameAccum = 0; raf = requestAnimationFrame(loop); } };
+  const stop = () => { if (raf) { cancelAnimationFrame(raf); raf = 0; } };
+
+  window.ccwall.onPointer(p => {
+    if (p.nx !== undefined) { mx = p.nx; my = p.ny; }
+    if (p.event === 'click') spawnBurst(p.x ?? mx * W, p.y ?? my * H);
+  });
+  window.ccwall.onProps(p => { Object.assign(cfg, p); initStars(); });
+  window.ccwall.onEnv(e => { env = Object.assign({}, env, e); applySafeArea(); });
+  window.ccwall.onState(s => {
+    paused = !!s.paused;
+    if (s.targetFps !== undefined) targetFps = Math.max(15, Math.min(60, Number(s.targetFps) || 30));
+    if (paused) stop(); else start();
+  });
+  c.addEventListener('pointermove', e => { mx = e.clientX / W; my = e.clientY / H; });
+  c.addEventListener('pointerdown', e => spawnBurst(e.clientX, e.clientY));
+  document.addEventListener('visibilitychange', () => document.hidden ? stop() : start());
+  window.addEventListener('resize', resize);
+  resize(); start();
+})();
+</script>
+</body>
+</html>

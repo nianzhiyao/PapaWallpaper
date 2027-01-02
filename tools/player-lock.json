@@ -1,0 +1,45 @@
+{
+  "20261210": {
+    "x86": {
+      "url": "https://github.com/shinchiro/mpv-winbuild-cmake/releases/download/20261210/mpv-dev-i686-20261210-git-afd386480c.7z",
+      "archive": "4beccad6cfb402316774601f17a7b5627571545175fbb1af4e6407e1428850ee",
+      "dll": "07367973a38a91ad7d64d2da7b16e16ccb89af530c9182aff579c664aa7fe37c"
+    },
+    "url": "https://github.com/shinchiro/mpv-winbuild-cmake/releases/download/20261210/mpv-dev-x86_64-20261210-git-afd386480c.7z",
+    "archive": "9f7cb0c52e4e1297aa5ab2e33fe59273b81646a8d93b9361042d8d4c875d3af5",
+    "dll": "0cdea144d82472c0fa7b74e6184d30cbea123d2bcad9f4f8dec9bded4fccb62a",
+    "clientHeader": "ba4e134b75ad48ccda90c56292b04a5222b815795682bfb946300ab6edbbb12a",
+    "notices": "player",
+    "reconstruction": "6ab8bf1745d1a9cafe699c1bf6cad7e32ce0cc8f888ec3464a8da0788a8520f3",
+    "files": {
+      "components.csv": "53505f85ce0d51b6ba7c33a56ead469ed39c646a988bd267147609ed75ee4b0a",
+      "FFmpeg-LICENSE.md": "e6dc72d5665a1ebd6dcc841de59278dad4ca77ecc47b03f1064a55c3e9ea8bb8",
+      "GPL-2.0.txt": "edaef632cbb643e4e7a221717a6c441a4c1a7c918e6e4d56debc3d8739b233f6",
+      "mpv-Copyright.txt": "bfe9ee4cceabcb8ecbfadf208d04156f73d801e6a57369a5606bb8341e204a23",
+      "REVISIONS.tsv": "746e55777f57922ffd39c45f4e5644b7f45e8dc8e2055f12e066df4d453ec40a",
+      "RubberBand-COPYING-reference.txt": "cedd4c1885d75991bf1077cc6e33359103cf04fbc996f20d30ab043d5fc5fcc5",
+      "subrandr-vendor.csv": "ecc2a869838998951af6c659ec263b66eb458adf596d10ce34f3b4c4a2f48374",
+      "THIRD-PARTY-LICENSES.txt": "0803325cb1a7b55536a3f94de88d3a45f3e5f61cc06dd1e66c3997cac0d23a28",
+      "NOTICE-INDEX.tsv": "d879c09f60a97c47581fb1b4113ad1672231ef33fd7b9897b79b6030ab465b75",
+      "RUST-SUPPLEMENT.txt": "c9123c1d4d17e5ef4596f2b0cc07362e59e4f2fd3ddfe7808d771380817d4728",
+      "RUST-TARGETS.tsv": "bacfd5754b3b3bf9a7f0b9f45b2a83bbbb14c82496e24879fb2b5d7074ad19d0",
+      "SOURCE-CHECK.tsv": "1bb5d3abffe548b8ac2c9fa6858370e9418aef582b1613951f69d92e920e5f66",
+      "SOURCE-NOTES.md": "84e82df30bcf506a757dd7c84505f714d4d895fb32d6980a5257d9e0be9dd8b5"
+    }
+  },
+  "20261204": {
+    "url": "https://github.com/shinchiro/mpv-winbuild-cmake/releases/download/20261204/mpv-dev-x86_64-20261204-git-97f1d50712.7z",
+    "archive": "eab23d8f7ccdc68e09c12372338a23fee8e279e6f74ddccc5b449cf2919ad201",
+    "dll": "c9df787df3da482524d5156819b5dbd348fc7daa9b93f2d35f5dad234b1eb1ea",
+    "clientHeader": "ba4e134b75ad48ccda90c56292b04a5222b815795682bfb946300ab6edbbb12a",
+    "notices": "player-1204",
+    "files": {
+      "components.csv": "3b3853d74abaf8d8a6a5ab8c7450339ee87d4e8dac9cef5da702bb85021af135",
+      "REVISIONS.tsv": "95ffca18d713ced6f8010e1ee2265076bb0a244a7b99086e089d1a5a85789364",
+      "THIRD-PARTY-LICENSES.txt": "5902ceeed6244216912b0a6de8cc077de407a33fd23e673a636dea1f8281ef08",
+      "subrandr-vendor.csv": "c03bbaebde98e20dfa422a9b6966a01931c0660ce26a8c037d8ae215f2779c90"
+    },
+    "sourceUrl": "https://github.com/getmydia/media_kit_hdr/releases/download/libmpv-source-20261204/libmpv-source-20261204.tar.xz",
+    "source": "9822f7d95a0932607ec54bd05166b1d8519742c3e1699c7ef713cfd826f27ebc"
+  }
+}

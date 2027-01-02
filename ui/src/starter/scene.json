@@ -1,0 +1,55 @@
+{
+  "schema": "ccwall-scene/v1",
+  "id": "star-follow-demo",
+  "name": "星光随行",
+  "version": "1.0.0",
+  "author": "开放协议示例",
+  "description": "点击移动星光，调节颜色与大小。",
+  "entry": "index.html",
+  "features": [
+    "pointer"
+  ],
+  "tags": [
+    "示例"
+  ],
+  "properties": [
+    {
+      "group": "光效",
+      "key": "tint",
+      "label": "星光颜色",
+      "type": "color",
+      "default": "#ffde99"
+    },
+    {
+      "group": "光效",
+      "key": "radius",
+      "label": "半径",
+      "type": "range",
+      "min": 10,
+      "max": 96,
+      "step": 1,
+      "default": 40
+    },
+    {
+      "group": "动态",
+      "key": "pulse",
+      "label": "呼吸",
+      "type": "toggle",
+      "default": true
+    }
+  ],
+  "community": {
+    "schemaVersion": 1,
+    "authorId": "",
+    "workId": "",
+    "releaseId": "",
+    "licenses": {
+      "code": "",
+      "assets": ""
+    },
+    "derivedFrom": "",
+    "requires": [],
+    "permissions": [],
+    "assets": []
+  }
+}

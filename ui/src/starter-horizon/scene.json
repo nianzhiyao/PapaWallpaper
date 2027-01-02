@@ -1,0 +1,87 @@
+{
+  "schema": "ccwall-scene/v1",
+  "id": "papa-dawn-horizon-demo",
+  "name": "一窗晨昏",
+  "version": "1.0.0",
+  "author": "开放工坊原创示例",
+  "description": "宿主时间和天气驱动的极简山水。天气缺失显示未知；无外部请求与声音",
+  "entry": "index.html",
+  "features": [
+    "time",
+    "weather"
+  ],
+  "tags": [
+    "开放示例",
+    "离线",
+    "时间",
+    "天气"
+  ],
+  "properties": [
+    {
+      "group": "光景",
+      "key": "palette",
+      "label": "色彩",
+      "type": "select",
+      "options": [
+        {
+          "label": "时辰自然",
+          "value": "auto"
+        },
+        {
+          "label": "青墨",
+          "value": "ink"
+        },
+        {
+          "label": "暖色",
+          "value": "warm"
+        }
+      ],
+      "default": "auto"
+    },
+    {
+      "group": "光景",
+      "key": "density",
+      "label": "天气粒子密度",
+      "type": "range",
+      "min": 16,
+      "max": 80,
+      "step": 1,
+      "default": 48
+    },
+    {
+      "group": "光景",
+      "key": "motion",
+      "label": "持续动画",
+      "type": "toggle",
+      "default": true
+    },
+    {
+      "group": "信息",
+      "key": "showClock",
+      "label": "显示时钟",
+      "type": "toggle",
+      "default": true
+    },
+    {
+      "group": "信息",
+      "key": "caption",
+      "label": "短笺",
+      "type": "text",
+      "default": "一窗晨昏"
+    }
+  ],
+  "community": {
+    "schemaVersion": 1,
+    "authorId": "",
+    "workId": "",
+    "releaseId": "",
+    "licenses": {
+      "code": "",
+      "assets": ""
+    },
+    "derivedFrom": "",
+    "requires": [],
+    "permissions": [],
+    "assets": []
+  }
+}
